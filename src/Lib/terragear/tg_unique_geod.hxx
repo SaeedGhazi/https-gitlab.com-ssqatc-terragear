@@ -84,7 +84,7 @@ inline bool operator == (const SGGeodIndex& a, const SGGeodIndex& b) {
             ( fabs(a.geod.getLatitudeDeg()  - b.geod.getLatitudeDeg()) < PROXIMITY_EPSILON ));
 }
 
-struct SGGeodIndexHash : std::unary_function<SGGeodIndex, std::size_t>
+struct SGGeodIndexHash
 {
     std::size_t operator()(SGGeodIndex const& gi) const {
         return gi.GetHash();

@@ -81,7 +81,7 @@ inline bool operator == (const SGVec2fIndex& a, const SGVec2fIndex& b) {
             ( fabs(a.vec.y() - b.vec.y()) < PROXIMITY_EPSILON ));
 }
 
-struct SGVec2fIndexHash : std::unary_function<SGVec2fIndex, std::size_t>
+struct SGVec2fIndexHash
 {
     std::size_t operator()(SGVec2fIndex const& vi) const {
         return vi.GetHash();
