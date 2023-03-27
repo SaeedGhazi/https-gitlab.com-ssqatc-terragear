@@ -216,6 +216,7 @@ bool TGNodes::get_geod_edge( const SGBucket& b, std::vector<SGGeod>& north, std:
     ur = Point( east_compare + fgPoint3_Epsilon, north_compare + fgPoint3_Epsilon );
     exact_bb = Fuzzy_bb(ll, ur);
     result.clear();
+    
     tg_kd_tree.search(std::back_inserter( result ), exact_bb);
     for ( it = result.begin(); it != result.end(); ++it ) {
         north.push_back( SGGeod::fromDegM( boost::get<0>(*it).x(), boost::get<0>(*it).y(), boost::get<1>(*it) ) );

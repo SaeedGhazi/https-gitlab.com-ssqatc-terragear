@@ -125,7 +125,7 @@ public:
 
     bool get_nodes_inside( const SGGeod& min, const SGGeod& max, std::vector<TGNode*>& points ) const;
     
-    // Find a;; the nodes on the tile edges
+    // Find all the nodes on the tile edges
     bool get_geod_edge( const SGBucket& b, std::vector<SGGeod>& north, std::vector<SGGeod>& south, std::vector<SGGeod>& east, std::vector<SGGeod>& west ) const;
 
     // return a point list of wgs84 nodes

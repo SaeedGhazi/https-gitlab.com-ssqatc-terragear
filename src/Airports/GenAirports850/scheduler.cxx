@@ -199,32 +199,7 @@ bool Scheduler::IsAirportDefinition( char* line, const std::string& icao )
                 }
                 break;
 
-            case LAND_RUNWAY_CODE:
-            case WATER_RUNWAY_CODE:
-            case HELIPAD_CODE:
-            case PAVEMENT_CODE:
-            case LINEAR_FEATURE_CODE:
-            case BOUNDARY_CODE:
-            case NODE_CODE:
-            case BEZIER_NODE_CODE:
-            case CLOSE_NODE_CODE:
-            case CLOSE_BEZIER_NODE_CODE:
-            case TERM_NODE_CODE:
-            case TERM_BEZIER_NODE_CODE:
-            case AIRPORT_VIEWPOINT_CODE:
-            case AIRPLANE_STARTUP_LOCATION_CODE:
-            case LIGHT_BEACON_CODE:
-            case WINDSOCK_CODE:
-            case TAXIWAY_SIGN:
-            case LIGHTING_OBJECT:
-            case COMM_FREQ1_CODE:
-            case COMM_FREQ2_CODE:
-            case COMM_FREQ3_CODE:
-            case COMM_FREQ4_CODE:
-            case COMM_FREQ5_CODE:
-            case COMM_FREQ6_CODE:
-            case COMM_FREQ7_CODE:
-            case END_OF_FILE :
+            default:
                 break;
         }
     }
@@ -426,29 +401,7 @@ bool Scheduler::AddAirports( long start_pos, tgRectangle* boundingBox )
                     }
                     break;
 
-                case TAXIWAY_CODE:
-                case PAVEMENT_CODE:
-                case LINEAR_FEATURE_CODE:
-                case BOUNDARY_CODE:
-                case NODE_CODE:
-                case BEZIER_NODE_CODE:
-                case CLOSE_NODE_CODE:
-                case CLOSE_BEZIER_NODE_CODE:
-                case TERM_NODE_CODE:
-                case TERM_BEZIER_NODE_CODE:
-                case AIRPORT_VIEWPOINT_CODE:
-                case AIRPLANE_STARTUP_LOCATION_CODE:
-                case LIGHT_BEACON_CODE:
-                case WINDSOCK_CODE:
-                case TAXIWAY_SIGN:
-                case LIGHTING_OBJECT:
-                case COMM_FREQ1_CODE:
-                case COMM_FREQ2_CODE:
-                case COMM_FREQ3_CODE:
-                case COMM_FREQ4_CODE:
-                case COMM_FREQ5_CODE:
-                case COMM_FREQ6_CODE:
-                case COMM_FREQ7_CODE:
+                default:
                     break;
             }
         }

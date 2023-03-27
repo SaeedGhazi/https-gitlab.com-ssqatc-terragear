@@ -321,7 +321,6 @@ int main(int argc, char **argv)
 
     // Create the scheduler
     auto scheduler = std::make_unique<Scheduler>(input_file, work_dir, elev_src);
-	// auto scheduler = std::unique_ptr<Scheduler>(new Scheduler(input_file, work_dir, elev_src));
 
     // Add any debug 
     scheduler->set_debug( debug_dir, debug_runway_defs, debug_pavement_defs, debug_taxiway_defs, debug_feature_defs );
