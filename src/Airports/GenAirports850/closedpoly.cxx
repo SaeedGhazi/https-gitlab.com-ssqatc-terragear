@@ -76,9 +76,10 @@ void ClosedPoly::AddNode( std::shared_ptr<BezNode> node )
                 feature_desc += "boundary";
             }
 
-            TG_LOG(SG_GENERAL, SG_DEBUG, "   Adding node " << node->GetLoc() << " to current linear feature " << cur_feature);
             cur_feature = std::make_shared<LinearFeature>(feature_desc, 1.0f);
+            TG_LOG(SG_GENERAL, SG_DEBUG, "   Adding node " << node->GetLoc() << " to current linear feature " << cur_feature);
         }
+
         cur_feature->AddNode( node );
     }
 }
@@ -95,7 +96,8 @@ void ClosedPoly::CloseCurContour()
         cur_feature->Finish(true, features.size() );
 
         features.push_back(cur_feature);
-        cur_feature = NULL;
+        cur_feature.reset();
+        cur_feature = nullptr;
     }
 
     // add the contour to the poly - first one is the outer boundary
@@ -428,12 +430,12 @@ int ClosedPoly::BuildBtg( tgpolygon_list& rwy_polys, tgcontour_list& slivers, tg
         char layer[128];
     
         if(  shapefile_name.size() ) {
-            sprintf( layer, "%s_preclip", shapefile_name.c_str() );
-            tgShapefile::FromPolygon( pre_tess, "./airport_dbg", layer, std::string("preclip") );
-            
+            snprintf(layer, 128, "%s_preclip", shapefile_name.c_str());
+            tgShapefile::FromPolygon(pre_tess, "./airport_dbg", layer, std::string("preclip"));
+
             pre_tess.Tesselate();
-            sprintf( layer, "%s_preclip_tris", shapefile_name.c_str() );
-            tgShapefile::FromTriangles( pre_tess, "./airport_dbg", layer, std::string("preclip") );
+            snprintf(layer, 128, "%s_preclip_tris", shapefile_name.c_str());
+            tgShapefile::FromTriangles(pre_tess, "./airport_dbg", layer, std::string("preclip"));
 
             //accum.ToShapefiles( "./airport_dbg", "accum", true );
         }
@@ -441,16 +443,16 @@ int ClosedPoly::BuildBtg( tgpolygon_list& rwy_polys, tgcontour_list& slivers, tg
         tgPolygon clipped = accum.Diff( pre_tess );
         if ( clipped.Contours() ) {
             if(  shapefile_name.size() ) {
-                sprintf( layer, "%s_postclip", shapefile_name.c_str() );
-                tgShapefile::FromPolygon( clipped, "./airport_dbg", layer, std::string("postclip") );
+                snprintf(layer, 128, "%s_postclip", shapefile_name.c_str());
+                tgShapefile::FromPolygon(clipped, "./airport_dbg", layer, std::string("postclip"));
             }
 
             // tgPolygon::RemoveSlivers( clipped, slivers );
 
             if(  shapefile_name.size() ) {
                 clipped.Tesselate();
-                sprintf( layer, "%s_postclip_tris", shapefile_name.c_str() );
-                tgShapefile::FromTriangles( clipped, "./airport_dbg", layer, std::string("postclip") );                
+                snprintf(layer, 128, "%s_postclip_tris", shapefile_name.c_str());
+                tgShapefile::FromTriangles(clipped, "./airport_dbg", layer, std::string("postclip"));
             }
             
             clipped.SetMaterial( GetMaterial( surface_type ) );

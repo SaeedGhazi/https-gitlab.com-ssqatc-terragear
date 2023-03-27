@@ -416,9 +416,9 @@ void tgPolygon::ToClipperFile( const tgPolygon& subject, const std::string& path
     ClipperLib::Paths clipper_subject = tgPolygon::ToClipper( subject );
     std::ofstream     dmpfile;
     char              pathname[256];
-    
-    sprintf( pathname, "%s/%s", path.c_str(), filename.c_str() );
-    dmpfile.open (pathname);
+
+    snprintf(pathname, 256, "%s/%s", path.c_str(), filename.c_str());
+    dmpfile.open(pathname);
     dmpfile << clipper_subject;
     dmpfile.close();
 }

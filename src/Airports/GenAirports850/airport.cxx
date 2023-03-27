@@ -201,7 +201,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
     tglightcontour_list rwy_lights;
 
     char debug_root[32];
-    sprintf(debug_root, "./airport_dbg/%s/", icao.c_str() );
+    snprintf(debug_root, 32, "./airport_dbg/%s/", icao.c_str() );
 
     // parse main airport information
     double apt_lon = 0.0, apt_lat = 0.0;
@@ -599,13 +599,13 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
 
     base_poly = tgPolygon::AddColinearNodes( base_poly, tmp_pvmt_nodes );
     // base_poly = tgPolygon::Snap( base_poly, gSnap );
-    
+
     // Finally find slivers in base
     //slivers.clear();
     //tgPolygon::RemoveSlivers( base_poly, slivers );
     //tgPolygon::MergeSlivers( rwy_polys, slivers );
     //tgPolygon::MergeSlivers( pvmt_polys, slivers );
-    
+
 #if 0
     // Then snap rwy and pavement to grid (was done right after adding intermediate nodes...)
     for ( unsigned int k = 0; k < rwy_polys.size(); ++k )
@@ -625,14 +625,14 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
     	pvmt_polys[k] = poly;
     }
 #endif
-    
+
     cleanup_end.stamp();
     cleanup_time = cleanup_end - cleanup_start;
-    
+
     /* before tessellating the base, make sure there are no
        intersecting contours */
     base_poly = tgPolygon::Simplify( base_poly );
-    
+
     triangulation_start.stamp();
 
     // tesselate the polygons and prepair them for final output
@@ -645,7 +645,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
 
             TG_LOG(SG_GENERAL, SG_DEBUG, "contours before " << rwy_polys[i].Contours() << " total points before = " << rwy_polys[i].TotalNodes());
             rwy_polys[i].Tesselate();
-            
+
 #if 0
             // dump the triangles for each poly
             char desc[128];
@@ -669,7 +669,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
             TG_LOG(SG_GENERAL, SG_DEBUG, "contours before " << pvmt_polys[i].Contours() << " total points before = " << pvmt_polys[i].TotalNodes());
             pvmt_polys[i].Tesselate();
 
-#if 0            
+#if 0
             char desc[128];
             sprintf( desc, "poly_%06d", i );
             tgShapefile::FromTriangles( pvmt_polys[i], debug_root, "pvmt_polys", desc );
@@ -690,7 +690,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
 
             TG_LOG(SG_GENERAL, SG_DEBUG, "contours before " << line_polys[i].Contours() << " total points before = " << line_polys[i].TotalNodes());
             line_polys[i].Tesselate();
-            
+
 #if 0
             char desc[128];
             sprintf( desc, "poly_%06d", i );
@@ -701,11 +701,11 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
             line_polys[i].Texture();
         }
     }
-    
+
     TG_LOG(SG_GENERAL, SG_INFO, "Tesselating base poly : " << base_poly.Contours() << " contours " );
     base_poly.Tesselate();
 
-#if 0    
+#if 0
     char desc[128];
     sprintf( desc, "poly" );
     tgShapefile::FromTriangles( base_poly, debug_root, "base_poly", desc );
@@ -727,12 +727,12 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
 
     triangulation_time = triangulation_end - triangulation_start;
 
-#if 0    
+#if 0
     // CheckZFighting( "post triangulation", debug_root, base_poly, rwy_polys, pvmt_polys );
     if ( CheckZFightingTriangles( "post triangulation tris", debug_root, base_poly, rwy_polys, pvmt_polys ) ) {
         char cmd[128];
-        sprintf( cmd, "echo %s >> zfight.txt\n", icao.c_str() );
-        system ( cmd );
+        snprintf(cmd, 128, "echo %s >> zfight.txt\n", icao.c_str());
+        system (cmd);
     }
 #endif
 
@@ -791,19 +791,19 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
         {
             sgboTri.clear();
             sgboTri.material = material;
-     
+
             for (int l = 0; l < 3; ++l) {
                 int index = nodes.add( poly.GetTriNode( i, l ) );
                 sgboTri.v_list.push_back( index );
-                        
+
                 // use 'the' normal
                 index = normals.add( vnt );
                 sgboTri.n_list.push_back( index );
-                        
+
                 index = texcoords.add( poly.GetTriTexCoord( i, l ) );
                 sgboTri.tc_list[0].push_back( index );
             }
-                    
+
             obj.add_triangle( sgboTri );
     	}
     }
@@ -820,19 +820,19 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
             tgPolygon poly = pvmt_polys[k];
             sgboTri.clear();
             sgboTri.material = material;
-     
+
             for (int l = 0; l < 3; ++l) {
-                int index = nodes.add( poly.GetTriNode( i, l ) );                
+                int index = nodes.add( poly.GetTriNode( i, l ) );
                 sgboTri.v_list.push_back( index );
-                        
+
                 // use 'the' normal
                 index = normals.add( vnt );
                 sgboTri.n_list.push_back( index );
-                        
+
                 index = texcoords.add( poly.GetTriTexCoord( i, l ) );
                 sgboTri.tc_list[0].push_back( index );
             }
-                    
+
             obj.add_triangle( sgboTri );
         }
     }
@@ -849,42 +849,42 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
             tgPolygon poly = line_polys[k];
             sgboTri.clear();
             sgboTri.material = material;
-     
+
             for (int l = 0; l < 3; ++l) {
-                int index = nodes.add( poly.GetTriNode( i, l ) );                
+                int index = nodes.add( poly.GetTriNode( i, l ) );
                 sgboTri.v_list.push_back( index );
-                        
+
                 // use 'the' normal
                 index = normals.add( vnt );
                 sgboTri.n_list.push_back( index );
-                        
+
                 index = texcoords.add( poly.GetTriTexCoord( i, l ) );
                 sgboTri.tc_list[0].push_back( index );
             }
-                    
+
             obj.add_triangle( sgboTri );
         }
     }
 
     // add base points
-    TG_LOG(SG_GENERAL, SG_INFO, "Adding base triangles");    
+    TG_LOG(SG_GENERAL, SG_INFO, "Adding base triangles");
     std::string material = "Grass";
     for (unsigned int k = 0; k < base_poly.Triangles(); ++k) {
         sgboTri.clear();
         sgboTri.material = material;
-                    
+
         for (int l = 0; l < 3; ++l) {
-            int index = nodes.add( base_poly.GetTriNode( k, l ) );            
+            int index = nodes.add( base_poly.GetTriNode( k, l ) );
             sgboTri.v_list.push_back( index );
-                        
+
             // use 'the' normal
             index = normals.add( vnt );
             sgboTri.n_list.push_back( index );
-                        
+
             index = texcoords.add( base_poly.GetTriTexCoord( k, l ) );
             sgboTri.tc_list[0].push_back( index );
         }
-                    
+
         obj.add_triangle( sgboTri );
     }
 
@@ -1025,12 +1025,12 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
         {
             sgboPt.clear();
             sgboPt.material = rwy_lights[i].GetType();
-                   
+
             for ( unsigned int j = 0; j < rwy_lights[i].ContourSize(); ++j )
             {
                 int index = nodes.add( rwy_lights[i].GetPosition(j) );
                 sgboPt.v_list.push_back( index );
-                        
+
                 index = normals.add( rwy_lights[i].GetNormal(j) );
                 sgboPt.n_list.push_back( index );
             }
@@ -1177,31 +1177,31 @@ bool Airport::CheckZFightingTriangles( const char* prefix, const char* debug_roo
     char layer[128];
     char desc[128];
 
-    sprintf( layer, "zfighting_%s", prefix );
+    snprintf(layer, 128, "zfighting_%s", prefix);
     double min_area_thresh = 1.0e-10;
-    
+
     bool zfighting = false;
-    
+
     if ( rwy_polys.size() ) {
         for ( unsigned int i = 0; i < rwy_polys.size(); ++i ) {
             tgPolygon   subject = rwy_polys[i];
-            for ( unsigned int j = 0; j < subject.Triangles(); ++j ) {            
+            for ( unsigned int j = 0; j < subject.Triangles(); ++j ) {
                 tgTriangle  subTri = subject.GetTriangle( j );
                 tgRectangle subBB  = subTri.GetBoundingBox();
-    
+
                 for ( unsigned int k = 0; k < pvmt_polys.size(); ++k ) {
                     tgPolygon   test   = pvmt_polys[k];
                     for ( unsigned int l = 0; l < test.Triangles(); ++l ) {
                         tgTriangle  testTri = test.GetTriangle( l );
                         tgRectangle testBB  = testTri.GetBoundingBox();
-                
+
                         if ( subBB.intersects( testBB ) ) {
                             // find the intersection
                             tgPolygon intersection = tgTriangle::Intersect( subTri, testTri );
-                    
+
                             for ( unsigned int m = 0; m < intersection.Contours(); m++ ) {
                                 tgContour intContour = intersection.GetContour( m );
-                                if ( (intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh) ) {                        
+                                if ( (intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh) ) {
                                     TG_LOG( SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between runway poly " << i << " and pavement poly " << k << " contour has " << intContour.GetSize() << " nodes " << " area is " << intContour.GetArea() );
                                     sprintf( desc, "rwy_%06u_pvmt_%06u", i, j );
                                     tgShapefile::FromContour( intContour, debug_root, layer, desc );
@@ -1219,36 +1219,36 @@ bool Airport::CheckZFightingTriangles( const char* prefix, const char* debug_roo
     if ( pvmt_polys.size() ) {
         for ( unsigned int i = 0; i < pvmt_polys.size(); ++i ) {
             tgPolygon   subject = pvmt_polys[i];
-            for ( unsigned int j = 0; j < subject.Triangles(); ++j ) {            
+            for ( unsigned int j = 0; j < subject.Triangles(); ++j ) {
                 tgTriangle  subTri = subject.GetTriangle( j );
                 tgRectangle subBB  = subTri.GetBoundingBox();
-    
+
                 for ( unsigned int k = 0; k < rwy_polys.size(); ++k ) {
                     tgPolygon   test   = rwy_polys[k];
                     for ( unsigned int l = 0; l < test.Triangles(); ++l ) {
                         tgTriangle  testTri = test.GetTriangle( l );
                         tgRectangle testBB  = testTri.GetBoundingBox();
-                
+
                         if ( subBB.intersects( testBB ) ) {
                             // find the intersection
                             tgPolygon intersection = tgTriangle::Intersect( subTri, testTri );
 
                             for ( unsigned int m = 0; m < intersection.Contours(); m++ ) {
                                 tgContour intContour = intersection.GetContour( m );
-                                if ( (intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh) ) {                        
+                                if ( (intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh) ) {
                                     TG_LOG( SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between pavement poly " << i << " and runway poly " << k << " contour has " << intContour.GetSize() << " nodes " << " area is " << intContour.GetArea() );
                                     sprintf( desc, "pvmt_%06u_rwy_%06u", i, j );
                                     tgShapefile::FromContour( intContour, debug_root, layer, desc );
                                     zfighting = true;
                                 }
-                            }                            
+                            }
                         }
                     }
                 }
             }
         }
     }
-    
+
     // intersect base poly with each runway and pavement poly
     tgPolygon   subject = base_poly;
 
@@ -1261,11 +1261,11 @@ bool Airport::CheckZFightingTriangles( const char* prefix, const char* debug_roo
             for ( unsigned int k = 0; k < test.Triangles(); ++k ) {
                 tgTriangle  testTri = test.GetTriangle( k );
                 tgRectangle testBB  = testTri.GetBoundingBox();
-        
+
                 if ( subBB.intersects( testBB ) ) {
                     // find the intersection
                     tgPolygon intersection = tgTriangle::Intersect( subTri, testTri );
-            
+
                     for ( unsigned int m = 0; m < intersection.Contours(); m++ ) {
                         tgContour intContour = intersection.GetContour( m );
                         if ( (intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh) ) {
@@ -1274,7 +1274,7 @@ bool Airport::CheckZFightingTriangles( const char* prefix, const char* debug_roo
                             tgShapefile::FromContour( intContour, debug_root, layer, desc );
                             zfighting = true;
                         }
-                    }                    
+                    }
                 }
             }
         }
@@ -1289,14 +1289,14 @@ bool Airport::CheckZFightingTriangles( const char* prefix, const char* debug_roo
             for ( unsigned int k = 0; k < test.Triangles(); ++k ) {
                 tgTriangle  testTri = test.GetTriangle( k );
                 tgRectangle testBB  = testTri.GetBoundingBox();
-        
+
                 if ( subBB.intersects( testBB ) ) {
                     // find the intersection
                     tgPolygon intersection = tgTriangle::Intersect( subTri, testTri );
-            
+
                     for ( unsigned int m = 0; m < intersection.Contours(); m++ ) {
                         tgContour intContour = intersection.GetContour( m );
-                        if ( (intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh) ) {                        
+                        if ( (intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh) ) {
                             TG_LOG( SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between base poly and pavement poly " << j << " contour has " << intContour.GetSize() << " nodes " << " area is " << intContour.GetArea() );
                             sprintf( desc, "base_pvmt_%06u", j );
                             tgShapefile::FromContour( intContour, debug_root, layer, desc );
@@ -1307,6 +1307,6 @@ bool Airport::CheckZFightingTriangles( const char* prefix, const char* debug_roo
             }
         }
     }
-    
+
     return zfighting;
 }

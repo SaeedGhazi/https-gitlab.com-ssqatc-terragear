@@ -11,7 +11,9 @@ std::string DebugTimeToString(time_t& tt)
 {
     char buf[256];
 
-    strcpy(buf,ctime(&tt));
+    strncpy(buf, ctime(&tt), 255);
+    buf[255] = '\0';
     buf[strlen(buf)-1]='\0';
+
     return std::string( buf );
 }

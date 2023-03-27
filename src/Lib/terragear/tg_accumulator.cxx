@@ -177,11 +177,11 @@ void tgAccumulator::ToShapefiles( const std::string& path, const std::string& la
         if ( individual ) {
             for (unsigned int i=0; i < accum.size(); i++) {
                 char layer[32];
-                sprintf( layer, "%s_%u", layer_prefix.c_str(), i );
-                
+                snprintf(layer, 32, "%s_%u", layer_prefix.c_str(), i);
+
                 char shapefile[32];
-                sprintf( shapefile, "accum_%u", i );
-                tgShapefile::FromClipper( accum[i], path, layer, std::string(shapefile) );
+                snprintf(shapefile, 32, "accum_%u", i);
+                tgShapefile::FromClipper(accum[i], path, layer, std::string(shapefile));
             }
         } else {
             ClipperLib::Paths clipper_result;
@@ -209,7 +209,7 @@ void tgAccumulator::ToClipperfiles( const std::string& path, const std::string& 
         if ( individual ) {
             char filename[256];
             for (unsigned int i=0; i < accum.size(); i++) {
-                sprintf( filename, "%s/%s_%u", path.c_str(), layer_prefix.c_str(), i );
+                snprintf(filename, 256, "%s/%s_%u", path.c_str(), layer_prefix.c_str(), i);
 
                 file.open (filename);
                 file << accum[i];
@@ -226,8 +226,8 @@ void tgAccumulator::ToClipperfiles( const std::string& path, const std::string& 
             
             if ( c.Execute( ClipperLib::ClipType::Union, clipper_result, ClipperLib::PolyFillType::NonZero, ClipperLib::PolyFillType::NonZero) ) {
                 char filename[256];
-                sprintf( filename, "%s/%s", path.c_str(), layer_prefix.c_str() );
-                
+                snprintf(filename, 256, "%s/%s", path.c_str(), layer_prefix.c_str());
+
                 file.open (filename);
                 file << clipper_result;
                 file.close();

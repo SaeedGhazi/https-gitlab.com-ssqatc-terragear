@@ -208,10 +208,10 @@ void tgChopper::Save(bool DebugShapefiles)
         SGBucket b((*it).first);
         tgpolygon_list const& polys = (*it).second;
 
-        sprintf(ds_name, "./bucket_%s", b.gen_index_str().c_str());
+        snprintf(ds_name, 64, "./bucket_%s", b.gen_index_str().c_str());
 
         std::string path = root_path + "/" + b.gen_base_path();
-        sprintf(tile_name, "%ld", b.gen_index());
+        snprintf(tile_name, 16, "%ld", b.gen_index());
 
         std::string polyfile = path + "/" + tile_name;
 
@@ -220,7 +220,7 @@ void tgChopper::Save(bool DebugShapefiles)
 
         uint32_t poly_index = GenerateIndex(path);
         char poly_ext[32];
-        sprintf(poly_ext, "%u%.25s", poly_index, extra_extension.c_str());
+        snprintf(poly_ext, 32, "%u%.25s", poly_index, extra_extension.c_str());
         polyfile = polyfile + "." + poly_ext;
 
         gzFile fp;
@@ -235,7 +235,7 @@ void tgChopper::Save(bool DebugShapefiles)
             polys[i].SaveToGzFile(fp);
 
             if (DebugShapefiles) {
-                sprintf(layer, "poly_%s-%u", b.gen_index_str().c_str(), i);
+                snprintf(layer, 32, "poly_%s-%u", b.gen_index_str().c_str(), i);
                 tgShapefile::FromPolygon(polys[i], ds_name, layer, "poly");
             }
         }

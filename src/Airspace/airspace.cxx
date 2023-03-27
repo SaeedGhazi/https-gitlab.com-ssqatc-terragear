@@ -49,9 +49,9 @@
 //////                                                                                  //////
 //////                            ---- DAFIF NOTICE ----                                //////
 //////                                                                                  //////
-//////    This product was developed using DAFIF, a product of the                      //////  
+//////    This product was developed using DAFIF, a product of the                      //////
 //////    National  Geospatial-Intelligence Agency.                                     //////
-//////                                                                                  ////// 
+//////                                                                                  //////
 //////    This product has not been endorsed or otherwise approved by the National      //////
 //////    Geospatial-Intelligence Agency or the former National Imagery and Mapping     //////
 //////    Agency, or the United States Department of Defense (10 U.S.C. 425)            //////
@@ -63,7 +63,7 @@
 //////    Geospatial-Intelligence Agency (NGA).                                         //////
 //////                                                                                  //////
 //////    b.  The DAFIF product is provided "as is," and no warranty, express or        //////
-//////    implied, including, but not limited to the implied warranties of              //////   
+//////    implied, including, but not limited to the implied warranties of              //////
 //////    merchantability and fitness for particular purpose or arising by statute or   //////
 //////    otherwise in law or from a course of dealing or usage in trade, is made by    //////
 //////    NGA as to the accuracy and functioning of the product.                        //////
@@ -76,7 +76,7 @@
 //////                                                                                  //////
 //////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////
-                                                                      
+
 #include <iostream.h>
 #include <fstream.h>
 #include <string>
@@ -100,7 +100,7 @@ using std::string;
 
 
 // Configure the following for your particular directory structure ...
-const string dafift_base = "/usr/local/share/DAFIFT";        
+const string dafift_base = "/usr/local/share/DAFIFT";
 const string output_base = "/usr/local/share/FlightGear/data/Scenery-Airspace";
 const string short_output_base = "Scenery-Airspace";
 
@@ -110,7 +110,7 @@ const string airspace_path = "/usr/local/share/FlightGear/data/Models/Airspace";
 const string airspace_texture_path = "/usr/local/share/FlightGear/data/Textures/Airspace";
 
 
-/**************** simgear hybred of newbucket ***************/
+/**************** simgear hybrid of newbucket ***************/
 
 
 /*  routines modified from simgear to get tile numbers right */
@@ -180,7 +180,7 @@ void set_bucket( double dlon, double dlat ) {
 	if ( (dlon >= 0) || (fabs(diff) < SG_EPSILON) ) {
 	    lon = (int)( (int)(lon / span) * span);
 	} else {
-	    // cout << " lon = " << lon 
+	    // cout << " lon = " << lon
 	    //  << "  tmp = " << (int)((lon-1) / span) << endl;
 	    lon = (int)( (int)((lon + 1) / span) * span - span);
 	    if ( lon < -180 ) {
@@ -207,7 +207,7 @@ void set_bucket( double dlon, double dlat ) {
      * Generate the unique scenery tile index for this bucket
      *
      * The index is constructed as follows:
-     * 
+     *
      * 9 bits - to represent 360 degrees of longitude (-180 to 179)
      * 8 bits - to represent 180 degrees of latitude (-90 to 89)
      *
@@ -231,10 +231,10 @@ long int gen_tilenum( double dlon, double dlat ) {
     //
     double span = sg_bucket_span( dlat );
     double diff = dlon - (double)(int)dlon;
-    
+
     int lon;
     int lat;
-    int x; 
+    int x;
     int y;
 
     // cout << "diff = " << diff << "  span = " << span << endl;
@@ -256,7 +256,7 @@ long int gen_tilenum( double dlon, double dlat ) {
 	if ( (dlon >= 0) || (fabs(diff) < SG_EPSILON) ) {
 	    lon = (int)( (int)(lon / span) * span);
 	} else {
-	    // cout << " lon = " << lon 
+	    // cout << " lon = " << lon
 	    //  << "  tmp = " << (int)((lon-1) / span) << endl;
 	    lon = (int)( (int)((lon + 1) / span) * span - span);
 	    if ( lon < -180 ) {
@@ -309,9 +309,9 @@ void set_safe_bdry()
   int i=0;
   for (i=0; i<sizeof(bdry_ident); i++) {
     bdry_ident_safe[i] = bdry_ident[i];
-    if (bdry_ident[i]== ' ') bdry_ident_safe[i] = '-'; 
-    if (bdry_ident[i]== '(') bdry_ident_safe[i] = '-'; 
-    if (bdry_ident[i]== ')') bdry_ident_safe[i] = '-'; 
+    if (bdry_ident[i]== ' ') bdry_ident_safe[i] = '-';
+    if (bdry_ident[i]== '(') bdry_ident_safe[i] = '-';
+    if (bdry_ident[i]== ')') bdry_ident_safe[i] = '-';
   }
 //  if (strncmp(bdry_ident,bdry_ident_safe,sizeof(bdry_ident))!=0) printf("Boundary Identifier changed from [%s] to [%s]\n",bdry_ident, bdry_ident_safe);
 }
@@ -323,7 +323,7 @@ void set_safe_bdry()
   char suas_icao[5];
 
   char ptype[3];
-  char pname[39];  
+  char pname[39];
   char picao[5];
   char pcon_auth[39];
   char ploc_hdatum[4];
@@ -376,30 +376,30 @@ void set_safe_bdry()
   char scycle_date[8];
 
 //------------------------------------ airport information for setting glide slopes in tiles
-  char arpt_ident[8]; 	//ARPT_IDENT	
-  char name[39];	//NAME	
-  char state_prov[3];	//STATE_PROV	
-  char icao[5];		//ICAO	
-  char faa_host_id[5];	//FAA_HOST_ID	
-  char loc_hdatum[4]; 	//LOC_HDATUM	
-  char wgs_datum[4];	//WGS_DATUM	
+  char arpt_ident[8]; 	//ARPT_IDENT
+  char name[39];	//NAME
+  char state_prov[3];	//STATE_PROV
+  char icao[5];		//ICAO
+  char faa_host_id[5];	//FAA_HOST_ID
+  char loc_hdatum[4]; 	//LOC_HDATUM
+  char wgs_datum[4];	//WGS_DATUM
   char wgs_lat[10];	//WGS_LAT
-  char wgs_dlat[11];	//WGS_DLAT	
-  char wgs_long[11];	//WGS_LONG	
-  char wgs_dlong[12];	//WGS_DLONG	
-  char elev[6];		//ELEV	
-  char type[2];		//TYPE	
+  char wgs_dlat[11];	//WGS_DLAT
+  char wgs_long[11];	//WGS_LONG
+  char wgs_dlong[12];	//WGS_DLONG
+  char elev[6];		//ELEV
+  char type[2];		//TYPE
   char mag_var[13];	//MAG_VAR  more like 7+1=8
-  char wac[5];		//WAC	
-  char beacon[2];	//BEACON	
-  char second_arpg[2];	//SECOND_ARPT	
-  char opr_agy[3];	//OPR_AGY	
-  char sec_name[39];	//SEC_NAME	
-  char sec_icao[5];	//SEC_ICAO	
-  char sec_faa[5];	//SEC_FAA	
-  char sec_opr_agy[3];	//SEC_OPR_AGY	
-  char acycle_date[8];	//CYCLE_DATE	
-  char terrain[2];	//TERRAIN  looks like y/n unknown what it is	
+  char wac[5];		//WAC
+  char beacon[2];	//BEACON
+  char second_arpg[2];	//SECOND_ARPT
+  char opr_agy[3];	//OPR_AGY
+  char sec_name[39];	//SEC_NAME
+  char sec_icao[5];	//SEC_ICAO
+  char sec_faa[5];	//SEC_FAA
+  char sec_opr_agy[3];	//SEC_OPR_AGY
+  char acycle_date[8];	//CYCLE_DATE
+  char terrain[2];	//TERRAIN  looks like y/n unknown what it is
   char hydro[2];	//HYDRO  looks like y/n unknown content
 
 ///-------------------------------------- runway information
@@ -499,7 +499,7 @@ void set_safe_bdry()
 //  char wgs_long[11];
 //  char wgs_dlong[4];
   char slaved_var[10];
-//  char mag_var[13];	
+//  char mag_var[13];
 //  char elev[6];
   char dme_wgs_lat[10];
   char dme_wgs_dlat[11];
@@ -656,7 +656,7 @@ const string us_state[NSTATES][2] = {
 };
 //--------------------------------------------------------------------------------------------------------------------------
 
-char * lookup_state(char* state_prov) 
+char * lookup_state(char* state_prov)
 {
   int i;
   for (i=0; i < NSTATES; i++) if (strncmp(us_state[i][0].c_str(),state_prov,2)==0)  return (char *) us_state[i][1].c_str();
@@ -713,14 +713,14 @@ bool generate_class[MAX_CLASSES] = {
   true
 };
 
-bool high_agl_flag;  
+bool high_agl_flag;
 
 //flag lower altitude limits at or about UPPER_ALTITUDE_LIMIT and skip output for them as you need an ATC clearance in the zone anyway...
 
 #define UPPER_ALTITUDE_LIMIT 100000.00
 bool high_altitude_flag;
 
-bool process_class(int i) 
+bool process_class(int i)
 {
   if ((i<0)||(i>=MAX_CLASSES)) return false;
   return generate_class[i];
@@ -761,7 +761,7 @@ bool use_texture[MAX_CLASSES] = {
   true
 };
 
-double rgb_colors[MAX_CLASSES][3]= { 
+double rgb_colors[MAX_CLASSES][3]= {
                          {1.0, 1.0, 1.0},    // Class A                                  (white)
                          {0.0, 0.0, 1.0},    // class B                                  (blue)
                          {1.0, 0.0, 1.0},    // class C                                  (magenta)
@@ -789,11 +789,11 @@ double rgb_transparency[MAX_CLASSES]= {  // transparency used as a que as to whe
     0.8,  //S R
     0.8,  //S T
     0.8,  //S W
-}; 
+};
 /**   Note: rgb's are generated for each individual airspace boundary to sign the wall
 const string airspace_texture[MAX_CLASSES] = {
-             "class_a.rgb",                       
-             "class_b.rgb",                       
+             "class_a.rgb",
+             "class_b.rgb",
              "class_c.rgb",
              "class_d.rgb",
              "class_e.rgb",
@@ -807,11 +807,11 @@ const string airspace_texture[MAX_CLASSES] = {
              };
 **/
 const string airspace_enabled_flag[MAX_CLASSES] = {
-             "airspace_a",                       
-             "airspace_b",                       
-             "airspace_c",                       
-             "airspace_d",                       
-             "airspace_e",                       
+             "airspace_a",
+             "airspace_b",
+             "airspace_c",
+             "airspace_d",
+             "airspace_e",
              "airspace_alert",
              "airspace_danger",
              "airspace_moa",
@@ -826,7 +826,7 @@ const string airspace_enabled_flag[MAX_CLASSES] = {
 
   int cum_class[MAX_CLASSES] = {0,0,0,0,0,0,0,0,0,0,0,0};
   int cum_class_surface[MAX_CLASSES] = {0,0,0,0,0,0,0,0,0,0,0,0};
-  int iclass;           // iclass=0..4 Class A-E airspace.... 5-11 are special use 
+  int iclass;           // iclass=0..4 Class A-E airspace.... 5-11 are special use
   int npoints=0;
   int ncountry=0;
   int nairports=0;
@@ -885,7 +885,7 @@ double ave_boundary_lat()
 
   double dlat;			//  longitude
   double dlong;			//  latitude
-  double dlat2;			//  longitude 2nd pt 
+  double dlat2;			//  longitude 2nd pt
   double dlong2;		//  latitude  2nd pt
   double dlatc;			//  longitude center
   double dlongc;		//  latitude center
@@ -932,12 +932,12 @@ double ave_boundary_lat()
   double end_az		=0.0;
   double start_r	=0.0;
   double end_r		=0.0;
-  double arc_r		=0.0;                    
+  double arc_r		=0.0;
 
   int tilenum;
   long int ltilenum;
 
-  char subpath[1000]; 		// i.e. w080n40/w073n43 
+  char subpath[1000]; 		// i.e. w080n40/w073n43
 
 
 //----------------------------------------- icao list for setting terminal waypoint heights...
@@ -952,8 +952,8 @@ struct icao_list {
   struct icao_list * head_icao    = NULL;
   struct icao_list * current_icao = NULL;
   struct icao_list * tail_icao    = NULL;
-  struct icao_list * t_icao       = NULL; 
-  
+  struct icao_list * t_icao       = NULL;
+
 
 void erase_icao_list() {
   current_icao=head_icao;
@@ -962,14 +962,14 @@ void erase_icao_list() {
     delete head_icao;
     head_icao = current_icao;
   }
-}  
+}
 
 void init_icao_list()
 {
   if (head_icao!=NULL) erase_icao_list();
 }
 
-struct icao_list * get_icao(char * icao) 
+struct icao_list * get_icao(char * icao)
 {
   current_icao = head_icao;
   bool done = false;
@@ -1007,7 +1007,7 @@ void add_icao(char * icao, double elev )
           current_icao->next=new_icao;
           new_icao->last=current_icao;
           done=true;
-        }       
+        }
       }
       else {  // < assuming no double insert attempts...i.e. call lookup first...
         if (current_icao->last!=NULL) {
@@ -1022,8 +1022,8 @@ void add_icao(char * icao, double elev )
           new_icao->next=current_icao;
           head_icao=new_icao;
           done=true;
-        }      
-      } 
+        }
+      }
     } // !done
   }
   else head_icao=new_icao;
@@ -1035,30 +1035,30 @@ void set_subpath_for(double dlat, double dlong)
 {
   if (dlong>=0.0) {
     ew='e';
-    ilongxxx    = (int) dlong;  //truncate    
-    fremlongxxx = dlong - trunc(dlong); //(double) ilongxxx;         
-    ilongxxx    = (int) (dlong+0.999999);  
+    ilongxxx    = (int) dlong;  //truncate
+    fremlongxxx = dlong - trunc(dlong); //(double) ilongxxx;
+    ilongxxx    = (int) (dlong+0.999999);
     ilongxx     = (int) (ilongxxx+9.999999)/10;
   }
   else {
     ew ='w';
-    ilongxxx = (int) (0.9999999-dlong); 
-    fremlongxxx = fabs((double) dlong) - trunc(fabs(dlong));         
+    ilongxxx = (int) (0.9999999-dlong);
+    fremlongxxx = fabs((double) dlong) - trunc(fabs(dlong));
     ilongxx = (int)(ilongxxx+9.999999)/10;
     ilongxxx = -ilongxxx;
     ilongxx  = -ilongxx;
   }
   if (dlat>=0) {
     ns='n';
-    ilatxxx = (int)dlat;  //truncate    
-    fremlatxxx = dlat - trunc(dlat);         
+    ilatxxx = (int)dlat;  //truncate
+    fremlatxxx = dlat - trunc(dlat);
     ilatxxx = (int)dlat;  //round down
     ilatxx = (ilatxxx)/10;
   }
   else {
     ns='s';
-    ilatxxx = (int)(-dlat);  //truncate    
-    fremlatxxx = fabs(dlat) - trunc(fabs(dlat));// - (double) ilatxxx;         
+    ilatxxx = (int)(-dlat);  //truncate
+    fremlatxxx = fabs(dlat) - trunc(fabs(dlat));// - (double) ilatxxx;
     ilatxxx = (int)(-dlat);  //round down
     ilatxx = (ilatxxx)/10;
     ilatxxx = -ilatxxx;
@@ -1105,7 +1105,7 @@ struct pt {
   struct pt * head_pt_m=NULL;
   struct pt * current_pt_m=NULL;
   struct pt * tail_pt_m=NULL;
-  struct pt * t_pt_m=NULL; 
+  struct pt * t_pt_m=NULL;
 
 
  int good_lists=0;
@@ -1125,8 +1125,8 @@ struct tile_list {
   struct tile_list * head_tile    = NULL;
   struct tile_list * current_tile = NULL;
   struct tile_list * tail_tile    = NULL;
-  struct tile_list * t_tile       = NULL; 
-  
+  struct tile_list * t_tile       = NULL;
+
 
 void erase_tile_list() {
   current_tile=head_tile;
@@ -1135,7 +1135,7 @@ void erase_tile_list() {
     delete head_tile;
     head_tile = current_tile;
   }
-}  
+}
 
 void init_tile_list()
 {
@@ -1153,14 +1153,14 @@ void add_tile(long int tn, pt * sp, pt * ep)
   new_tile->start=sp;
   new_tile->end=ep;
   new_tile->tile_nbr = tn;
- 
+
   if (head_tile!=NULL) {
     current_tile = head_tile;
     while (!done) {
       if (tn <= current_tile->tile_nbr) {  //insert before
         done=true;
         if (current_tile->last!=NULL) { // in list insert
-          new_tile->last = current_tile->last;  
+          new_tile->last = current_tile->last;
           new_tile->next = current_tile;
           current_tile->last=new_tile;
           new_tile->last->next=new_tile;
@@ -1211,8 +1211,8 @@ void write_xml_file()
     fprintf(x_fp,"    <condition>\n      <property>/sim/airspace/enabled</property>\n");
     fprintf(x_fp,"      <property>/sim/%s/enabled</property>\n    </condition>\n  </animation>\n</PropertyList>\n",airspace_enabled_flag[iclass].c_str());
     fclose(x_fp);
-  } 
-  else { 
+  }
+  else {
     fprintf(fp_rep,"WARNING! COULD WRITE TO FILE [%s]\n",airspace_filename_xml);
   }
 }
@@ -1226,70 +1226,70 @@ void write_airspace_texture()
   sprintf(command_str,"");
   switch (iclass) {
     case CLASS_A : {
-      command = "convert -size 256x128 xc:lightblue  -encoding None -font Helvetica-Bold -fill white \\\n"; 
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class A\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      command = "convert -size 256x128 xc:lightblue  -encoding None -font Helvetica-Bold -fill white \\\n";
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class A\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class A\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class A\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
       command += "-rotate 90 \\\n";
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
     break;
-    } 
+    }
     case CLASS_B : {
-      command = "convert -size 256x128 xc:blue  -encoding None -font Helvetica-Bold -fill white \\\n"; 
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class B\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      command = "convert -size 256x128 xc:blue  -encoding None -font Helvetica-Bold -fill white \\\n";
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class B\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class B\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class B\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
       command += "-rotate 90 \\\n";
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
     case CLASS_C : {
-      command = "convert -size 256x128 xc:magenta  -encoding None -font Helvetica-Bold -fill white \\\n"; 
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class C\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      command = "convert -size 256x128 xc:magenta  -encoding None -font Helvetica-Bold -fill white \\\n";
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class C\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class C\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class C\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
       command += "-rotate 90 \\\n";
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
     case CLASS_D : {
-      command = "convert -size 256x128 xc:blue  -encoding None -font Helvetica-Bold -fill white \\\n"; 
+      command = "convert -size 256x128 xc:blue  -encoding None -font Helvetica-Bold -fill white \\\n";
 
       command+="-draw \"rectangle 0,0,64,128\" \\\n";
       command+="-draw \"rectangle 128,0,192,128\" \\\n";
       command+="xc:white -fill black \\\n";
 
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class D\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class D\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class D\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class D\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
       command += "-rotate 90 \\\n";
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
     case CLASS_E : {
-      command = "convert -size 256x128 xc:magenta  -encoding None -font Helvetica-Bold -fill white \\\n"; 
+      command = "convert -size 256x128 xc:magenta  -encoding None -font Helvetica-Bold -fill white \\\n";
 
       command+="-draw \"rectangle 0,0,64,128\" \\\n";
       command+="-draw \"rectangle 128,0,192,128\" \\\n";
       command+="xc:white -fill black \\\n";
 
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class E\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  33,-33 'Class E\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
-      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class E\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);  
+      sprintf(command_str,"-pointsize 15 -gravity Center -draw \"text  -99,-33 'Class E\\n%s\\n%s %s'\" \\\n",picao,pcomm_freq1,pcomm_freq2);
       command += command_str;
       command += "-rotate 90 \\\n";
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
 
 //************************************** special use airspace ***********************************************8
 
@@ -1309,7 +1309,7 @@ void write_airspace_texture()
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
     case CLASS_SD : {
       command ="convert -size 256x128 xc:red  -encoding None -font Helvetica-Bold -fill black \\\n";
       command+="-gravity west \\\n";
@@ -1326,7 +1326,7 @@ void write_airspace_texture()
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
     case CLASS_SM : {
       command ="convert -size 256x128 xc:yellow  -encoding None -font Helvetica-Bold -fill black \\\n";
       command+="-gravity west \\\n";
@@ -1365,7 +1365,7 @@ BOSTON CENTER\n \
 
 
       break;
-    } 
+    }
     case CLASS_SP : {
       command ="convert -size 256x128 xc:grey  -encoding None -font Helvetica-Bold -fill black \\\n";
       command+="-gravity west \\\n";
@@ -1382,7 +1382,7 @@ BOSTON CENTER\n \
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
     case CLASS_SR : {
       command ="convert -size 256x128 xc:grey  -encoding None -font Helvetica-Bold -fill black \\\n";
       command+="-gravity west \\\n";
@@ -1399,7 +1399,7 @@ BOSTON CENTER\n \
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
     case CLASS_ST : {
       command ="convert -size 256x128 xc:grey  -encoding None -font Helvetica-Bold -fill black \\\n";
       command+="-gravity west \\\n";
@@ -1416,7 +1416,7 @@ BOSTON CENTER\n \
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    } 
+    }
     case CLASS_SW : {
       command ="convert -size 256x128 xc:red  -encoding None -font Helvetica-Bold -fill black \\\n";
       command+="-gravity west \\\n";
@@ -1433,10 +1433,10 @@ BOSTON CENTER\n \
       sprintf(command_str,"-compress RLE SGI:%s\n",airspace_texture_filename);
       command += command_str;
       break;
-    }   
+    }
   }
-  //string 
- // command = command_str; 
+  //string
+ // command = command_str;
 // I put the string in the report file for debugging and tweaking experiments...
   fprintf(fp_rep,"Create rgb file with command: [%s]\n",command.c_str());
 //  printf("Create rgb file with command: [%s]\n",command.c_str());
@@ -1451,7 +1451,7 @@ void write_ac_header()
   long int ttn = current_tile->tile_nbr;
   bool done=false;
   while (!done) {
-    if (t_tile->tile_nbr==ttn) {  
+    if (t_tile->tile_nbr==ttn) {
       nkids++;
       t_tile=t_tile->next;
     }
@@ -1471,7 +1471,7 @@ void write_ac_header()
 }
 void ac_from_wgs_84(double dlatc, double dlongc, double dlatp, double dlongp,double *ac_x, double *ac_y)
 {
-  double start_az; 
+  double start_az;
   double az2;
   double r;
 
@@ -1480,7 +1480,7 @@ void ac_from_wgs_84(double dlatc, double dlongc, double dlatp, double dlongp,dou
   start_az+=180.0; //get ac to flightgear bearings aligned
 
   *ac_x = r * cos(start_az*SGD_DEGREES_TO_RADIANS);
-  
+
   *ac_y = r * sin(start_az*SGD_DEGREES_TO_RADIANS);
 
 }
@@ -1506,10 +1506,10 @@ void write_kid(double dlatc, double dlongc, double zlow, double zhigh)
 
   if (use_texture[iclass]) {
 //    sprintf(airspace_texture_filename,"%s/%s",airspace_texture_path.c_str(),airspace_texture[iclass].c_str());
-    fprintf(ac_fp,"texture \"%s\"\n",airspace_texture_filename);  
-/*  symbolic link design abandoned in favor of signed textures 
-    string command = "ln -s  "; 
-    command += airspace_texture_filename; // SGPath(airspace_texture_filename).dir();  
+    fprintf(ac_fp,"texture \"%s\"\n",airspace_texture_filename);
+/*  symbolic link design abandoned in favor of signed textures
+    string command = "ln -s  ";
+    command += airspace_texture_filename; // SGPath(airspace_texture_filename).dir();
     command += " ";
     command += SGPath(airspace_filename).dir();
     command += "/";
@@ -1538,7 +1538,7 @@ void write_kid(double dlatc, double dlongc, double zlow, double zhigh)
   numsurf = npts-1;
   fprintf(ac_fp,"numvert %d    #origin at [%11.6f] - [%11.6f]  npts %d low alt [%f] high alt [%f]\n",numvert,dlatc, dlongc,npts,zlow,zhigh);
   if (numvert!=0) {
-  cp = sp;    
+  cp = sp;
 
 // need to translate the x, y pts into their metric units with the origin at the center of the tile...
   ix=0;
@@ -1550,8 +1550,8 @@ void write_kid(double dlatc, double dlongc, double zlow, double zhigh)
     if (cp!=ep) cp = cp->next;
     else done=true;
   }
-  cp = sp; 
-  done=false;    
+  cp = sp;
+  done=false;
   while (!done) {
     ac_from_wgs_84(dlatc, dlongc, cp->yp, cp->xp,&ac_x, &ac_y);
     fprintf(ac_fp,"  %12.2f  %12.2f  %12.2f   # pt(%4d) %11.6f  %11.6f  %11.6f\n", ac_x, zhigh, ac_y, ix, cp->xp, zhigh, cp->yp);
@@ -1578,12 +1578,12 @@ bool open_airspace_file()
  // cout << command << endl;
   system(command.c_str());
   ac_fp = fopen(airspace_filename,"w+");
-  if (ac_fp!=NULL) { 
+  if (ac_fp!=NULL) {
      write_ac_header();
      write_xml_file(); //now that we know nkids...
      return true;
   }
-  else { 
+  else {
     fprintf(fp_rep,"WARNING! COULD NOT OPEN FILE [%s]\n",airspace_filename);
     return false;
   }
@@ -1600,8 +1600,8 @@ void process_tile_file()
   if (t_fp!=NULL) {
     fprintf(t_fp,"%s\n",tile_addline);
     fclose(t_fp);
-  } 
-  else { 
+  }
+  else {
     fprintf(fp_rep,"WARNING! COULD NOT APPEND TO FILE [%s]\n",tile_filename);
   }
 }
@@ -1619,10 +1619,10 @@ void set_tile_info(double * dlatc, double * dlongc)
   double ax, ay;
   double divisor;
   divisor = 1.0/sg_bucket_span(current_tile->start->next->yp);
-  x = (current_tile->start->xp + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed" 
-  y = (current_tile->start->yp  + 1000.0)*8.0;  
-  xn= (current_tile->start->next->xp + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed" 
-  yn= (current_tile->start->next->yp  + 1000.0)*8.0;  
+  x = (current_tile->start->xp + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed"
+  y = (current_tile->start->yp  + 1000.0)*8.0;
+  xn= (current_tile->start->next->xp + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed"
+  yn= (current_tile->start->next->yp  + 1000.0)*8.0;
 
   ax= (x+xn)/2.0;
   ay= (y+yn)/2.0;
@@ -1632,15 +1632,15 @@ void set_tile_info(double * dlatc, double * dlongc)
   *dlatc  =ay;
   *dlongc =ax;
 
-  set_subpath_for(ay,ax); //current_tile->start->next->yp, current_tile->start->next->xp);   
-  sprintf(airspace_filename, "%s/Objects/%s%s-%d.ac", output_base.c_str(), subpath, bdry_ident_safe,current_tile->tile_nbr);
-  if (use_texture[iclass]) sprintf(airspace_texture_filename, "%s/Objects/%s%s-%d.rgb", output_base.c_str(), subpath, bdry_ident_safe,current_tile->tile_nbr);
-  sprintf(airspace_filename_xml, "%s/Objects/%s%s-%d.xml", output_base.c_str(), subpath, bdry_ident_safe,current_tile->tile_nbr);
-  sprintf(tile_addline,"OBJECT_STATIC %s-%d.xml %f %f %f 0.00\n",bdry_ident_safe,current_tile->tile_nbr, ax, ay, altitude_high*SG_FEET_TO_METER);
-  sprintf( tile_filename, "%s/Objects/%s%d.stg", output_base.c_str(), subpath, current_tile->tile_nbr);
+  set_subpath_for(ay,ax); //current_tile->start->next->yp, current_tile->start->next->xp);
+  snprintf(airspace_filename, 1000, "%s/Objects/%s%s-%d.ac", output_base.c_str(), subpath, bdry_ident_safe,current_tile->tile_nbr);
+  if (use_texture[iclass]) snprintf(airspace_texture_filename, 1000, "%s/Objects/%s%s-%d.rgb", output_base.c_str(), subpath, bdry_ident_safe,current_tile->tile_nbr);
+  snprintf(airspace_filename_xml, 1000, "%s/Objects/%s%s-%d.xml", output_base.c_str(), subpath, bdry_ident_safe,current_tile->tile_nbr);
+  snprintf(tile_addline, 1000, "OBJECT_STATIC %s-%d.xml %f %f %f 0.00\n",bdry_ident_safe,current_tile->tile_nbr, ax, ay, altitude_high*SG_FEET_TO_METER);
+  snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg", output_base.c_str(), subpath, current_tile->tile_nbr);
   process_tile_file();
   open_airspace_file();
-} 
+}
 
 void process_tile_list()
 {
@@ -1652,8 +1652,8 @@ void process_tile_list()
 
   int ix;
 
-  long int ctn; 
- 
+  long int ctn;
+
   int nk;
 
   current_tile = head_tile;
@@ -1684,7 +1684,7 @@ void process_tile_list()
 }
 
 void create_tile_list()
-{ 
+{
   int ix;
   struct pt * hp = head_pt_m;
   struct pt * cp = hp;
@@ -1725,14 +1725,14 @@ void create_tile_list()
     typ2 =  cp->next->yp;
 
     tile_n = gen_tilenum( (txp+txp2)/2.0, (typ+typ2)/2.0);
- 
+
     if (tile_n != last_tile) {
       tile_changes++;
       endpt=cp;
       add_tile(last_tile,startpt,endpt);
       startpt=cp;
       last_tile = tile_n;
-    }  
+    }
 
     cp = cp->next;
   }
@@ -1749,7 +1749,7 @@ void create_tile_list()
 
 
 void list_line(  struct pt * hp)
-{ 
+{
   int ix;
   struct pt * cp = hp;
   struct pt * sp = hp;
@@ -1779,13 +1779,13 @@ void list_line(  struct pt * hp)
     typ2 =  cp->next->yp;
 
     tile_n = gen_tilenum( (txp+txp2)/2.0, (typ+typ2)/2.0);
-    if (last_tile<0) startpt=cp; 
+    if (last_tile<0) startpt=cp;
     if (tile_n != last_tile) {
       tile_changes++;
       if (tile_changes>0) {
         endpt=cp;
       }
-    }  
+    }
 
     last_tile = tile_n;
 
@@ -1847,7 +1847,7 @@ void add_pts_to_master()
   else {
     head_pt_m=head_pt;
     current_pt_m=head_pt_m;
-    tail_pt_m=head_pt_m;  
+    tail_pt_m=head_pt_m;
   }
   current_pt_m=head_pt_m;
   head_pt=NULL;
@@ -1860,7 +1860,7 @@ void erase_pt_list() {
     delete head_pt;
     head_pt = current_pt;
   }
-}  
+}
 
 void erase_master_list() {
   current_pt_m=head_pt_m;
@@ -1870,7 +1870,7 @@ void erase_master_list() {
     delete head_pt_m;
     head_pt_m = current_pt_m;
   }
-}  
+}
 
 void init_pt_list()
 {
@@ -1883,8 +1883,12 @@ void add_pt(double x, double y)
   struct pt * new_pt = new struct pt;
   new_pt->xp=x;
   new_pt->yp=y;
-  strcpy(new_pt->seg_nbr,sseg_nbr);
+
+  strncpy(new_pt->seg_nbr, sseg_nbr, 6);
+  new_pt->seg_nbr[5] = '\0';
+
   new_pt->last=new_pt->next=NULL;
+
   if (head_pt!=NULL) {
     current_pt = head_pt;
     while (!done) {
@@ -1937,7 +1941,7 @@ void add_pt(double x, double y)
             }
           }
           else { //insert after ?
-            if (y!=current_pt->yp) {          
+            if (y!=current_pt->yp) {
               if (current_pt->next!=NULL) current_pt = current_pt->next;
               else {
                 done=true;
@@ -1951,7 +1955,7 @@ void add_pt(double x, double y)
               delete new_pt;
             }
           }
-        } 
+        }
       }
     }
   }
@@ -1968,13 +1972,13 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
   int ntilespan;
 
   double x;  // x and y are in "indexed" coordinates as tiles are 0-7 by 0-7...
-  double y;  
+  double y;
 
   double xn;
   double yn;
 
   double sx;  // x and y are in "indexed" coordinates as tiles are 0-7 by 0-7...
-  double sy;  
+  double sy;
 
   double sxn;
   double syn;
@@ -1988,9 +1992,9 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
 
   double m;
   double b;
-     
+
   bool swap_flag=false;
- 
+
 //******* note: line needs further splitting if begining and ending lattitudes have different bucket spans
   set_bucket(dlong,dlat);
   double check_divisor = 1.0/sg_bucket_span(dlat2);
@@ -1999,7 +2003,7 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
     fprintf(fp_rep,"WARNING: Bucket span divisor ranges from %f to %f, using larger divisor to divide lines\n",divisor, check_divisor);
   //use larger divisor or first vertically chop line up...
   //use larger divisor and you get say two panes in the tile instead one when the line drawing goes to one pane per line segment...
-    if (divisor < check_divisor) divisor = check_divisor; 
+    if (divisor < check_divisor) divisor = check_divisor;
   }
   if (gen_tilenum(dlong,dlat)!=gen_tilenum(dlong2,dlat2)) {
  //   printf("Line crosses tile boundaries\n");
@@ -2009,7 +2013,7 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
     if (fabs(delta_long)>fabs(delta_lat)) delta_max= delta_long; else delta_max=delta_lat;
 
     ntilespan = (int) ((fabs(delta_max)/0.125)+1.0);
-  
+
     if (ntilespan>maxtilespan) maxtilespan=ntilespan;
 //********* a few words on why the arbitrary tranform:
 //********* you then have numbers on the scalar 0, 1, 2, .... which are then the tile boundaries
@@ -2018,10 +2022,10 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
 //********* then.. generate the line segments from p  ....p.....p
 //*********                                         0      i     n
 //********* there will be n-1 of them...
-    x = (dlong + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed" 
-    y = (dlat  + 1000.0)*8.0;  
-    xn= (dlong2 + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed" 
-    yn= (dlat2  + 1000.0)*8.0;  
+    x = (dlong + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed"
+    y = (dlat  + 1000.0)*8.0;
+    xn= (dlong2 + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed"
+    yn= (dlat2  + 1000.0)*8.0;
 
     sx=x;
     sy=y;
@@ -2030,14 +2034,14 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
 
 //    printf("original coordinates are      %f , %f  transformed coordinates %f , %f\n",dlong,dlat,x,y);
 //    printf("                              %f , %f                          %f , %f\n",dlong2,dlat2,xn,yn);
-//    printf("inverted transforms           %f , %f\n",x/divisor-1000.0, y/8.0-1000.0);  
-//    printf("                              %f , %f\n",xn/divisor-1000.0, yn/8.0-1000.0);  
+//    printf("inverted transforms           %f , %f\n",x/divisor-1000.0, y/8.0-1000.0);
+//    printf("                              %f , %f\n",xn/divisor-1000.0, yn/8.0-1000.0);
 
     init_pt_list();
 
     // start list with end points...
 
-    add_pt( x,  y);  
+    add_pt( x,  y);
     add_pt( xn, yn);
 
     if (x>xn) { //swap pt order...
@@ -2049,7 +2053,7 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
       yn=lasty;
       lastx=xn;
       lasty=yn;
-    } 
+    }
     if (fabs(delta_long) < SG_EPSILON) {  //n-s line
        // i.e. x is fixed
       if (y>yn) { //swap y order
@@ -2057,7 +2061,7 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
         y=yn;
         yn=lasty;
         lasty=y;
-      }   
+      }
       if ((int) y==(int) yn) {
          ; // printf("ns1) y range is singular for %f to %f\n",y,yn);
       }
@@ -2069,7 +2073,7 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
         }
         else {
           iy=(int) yn;
-          add_pt( x, (double) iy);     
+          add_pt( x, (double) iy);
         }
       }
     }
@@ -2088,16 +2092,16 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
           }
           else {
             ix=(int) xn;
-            add_pt( (double) ix,  y);     
+            add_pt( (double) ix,  y);
           }
         }
       }
       else {  // y=mx+b geometry...
-    
+
         m = (yn-y)/(xn-x);
         b = y-m*x;
 
-        // check order 
+        // check order
         if (x>xn) { //swap pt order...
           lastx=x;
           lasty=y;
@@ -2107,7 +2111,7 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
           yn=lasty;
           lastx=xn;
           lasty=yn;
-        } 
+        }
         lasty = y;
         lastx = x;
         //y=mx+b
@@ -2130,8 +2134,8 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
               else {
                 iy=(int) yn;
                 add_pt( ((double)iy-b)/m , (double)iy);
-              } 
-            } 
+              }
+            }
           }
           else { //y decreases with x
             if ((int) y==(int) yn) {
@@ -2148,13 +2152,13 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
                 }
               }
               else {
-             //   printf("6) y ranges from %f through %d up to %f\n", yn, (int) y, y);   
+             //   printf("6) y ranges from %f through %d up to %f\n", yn, (int) y, y);
                 iy=(int) y;
                 add_pt( ((double)iy-b)/m , (double)iy);
-              }  
-            } 
+              }
+            }
           }
-        }  
+        }
         else {
           if ((int)x+1 < (int)xn) {
           //  printf("2) x ranges from %f to %d through %d up to %f\n", x, (int) x+1, (int) xn, xn);
@@ -2165,7 +2169,7 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
           else {
           //  printf("3) x ranges from %f through %d up to %f\n", x, (int) xn, xn);
             ix=(int) xn;
-            add_pt( (double) ix,  m*((double)ix)+b);     
+            add_pt( (double) ix,  m*((double)ix)+b);
           }
           // y range then...
           if (y<yn) { // y increases with x
@@ -2180,11 +2184,11 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
                 }
               }
               else {
-            //    printf("9) y ranges from %f through %d up to %f\n", y, (int) yn, yn); 
+            //    printf("9) y ranges from %f through %d up to %f\n", y, (int) yn, yn);
                 iy=(int) yn;
                 add_pt( ((double)iy-b)/m , (double)iy);
-              }   
-            } 
+              }
+            }
           }
           else { //y decreases with x
             if ((int) y==(int) yn) {
@@ -2198,37 +2202,37 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
                 }
               }
               else {
-            //    printf("12) y ranges from %f through %d up to %f\n", yn, (int) y, y);   
+            //    printf("12) y ranges from %f through %d up to %f\n", yn, (int) y, y);
                 iy=(int) y;
-                add_pt( ((double)iy-b)/m , (double)iy); 
-              } 
-            } 
+                add_pt( ((double)iy-b)/m , (double)iy);
+              }
+            }
           }
-        }// y=mx+b 
+        }// y=mx+b
       }// e/w?
     }// n/s?
     //assuming ya lived to reach here what are the pts....
   } //line crossing tile boundaries
   else {//line lies within tile boundaries
   //  printf("line is within tile boundaries\n");
-    x = (dlong + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed" 
-    y = (dlat  + 1000.0)*8.0;  
-    xn= (dlong2 + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed" 
-    yn= (dlat2  + 1000.0)*8.0;  
+    x = (dlong + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed"
+    y = (dlat  + 1000.0)*8.0;
+    xn= (dlong2 + 1000.0)*divisor;  // arbitrary transform to keep math positive and "indexed"
+    yn= (dlat2  + 1000.0)*8.0;
  //   printf("original coordinates are      %f , %f  transformed coordinates %f , %f\n",dlong,dlat,x,y);
  //   printf("                              %f , %f                          %f , %f\n",dlong2,dlat2,xn,yn);
- //   printf("inverted transforms           %f , %f\n",x/divisor-1000.0, y/8.0-1000.0);  
- //   printf("                              %f , %f\n",xn/divisor-1000.0, yn/8.0-1000.0);  
+ //   printf("inverted transforms           %f , %f\n",x/divisor-1000.0, y/8.0-1000.0);
+ //   printf("                              %f , %f\n",xn/divisor-1000.0, yn/8.0-1000.0);
     init_pt_list();
 
     // start list with end points...
 
-    add_pt( x,  y);  
+    add_pt( x,  y);
     add_pt( xn, yn);
     if (x>xn) { //swap pt order...
     //        printf("swap pt order...\n");
   //    if (swap_flag) swap_flag=false else swap_flag=true;
-    }   
+    }
   }
   current_pt=head_pt;
   ix=1;
@@ -2245,29 +2249,29 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
       current_pt->xp =  (current_pt->xp/divisor)-1000.0;
       current_pt->yp =  (current_pt->yp/8.0)-1000.0;
       ix++;
-      current_pt = current_pt->next;  
+      current_pt = current_pt->next;
     }
   }
   else {
     fprintf(fp_rep,"Warning: create_line:current_pt is null\n");
   }
   current_pt=head_pt;
-  if (fabs(dlong-current_pt->xp) < SG_EPSILON ) { 
-    if (fabs(dlat-current_pt->yp) < SG_EPSILON ) { 
+  if (fabs(dlong-current_pt->xp) < SG_EPSILON ) {
+    if (fabs(dlat-current_pt->yp) < SG_EPSILON ) {
       ; //printf("and y checks\n");
     }
     else {
-      if (fabs(dlat2-current_pt->yp) < SG_EPSILON ) { 
+      if (fabs(dlat2-current_pt->yp) < SG_EPSILON ) {
       //  printf("but y looks like yn, swap\n");
         swap_flag=true;
       }
       else {
         fprintf(fp_rep,"(1) WARNING first point is neither x,y or xn, yn\n");
       }
-    }  
+    }
   }
   else {
-    if (fabs(dlong2-current_pt->xp) < SG_EPSILON ) { 
+    if (fabs(dlong2-current_pt->xp) < SG_EPSILON ) {
       //printf("first point looks like xn swap the order\n");
       swap_flag=true;
     }
@@ -2279,10 +2283,10 @@ void create_line(double dlong, double dlat, double dlong2, double dlat2)
     current_pt=head_pt;
     while (current_pt!=NULL) {
       t_pt=current_pt;
-      end_pt=current_pt; 
+      end_pt=current_pt;
       current_pt = current_pt->next;
       t_pt->next = t_pt->last;
-      t_pt->last = current_pt;      
+      t_pt->last = current_pt;
     }
     t_pt=head_pt;
     head_pt=end_pt;
@@ -2296,7 +2300,7 @@ void create_cw_arc(double starta, double enda, double radnm, double clong, doubl
 //72
 //setup for clockwise arc
 #define NUM_ARC_SEGMENTS 72
-  double sa; 
+  double sa;
   double ea;
   double ca;
   double ca_norm;
@@ -2326,7 +2330,7 @@ void create_cw_arc(double starta, double enda, double radnm, double clong, doubl
   coordinates[0][1]=dlats;
   coordinates[NUM_ARC_SEGMENTS][0]=dlonge;
   coordinates[NUM_ARC_SEGMENTS][1]=dlate;
- 
+
   for (i=1; i<NUM_ARC_SEGMENTS; i++) {
     geo_direct_wgs_84( 0.0 , clat, clong, ca, radnm*SG_NM_TO_METER, &yy, &xx, &az2);
     if (fabs(xx) < SG_EPSILON) xx=0.0;
@@ -2361,7 +2365,7 @@ void create_cw_arc(double starta, double enda, double radnm, double clong, doubl
 
 void create_ccw_arc(double starta, double enda, double radnm, double clong, double clat, double dlongs, double dlats, double dlonge, double dlate)
 {
-  double sa; 
+  double sa;
   double ea;
   double ca;
   double ca_norm;
@@ -2396,7 +2400,7 @@ void create_ccw_arc(double starta, double enda, double radnm, double clong, doub
   for (i=1; i<NUM_ARC_SEGMENTS; i++) {                       //   lat  long
     geo_direct_wgs_84( 0.0 , clat, clong, ca, radnm*SG_NM_TO_METER, &yy, &xx, &az2);
     if (fabs(xx) < SG_EPSILON) xx=0.0;
-    if (fabs(yy) < SG_EPSILON) yy=0.0; 
+    if (fabs(yy) < SG_EPSILON) yy=0.0;
     coordinates[i][0]=xx; //long
     coordinates[i][1]=yy; //lat
     geo_inverse_wgs_84(0.0, clat, clong, yy, xx, &az1, &az2, &s);
@@ -2428,7 +2432,7 @@ void create_ccw_arc(double starta, double enda, double radnm, double clong, doub
 void create_circle(double radnm, double clong, double clat)
 {
 //72 is nice and smooth on those humongous Class B outer rings...
-#define NUM_SEGMENTS 72 
+#define NUM_SEGMENTS 72
   int i;
 //  double vertices[NUM_SEGMENTS][2];
   double coordinates[NUM_SEGMENTS][2];
@@ -2438,7 +2442,7 @@ void create_circle(double radnm, double clong, double clat)
   double az1;
   double az2;
   double s;
-  
+
 //unit circle
   for (i=0; i<NUM_SEGMENTS; i++) {
     geo_direct_wgs_84( 0.0 , clat, clong, (double)(i)*delta_d, radnm*SG_NM_TO_METER, &yy, &xx, &az2);
@@ -2462,30 +2466,30 @@ void set_subpath()
 {
   if (dlong>=0.0) {
     ew='e';
-    ilongxxx    = (int) dlong;  //truncate    
-    fremlongxxx = dlong - trunc(dlong); //(double) ilongxxx;         
-    ilongxxx    = (int) (dlong+0.999999);  
+    ilongxxx    = (int) dlong;  //truncate
+    fremlongxxx = dlong - trunc(dlong); //(double) ilongxxx;
+    ilongxxx    = (int) (dlong+0.999999);
     ilongxx     = (int) (ilongxxx+9.999999)/10;
   }
   else {
     ew ='w';
-    ilongxxx = (int) (0.9999999-dlong); 
-    fremlongxxx = fabs((double) dlong) - trunc(fabs(dlong));         
+    ilongxxx = (int) (0.9999999-dlong);
+    fremlongxxx = fabs((double) dlong) - trunc(fabs(dlong));
     ilongxx = (int)(ilongxxx+9.999999)/10;
     ilongxxx = -ilongxxx;
     ilongxx  = -ilongxx;
   }
   if (dlat>=0) {
     ns='n';
-    ilatxxx = (int)dlat;  //truncate    
-    fremlatxxx = dlat - trunc(dlat);         
+    ilatxxx = (int)dlat;  //truncate
+    fremlatxxx = dlat - trunc(dlat);
     ilatxxx = (int)dlat;  //round down
     ilatxx = (ilatxxx)/10;
   }
   else {
     ns='s';
-    ilatxxx = (int)(-dlat);  //truncate    
-    fremlatxxx = fabs(dlat) - trunc(fabs(dlat));// - (double) ilatxxx;         
+    ilatxxx = (int)(-dlat);  //truncate
+    fremlatxxx = fabs(dlat) - trunc(fabs(dlat));// - (double) ilatxxx;
     ilatxxx = (int)(-dlat);  //round down
     ilatxx = (ilatxxx)/10;
     ilatxxx = -ilatxxx;
@@ -2523,7 +2527,7 @@ double decode_altitude(char *a)
   }
   if (a[0]=='F') {
     fl=true;
-    i2=2; 
+    i2=2;
   }
   while (isdigit(a[i2])) {
     alt_digits[i]=a[i2];
@@ -2538,7 +2542,7 @@ double decode_altitude(char *a)
     type_digits[j]=0;
   }
   if (alt_digits[0]==0) {
-    altitude=0.0; 
+    altitude=0.0;
   }
   else {
     sscanf(alt_digits,"%f",&small_alt);
@@ -2550,8 +2554,8 @@ double decode_altitude(char *a)
   return altitude;
 }
 
-void set_floor_alt()  // sets agl's artificially to zero when alt_low_type is "AGL" 
-{ 
+void set_floor_alt()  // sets agl's artificially to zero when alt_low_type is "AGL"
+{
   floor_alt = altitude_low-altitude_high;
   if (strncmp(alt_low_type,"AGL",3) ==0 ) floor_alt = -altitude_high;
 }
@@ -2609,7 +2613,7 @@ void decode_line_parameters()
   dlatp1 = strtod((const char *)&swgs_dlat1,NULL);
   dlongp2 = strtod((const char *)&swgs_dlong2,NULL);
   dlatp2 = strtod((const char *)&swgs_dlat2,NULL);
-          
+
   geo_inverse_wgs_84(0.0, dlatp1, dlongp1, dlatp2,dlongp2, &start_az, &az2,&start_r);
   start_r*=SG_METER_TO_NM;
   do_decode_radius_from_start_r();
@@ -2619,13 +2623,13 @@ void decode_arc_parameters()
 {
   dlongc = strtod((const char *)&swgs_dlong0,NULL);
   dlatc = strtod((const char *)&swgs_dlat0,NULL);
-  if (strncmp(sshap,"R",1)==0) { // R - CLOCKWISE ARC 
+  if (strncmp(sshap,"R",1)==0) { // R - CLOCKWISE ARC
     dlongp1 = strtod((const char *)&swgs_dlong1,NULL);
     dlatp1 = strtod((const char *)&swgs_dlat1,NULL);
     dlongp2 = strtod((const char *)&swgs_dlong2,NULL);
     dlatp2 = strtod((const char *)&swgs_dlat2,NULL);
   }
-  if (strncmp(sshap,"L",1)==0) { // R - COUNTERCLOCKWISE ARC 
+  if (strncmp(sshap,"L",1)==0) { // R - COUNTERCLOCKWISE ARC
     dlongp2 = strtod((const char *)&swgs_dlong1,NULL);
     dlatp2 = strtod((const char *)&swgs_dlat1,NULL);
     dlongp1 = strtod((const char *)&swgs_dlong2,NULL);
@@ -2636,7 +2640,7 @@ void decode_arc_parameters()
 
   start_r*=SG_METER_TO_NM;
   end_r*=SG_METER_TO_NM;
-  ave_r = (start_r+end_r)/2.0;      
+  ave_r = (start_r+end_r)/2.0;
   ave_r = round(ave_r*10.0)/10.0;
 
   if ( fabs(ave_r-start_r) > fabs(ave_r-end_r)) r_diff= fabs(ave_r-start_r); else r_diff= fabs(ave_r-end_r);
@@ -2662,8 +2666,8 @@ void do_tile_update()
       fprintf(ft,"%s\n",tile_addline);
       fclose(ft);
       fprintf(fp_rep,"added line: [%s]\nto file: [%s]\n",tile_addline,tile_filename);
-    } 
-    else { 
+    }
+    else {
       fprintf(fp_rep,"WARNING! COULD NOT APPEND TO FILE [%s]\n",tile_filename);
     }
   }
@@ -2676,7 +2680,7 @@ void do_tile_update()
 #define SIGN_HEIGHT_ABOVE_T_WAYPOINT 100.0
 
 
-void safe_line(char * tl) 
+void safe_line(char * tl)
 {
   int i=0;
   while (tl[i]!='\0') {
@@ -2698,10 +2702,10 @@ void write_sign_files()
   set_subpath();
   set_bucket(dlong,dlat);
   tilenum = gen_index();
-  sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
-  sprintf(tile_addline,"OBJECT_STATIC %s.xml %s %s %6.1f 0.0\n",airport_icao,wgs_dlong,wgs_dlat, (d_elev+SIGN_HEIGHT_ABOVE_FIELD)*SG_FEET_TO_METER);
+  snprintf( tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
+  snprintf(tile_addline, 1000, "OBJECT_STATIC %s.xml %s %s %6.1f 0.0\n",airport_icao,wgs_dlong,wgs_dlat, (d_elev+SIGN_HEIGHT_ABOVE_FIELD)*SG_FEET_TO_METER);
   fprintf(fp_rep,"update tile file [%s]\nwith line [%s]\n",tile_filename,tile_addline);
-  string command = "mkdir -p "; 
+  string command = "mkdir -p ";
   command += SGPath(tile_filename).dir();
   // cout << command << endl;
   system(command.c_str());
@@ -2709,12 +2713,12 @@ void write_sign_files()
   if (ft!=NULL) {
     fprintf(ft,"%s\n",tile_addline);
     fclose(ft);
-  } 
-  else { 
+  }
+  else {
      fprintf(fp_rep,"WARNING! COULD NOT APPEND TO FILE [%s]\n",tile_filename);
   }
 // write xml file
-  sprintf( filename, "%s/Objects/%s%s.xml",output_base.c_str(), subpath,airport_icao);
+  snprintf(filename, 1000, "%s/Objects/%s%s.xml",output_base.c_str(), subpath,airport_icao);
   fprintf(fp_rep,"write xml file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2726,7 +2730,7 @@ void write_sign_files()
     fclose(s_fp);
   }
 // write ac file
-  sprintf( filename, "%s/Objects/%s%s.ac",output_base.c_str(), subpath,airport_icao);
+  snprintf(filename, 1000, "%s/Objects/%s%s.ac",output_base.c_str(), subpath,airport_icao);
   fprintf(fp_rep,"write ac file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2737,24 +2741,24 @@ void write_sign_files()
   }
 //create rgb file
 
-  
+
   char command_str[1000];
 
   char * st = lookup_state((char *)&state_prov);
-  if (strlen(st)!=2) 
-    sprintf(command_str,"convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill black -pointsize 100 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 20 -draw \"text 0,40 '%s'\" -compress RLE SGI:",
+  if (strlen(st)!=2)
+    snprintf(command_str, 1000, "convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill black -pointsize 100 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 20 -draw \"text 0,40 '%s'\" -compress RLE SGI:",
            airport_icao,name);
   else
-    sprintf(command_str,"convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill black -pointsize 100 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 20 -draw \"text 0,40 '%s, %s'\" -compress RLE SGI:",
+    snprintf(command_str, 1000, "convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill black -pointsize 100 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 20 -draw \"text 0,40 '%s, %s'\" -compress RLE SGI:",
            airport_icao,name,st);
-  
-  //string 
-  command = command_str; 
+
+  //string
+  command = command_str;
   command += output_base.c_str();
   command += "/Objects/";
   command += subpath;
   command += airport_icao;
-  command += ".rgb"; 
+  command += ".rgb";
   //cout << "create rgb file: ]" <<command << endl;
   fprintf(fp_rep,"Create rgb file: [%s]\n",command.c_str());
   system(command.c_str());
@@ -2773,8 +2777,8 @@ void write_sign_files_special( double xlat, double xlong, double x_elev)
   set_subpath();
   set_bucket(dlong,dlat);
   tilenum = gen_index();
-  sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
-  sprintf(tile_addline,"OBJECT_STATIC %s.xml %f %f %6.1f 0.0\n",bdry_ident_safe,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_FIELD)*SG_FEET_TO_METER);
+  snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
+  snprintf(tile_addline, 1000, "OBJECT_STATIC %s.xml %f %f %6.1f 0.0\n",bdry_ident_safe,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_FIELD)*SG_FEET_TO_METER);
   fprintf(fp_rep,"update tile file [%s]\nwith line [%s]\n",tile_filename,tile_addline);
   string command = "mkdir -p "; command += SGPath(tile_filename).dir();
   // cout << command << endl;
@@ -2783,12 +2787,12 @@ void write_sign_files_special( double xlat, double xlong, double x_elev)
   if (ft!=NULL) {
     fprintf(ft,"%s\n",tile_addline);
     fclose(ft);
-  } 
-  else { 
+  }
+  else {
     fprintf(fp_rep,"WARNING! COULD NOT APPEND TO FILE [%s]\n",tile_filename);
   }
 // write xml file
-  sprintf( filename, "%s/Objects/%s%s.xml",output_base.c_str(), subpath,bdry_ident_safe);
+  snprintf(filename, 1000, "%s/Objects/%s%s.xml",output_base.c_str(), subpath,bdry_ident_safe);
   fprintf(fp_rep,"write xml file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2800,7 +2804,7 @@ void write_sign_files_special( double xlat, double xlong, double x_elev)
     fclose(s_fp);
   }
 // write ac file
-  sprintf( filename, "%s/Objects/%s%s.ac",output_base.c_str(), subpath, bdry_ident_safe);
+  snprintf(filename, 1000, "%s/Objects/%s%s.ac",output_base.c_str(), subpath, bdry_ident_safe);
   fprintf(fp_rep,"write ac file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2811,16 +2815,16 @@ void write_sign_files_special( double xlat, double xlong, double x_elev)
   }
 //create rgb file
   char command_str[1000];
-  sprintf(command_str,"convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill black -pointsize 55 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 20 -draw \"text 0,40 '%s'\" -compress RLE SGI:",
+  snprintf(command_str, 1000, "convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill black -pointsize 55 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 20 -draw \"text 0,40 '%s'\" -compress RLE SGI:",
           bdry_ident_safe,pname);
-  
- // string 
-  command = command_str; 
+
+ // string
+  command = command_str;
   command += output_base.c_str();
   command += "/Objects/";
   command += subpath;
   command += bdry_ident_safe;
-  command += ".rgb"; 
+  command += ".rgb";
 //  cout << "create rgb file: ]" <<command << endl;
   fprintf(fp_rep,"Create rgb file: [%s]\n",command.c_str());
 
@@ -2844,9 +2848,9 @@ void write_sign_files_navaid( double xlat, double xlong, double x_elev)
   set_subpath();
   set_bucket(dlong,dlat);
   tilenum = gen_index();
-  sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
-//  sprintf(tile_addline,"OBJECT_STATIC %s.xml %f %f %6.1f 0.0\n",nav_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER);
-  sprintf(tile_addline,"OBJECT_STATIC %s.xml %f %f %6.1f 0.0\nOBJECT_STATIC na-pillar.xml %f %f 0.0 0.0\n",nav_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER,dlong,dlat);
+  snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum);
+  // snprintf(tile_addline, 1000, "OBJECT_STATIC %s.xml %f %f %6.1f 0.0\n",nav_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER);
+  snprintf(tile_addline, 1000, "OBJECT_STATIC %s.xml %f %f %6.1f 0.0\nOBJECT_STATIC na-pillar.xml %f %f 0.0 0.0\n",nav_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER,dlong,dlat);
 
   fprintf(fp_rep,"update tile file [%s]\nwith line [%s]\n",tile_filename,tile_addline);
   string command = "mkdir -p "; command += SGPath(tile_filename).dir();
@@ -2856,12 +2860,12 @@ void write_sign_files_navaid( double xlat, double xlong, double x_elev)
   if (ft!=NULL) {
     fprintf(ft,"%s\n",tile_addline);
     fclose(ft);
-  } 
-  else { 
+  }
+  else {
      fprintf(fp_rep,"WARNING! COULD NOT APPEND TO FILE [%s]\n",tile_filename);
   }
 // write xml file
-  sprintf( filename, "%s/Objects/%s%s.xml",output_base.c_str(), subpath,nav_ident);
+  snprintf(filename, 1000, "%s/Objects/%s%s.xml",output_base.c_str(), subpath,nav_ident);
   fprintf(fp_rep,"write xml file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2873,7 +2877,7 @@ void write_sign_files_navaid( double xlat, double xlong, double x_elev)
     fclose(s_fp);
   }
 // write ac file
-  sprintf( filename, "%s/Objects/%s%s.ac",output_base.c_str(), subpath, nav_ident);
+  snprintf(filename, 1000, "%s/Objects/%s%s.ac",output_base.c_str(), subpath, nav_ident);
   fprintf(fp_rep,"write ac file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2884,7 +2888,7 @@ void write_sign_files_navaid( double xlat, double xlong, double x_elev)
   }
 
 // write na-pillar.xml file redundant writes on n>1 per tile...thems the way it goes for now...
-  sprintf( filename, "%s/Objects/%sna-pillar.xml",output_base.c_str(), subpath);
+  snprintf(filename, 1000, "%s/Objects/%sna-pillar.xml",output_base.c_str(), subpath);
   fprintf(fp_rep,"write xml file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2893,8 +2897,8 @@ void write_sign_files_navaid( double xlat, double xlong, double x_elev)
     fclose(s_fp);
   }
 // write wp-pillar.ac file redundant writes on n>1 per tile...thems the way it goes for now...
-  sprintf( filename, "%s/Objects/%sna-pillar.ac",output_base.c_str(), subpath);
- 
+  snprintf(filename, 1000, "%s/Objects/%sna-pillar.ac",output_base.c_str(), subpath);
+
   fprintf(fp_rep,"write na-pillar.ac file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2910,13 +2914,13 @@ void write_sign_files_navaid( double xlat, double xlong, double x_elev)
   char command_str[1000];
   sprintf(command_str,"convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill darkblue -pointsize 55 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 20 -draw \"text 0,40 '%s'\" -compress RLE SGI:",
           nav_line_1,nav_line_2);
-  //string 
-  command = command_str; 
+  //string
+  command = command_str;
   command += output_base.c_str();
   command += "/Objects/";
   command += subpath;
   command += nav_ident;
-  command += ".rgb"; 
+  command += ".rgb";
 //  cout << "create rgb file: ]" <<command << endl;
  fprintf(fp_rep,"Create rgb file: [%s]\n",command.c_str());
 
@@ -2936,7 +2940,7 @@ void write_sign_files_waypoint( double xlat, double xlong, double x_elev)
   set_subpath();
   set_bucket(dlong,dlat);
   tilenum = gen_index();
-  sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
+  snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum);
 //  sprintf(tile_addline,"OBJECT_STATIC %s-wp.xml %f %f %6.1f 0.0\n",wpt_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER);
   sprintf(tile_addline,"OBJECT_STATIC %s-wp.xml %f %f %6.1f 0.0\nOBJECT_STATIC wp-pillar.xml %f %f 0.0 0.0\n",wpt_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_WAYPOINT)*SG_FEET_TO_METER,dlong,dlat);
   fprintf(fp_rep,"update tile file [%s]\nwith line [%s]\n",tile_filename,tile_addline);
@@ -2947,12 +2951,12 @@ void write_sign_files_waypoint( double xlat, double xlong, double x_elev)
   if (ft!=NULL) {
     fprintf(ft,"%s\n",tile_addline);
     fclose(ft);
-  } 
-  else { 
+  }
+  else {
      fprintf(fp_rep,"WARNING! COULD NOT APPEND TO FILE [%s]\n",tile_filename);
   }
 // write xml file
-  sprintf( filename, "%s/Objects/%s%s-wp.xml",output_base.c_str(), subpath,wpt_ident);
+  snprintf(filename, 1000, "%s/Objects/%s%s-wp.xml",output_base.c_str(), subpath,wpt_ident);
   fprintf(fp_rep,"write xml file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2965,7 +2969,7 @@ void write_sign_files_waypoint( double xlat, double xlong, double x_elev)
     fclose(s_fp);
   }
 // write wp-pillar.xml file redundant writes on n>1 per tile...thems the way it goes for now...
-    sprintf( filename, "%s/Objects/%swp-pillar.xml",output_base.c_str(), subpath);
+    snprintf(filename, 1000, "%s/Objects/%swp-pillar.xml",output_base.c_str(), subpath);
 
   fprintf(fp_rep,"write xml file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
@@ -2976,7 +2980,7 @@ void write_sign_files_waypoint( double xlat, double xlong, double x_elev)
   }
 
 // write ac file
-    sprintf( filename, "%s/Objects/%s%s-wp.ac",output_base.c_str(), subpath, wpt_ident);
+  snprintf(filename, 1000, "%s/Objects/%s%s-wp.ac",output_base.c_str(), subpath, wpt_ident);
   fprintf(fp_rep,"write ac file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -2986,11 +2990,11 @@ void write_sign_files_waypoint( double xlat, double xlong, double x_elev)
     fclose(s_fp);
   }
 // write wp-pillar.ac file redundant writes on n>1 per tile...thems the way it goes for now...
-    sprintf( filename, "%s/Objects/%swp-pillar.ac",output_base.c_str(), subpath);
+  snprintf(filename, 1000, "%s/Objects/%swp-pillar.ac",output_base.c_str(), subpath);
   fprintf(fp_rep,"write wp-pillar.ac file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
-      fprintf(s_fp,"AC3Db\nMATERIAL \"Material.003\" rgb 0 0 0 amb 1 1 1 emis 0 0 0 spec 1 1 1 shi 72 trans 0.7\nOBJECT poly\nname \"wp-pillar\"\nnumvert 16\n");
+    fprintf(s_fp,"AC3Db\nMATERIAL \"Material.003\" rgb 0 0 0 amb 1 1 1 emis 0 0 0 spec 1 1 1 shi 72 trans 0.7\nOBJECT poly\nname \"wp-pillar\"\nnumvert 16\n");
     fprintf(s_fp," -25     0  -25\n -25  4000  -25\n  25  4000  -25\n  25     0  -25\n -25     0  -25\n -25  4000  -25\n -25  4000   25\n -25     0   25\n");
     fprintf(s_fp,"  25     0  -25\n  25  4000  -25\n  25  4000   25\n  25     0   25\n -25     0   25\n -25  4000   25\n  25  4000   25\n  25     0   25\n");
     fprintf(s_fp,"numsurf 4\nSURF 0x30\nmat 0\nrefs 4\n0 0 0\n1 0 0\n2 0 0\n3 0 0\nSURF 0x30\nmat 0\nrefs 4\n4 0 0\n5 0 0\n6 0 0\n7 0 0\nSURF 0x30\nmat 0\nrefs 4\n");
@@ -3005,17 +3009,17 @@ void write_sign_files_waypoint( double xlat, double xlong, double x_elev)
 //  sprintf(command_str,"convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill blue -pointsize 55 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 27 -draw \"text 0,40 '%s'\" -compress RLE SGI:",
 //          wpt_ident,desc);
   sprintf(command_str,"convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill darkblue -pointsize 120 -gravity Center -draw \"text 0,-15 '%s'\" -compress RLE SGI:",
-          wpt_ident);  
+          wpt_ident);
 
-  //string 
-  command = command_str; 
+  //string
+  command = command_str;
   command += output_base.c_str();
   command += "/Objects/";
   command += subpath;
   command += wpt_ident;
 //  if (s_fp != NULL) {
-    command += "-wp.rgb"; 
- 
+    command += "-wp.rgb";
+
 // cout << "create rgb file: ]" <<command << endl;
  fprintf(fp_rep,"Create rgb file: [%s]\n",command.c_str());
 
@@ -3034,9 +3038,9 @@ void write_sign_files_t_waypoint( double xlat, double xlong, double x_elev)
   set_subpath();
   set_bucket(dlong,dlat);
   tilenum = gen_index();
-  sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
-//  sprintf(tile_addline,"OBJECT_STATIC %s-wp.xml %f %f %6.1f 0.0\n",wpt_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER);
-  sprintf(tile_addline,"OBJECT_STATIC %s-twp.xml %f %f %6.1f 0.0\nOBJECT_STATIC twp-pillar.xml %f %f %6.1f 0.0\n",wpt_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_T_WAYPOINT)*SG_FEET_TO_METER,dlong,dlat,((d_elev+SIGN_HEIGHT_ABOVE_T_WAYPOINT)*SG_FEET_TO_METER-3600.0));
+  snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum);
+//  snprintf(tile_addline, 1000, "OBJECT_STATIC %s-wp.xml %f %f %6.1f 0.0\n",wpt_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER);
+  snprintf(tile_addline, 1000, "OBJECT_STATIC %s-twp.xml %f %f %6.1f 0.0\nOBJECT_STATIC twp-pillar.xml %f %f %6.1f 0.0\n",wpt_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_T_WAYPOINT)*SG_FEET_TO_METER,dlong,dlat,((d_elev+SIGN_HEIGHT_ABOVE_T_WAYPOINT)*SG_FEET_TO_METER-3600.0));
   fprintf(fp_rep,"update tile file [%s]\nwith line [%s]\n",tile_filename,tile_addline);
   string command = "mkdir -p "; command += SGPath(tile_filename).dir();
   // cout << command << endl;
@@ -3045,12 +3049,12 @@ void write_sign_files_t_waypoint( double xlat, double xlong, double x_elev)
   if (ft!=NULL) {
     fprintf(ft,"%s\n",tile_addline);
     fclose(ft);
-  } 
-  else { 
+  }
+  else {
      fprintf(fp_rep,"WARNING! COULD NOT APPEND TO FILE [%s]\n",tile_filename);
   }
 // write xml file
-  sprintf( filename, "%s/Objects/%s%s-twp.xml",output_base.c_str(), subpath,wpt_ident);
+  snprintf(filename, 1000, "%s/Objects/%s%s-twp.xml",output_base.c_str(), subpath,wpt_ident);
   fprintf(fp_rep,"write xml file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -3063,7 +3067,7 @@ void write_sign_files_t_waypoint( double xlat, double xlong, double x_elev)
     fclose(s_fp);
   }
 // write wp-pillar.xml file redundant writes on n>1 per tile...thems the way it goes for now...
-  sprintf( filename, "%s/Objects/%stwp-pillar.xml",output_base.c_str(), subpath);
+  snprintf(filename, 1000, "%s/Objects/%stwp-pillar.xml",output_base.c_str(), subpath);
   fprintf(fp_rep,"write xml file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -3073,7 +3077,7 @@ void write_sign_files_t_waypoint( double xlat, double xlong, double x_elev)
   }
 
 // write ac file
-  sprintf( filename, "%s/Objects/%s%s-twp.ac",output_base.c_str(), subpath, wpt_ident);
+  snprintf(filename, 1000, "%s/Objects/%s%s-twp.ac",output_base.c_str(), subpath, wpt_ident);
   fprintf(fp_rep,"write ac file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -3083,7 +3087,7 @@ void write_sign_files_t_waypoint( double xlat, double xlong, double x_elev)
     fclose(s_fp);
   }
 // write wp-pillar.ac file redundant writes on n>1 per tile...thems the way it goes for now...
-  sprintf( filename, "%s/Objects/%stwp-pillar.ac",output_base.c_str(), subpath);
+  snprintf(filename, 1000, "%s/Objects/%stwp-pillar.ac",output_base.c_str(), subpath);
   fprintf(fp_rep,"write twp-pillar.ac file [%s]\n",filename);
   s_fp = fopen(filename,"w+");
   if (s_fp != NULL) {
@@ -3099,20 +3103,20 @@ void write_sign_files_t_waypoint( double xlat, double xlong, double x_elev)
 //create rgb file
   safe_line((char *) &desc);
   char command_str[1000];
-  sprintf(command_str,"convert -size 256x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill darkred -pointsize 60 -gravity Center -draw \"text 0,-40 '%s'\" -pointsize 40 -draw \"text 0,30 '%s'\" -compress RLE SGI:",
+  snprintf(command_str, 1000, "convert -size 256x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill darkred -pointsize 60 -gravity Center -draw \"text 0,-40 '%s'\" -pointsize 40 -draw \"text 0,30 '%s'\" -compress RLE SGI:",
           wpt_ident,icao);
-//  sprintf(command_str,"convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill darkred -pointsize 40 -gravity Center -draw \"text 0,-15 '%s'\" -compress RLE SGI:",
-//          wpt_ident);  
+//  snprintf(command_str, 1000, "convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill darkred -pointsize 40 -gravity Center -draw \"text 0,-15 '%s'\" -compress RLE SGI:",
+//          wpt_ident);
 
-  //string 
-  command = command_str; 
+  //string
+  command = command_str;
   command += output_base.c_str();
   command += "/Objects/";
   command += subpath;
   command += wpt_ident;
 //  if (s_fp != NULL) {
-  command += "-twp.rgb"; 
- 
+  command += "-twp.rgb";
+
  fprintf(fp_rep,"Create rgb file: [%s]\n",command.c_str());
 
 // cout << "create rgb file: ]" <<command << endl;
@@ -3121,23 +3125,23 @@ void write_sign_files_t_waypoint( double xlat, double xlong, double x_elev)
 
 void do_circle_segment()
 {
-  fprintf(fp_rep," C - CIRCLE: %s / %s radius: %s Nautical Miles",swgs_dlat0,swgs_dlong0,sradius1);  
+  fprintf(fp_rep," C - CIRCLE: %s / %s radius: %s Nautical Miles",swgs_dlat0,swgs_dlong0,sradius1);
   dlong = strtod((const char *)&swgs_dlong0,NULL);
   dlat = strtod((const char *)&swgs_dlat0,NULL);
   set_subpath();
   set_bucket(dlong,dlat);
   tilenum = gen_index();
-  sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
+  snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum);
   r=strtod((const char *)&sradius1,NULL);
   do_decode_radius();
   if ( (!high_agl_flag) && (!high_altitude_flag) ) {
     if (process_class(iclass)) {
-      fprintf(fp_rep," circle generated...\n"); 
+      fprintf(fp_rep," circle generated...\n");
       create_circle(r,dlong, dlat);
     }
     else {
       fprintf(fp_rep," circle not generated...\n");
-    } 
+    }
   }
   else {
     fprintf(fp_rep," circle not generated...AGL or high altitude\n");
@@ -3147,21 +3151,21 @@ void do_circle_segment()
 
 void do_rhumb_line_segment()
 {
-//  cout << " H - RHUMB LINE: " << swgs_dlat1 << " / " << swgs_dlong1 << " - " << swgs_dlat2 << " / " << swgs_dlong2; 
-  fprintf(fp_rep," H - RHUMB LINE: %s / %s - %s / %s",swgs_dlat1, swgs_dlong1, swgs_dlat2, swgs_dlong2); 
+//  cout << " H - RHUMB LINE: " << swgs_dlat1 << " / " << swgs_dlong1 << " - " << swgs_dlat2 << " / " << swgs_dlong2;
+  fprintf(fp_rep," H - RHUMB LINE: %s / %s - %s / %s",swgs_dlat1, swgs_dlong1, swgs_dlat2, swgs_dlong2);
   if ( (!high_agl_flag) && (!high_altitude_flag) ) {
     if (process_class(iclass)) {
       fprintf(fp_rep, " Line generated...\n");
       dlong = strtod((const char *)&swgs_dlong1,NULL);
       dlat = strtod((const char *)&swgs_dlat1,NULL);
       dlong2 = strtod((const char *)&swgs_dlong2,NULL);
-      dlat2 = strtod((const char *)&swgs_dlat2,NULL);      
+      dlat2 = strtod((const char *)&swgs_dlat2,NULL);
       create_line(dlong, dlat, dlong2, dlat2);
       set_bucket(dlong,dlat);
       set_subpath();
       set_bucket(dlong,dlat);
       tilenum = gen_index();
-      sprintf( tile_filename, "%s/Objects/%s%d.stg", output_base.c_str(), subpath, tilenum );
+      snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg", output_base.c_str(), subpath, tilenum );
       decode_line_parameters();
     }
   }
@@ -3176,9 +3180,9 @@ void do_arc_segment()
   if (strncmp(sderivation,"E",1)==0) fprintf(fp_rep,"   E - END COORDINATES: \n");
   if ( (strncmp(sderivation,"R",1)==0) || (strncmp(sderivation,"E",1)==0) || (strncmp(sderivation,"B",1)==0))
   {
-//    cout <<"from " << swgs_dlat1 << " / " << swgs_dlong1 << " to " << swgs_dlat2 << " / " << swgs_dlong2 
-//         << " centered at " << swgs_dlat0 << " / " << swgs_dlong0 ; 
-    fprintf(fp_rep,"from %s / %s to %s / %s centered at %s / %s",swgs_dlat1, swgs_dlong1, swgs_dlat2, swgs_dlong2, swgs_dlat0, swgs_dlong0 ); 
+//    cout <<"from " << swgs_dlat1 << " / " << swgs_dlong1 << " to " << swgs_dlat2 << " / " << swgs_dlong2
+//         << " centered at " << swgs_dlat0 << " / " << swgs_dlong0 ;
+    fprintf(fp_rep,"from %s / %s to %s / %s centered at %s / %s",swgs_dlat1, swgs_dlong1, swgs_dlat2, swgs_dlong2, swgs_dlat0, swgs_dlong0 );
     if ( (!high_agl_flag) && (!high_altitude_flag) ) {
       if (process_class(iclass)) {
         fprintf(fp_rep," arc generated...\n");
@@ -3187,26 +3191,26 @@ void do_arc_segment()
         set_subpath();
         set_bucket(dlong,dlat);
         tilenum = gen_index();
-        sprintf( tile_filename, "%s/Objects/%s%d.stg",  output_base.c_str(), subpath, tilenum );
+        snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",  output_base.c_str(), subpath, tilenum);
         decode_arc_parameters();
-        if (strncmp(sshap,"R",1)==0) { // R - CLOCKWISE ARC 
+        if (strncmp(sshap,"R",1)==0) { // R - CLOCKWISE ARC
           create_cw_arc(start_az, end_az, ave_r, dlong, dlat, dlongp1, dlatp1, dlongp2, dlatp2);
         }
-        if (strncmp(sshap,"L",1)==0) { // L - COUNTERCLOCKWISE ARC 
+        if (strncmp(sshap,"L",1)==0) { // L - COUNTERCLOCKWISE ARC
           create_ccw_arc(end_az, start_az, ave_r, dlong, dlat, dlongp2, dlatp2, dlongp1, dlatp1);
         }
       }
-    } 
+    }
     else {
-     fprintf(fp_rep," arc not generated...upper altitude limit is AGL or high altitude\n");     
-    }    
-  }  
+     fprintf(fp_rep," arc not generated...upper altitude limit is AGL or high altitude\n");
+    }
+  }
 }
 
 void do_generalized_segment()
 {
-//  cout << " G - GENERALIZED:" << swgs_dlat1 << " / " << swgs_dlong1 << " - " << swgs_dlat2 << " / " << swgs_dlong2 << " (handled as rhumb line)"; 
-  fprintf(fp_rep," G - GENERALIZED:%s / %s - %s / %s (handled as rhumb line", swgs_dlat1, swgs_dlong1, swgs_dlat2, swgs_dlong2); 
+//  cout << " G - GENERALIZED:" << swgs_dlat1 << " / " << swgs_dlong1 << " - " << swgs_dlat2 << " / " << swgs_dlong2 << " (handled as rhumb line)";
+  fprintf(fp_rep," G - GENERALIZED:%s / %s - %s / %s (handled as rhumb line", swgs_dlat1, swgs_dlong1, swgs_dlat2, swgs_dlong2);
   do_rhumb_line_segment();
 }
 
@@ -3251,12 +3255,12 @@ char peek(FILE* t)
 
 
 void read_field(FILE * fp, char * f, int fs, char  d) {
-  int i=0; 
+  int i=0;
   char ch;
-  f[0]=i=0; 
+  f[0]=i=0;
   bool done =false;
   while (!done) {
-    ch=fgetc(fp); 
+    ch=fgetc(fp);
     if (ch != d) {
       f[i]=ch;
       i++;
@@ -3268,10 +3272,10 @@ void read_field(FILE * fp, char * f, int fs, char  d) {
 void skip_record(FILE * fp)
 {
   char ch;
-  while (peek(fp)!='\n') { 
-    ch=fgetc(fp); 
+  while (peek(fp)!='\n') {
+    ch=fgetc(fp);
   }
-  ch=fgetc(fp); 
+  ch=fgetc(fp);
 }
 
 
@@ -3305,7 +3309,7 @@ void read_segment()
   read_field(fp_segment,(char *)&snav_key_cd,sizeof(snav_key_cd),tc);
   read_field(fp_segment,(char *)&scycle_date,sizeof(scycle_date),tc2);
 
-  fprintf(fp_rep,"%s",sseg_nbr); 
+  fprintf(fp_rep,"%s",sseg_nbr);
 
   if (strncmp(sshap,"A",1)==0) do_point_segment();
   if (strncmp(sshap,"B",1)==0) do_greatcircle_segment();
@@ -3345,7 +3349,7 @@ void read_suas_segment()
   read_field(fp_segment,(char *)&snav_key_cd,sizeof(snav_key_cd),tc);
   read_field(fp_segment,(char *)&scycle_date,sizeof(scycle_date),tc2);
 
-  fprintf(fp_rep,"%s",sseg_nbr); 
+  fprintf(fp_rep,"%s",sseg_nbr);
 
   if (strncmp(sshap,"A",1)==0) do_point_segment();
   if (strncmp(sshap,"B",1)==0) do_greatcircle_segment();
@@ -3358,24 +3362,24 @@ void read_suas_segment()
 void do_runway()
 {
   bool good_elevations =true;
- 
- // return; 
+
+ // return;
   if (!do_vfr_glideslope) return;
 
   if (strncmp(he_elev,"U",1)==0) good_elevations=false;
   if (strncmp(le_elev,"U",1)==0) good_elevations=false;
   if (good_elevations) {
     double dhe_elev = strtod((const char *)&he_elev,NULL);
-    double dle_elev = strtod((const char *)&le_elev,NULL);  
+    double dle_elev = strtod((const char *)&le_elev,NULL);
 // low
     dlong = strtod((const char *)&le_wgs_dlong,NULL);
     dlat = strtod((const char *)&le_wgs_dlat,NULL);
     set_subpath();
     set_bucket(dlong,dlat);
     tilenum = gen_index();
-    sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
-//    sprintf(tile_addline,"OBJECT_SHARED Models/Airport/glide-slope-1nm-by-3d.ac %s %s %6.1f -%s\n",he_wgs_dlong,he_wgs_dlat, dhe_elev*SG_FEET_TO_METER,he_true_hdg);
-    sprintf(tile_addline,"OBJECT_SHARED Models/Airport/glide-slope.xml %s %s %6.1f -%s\n",le_wgs_dlong,le_wgs_dlat, (dle_elev+50.0)*SG_FEET_TO_METER,le_true_hdg);
+    snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
+//    snprintf(tile_addline, 1000, "OBJECT_SHARED Models/Airport/glide-slope-1nm-by-3d.ac %s %s %6.1f -%s\n",he_wgs_dlong,he_wgs_dlat, dhe_elev*SG_FEET_TO_METER,he_true_hdg);
+    snprintf(tile_addline, 1000, "OBJECT_SHARED Models/Airport/glide-slope.xml %s %s %6.1f -%s\n",le_wgs_dlong,le_wgs_dlat, (dle_elev+50.0)*SG_FEET_TO_METER,le_true_hdg);
     iclass=3;  //kludge
     do_tile_update();
 //high
@@ -3384,8 +3388,8 @@ void do_runway()
     set_subpath();
     set_bucket(dlong,dlat);
     tilenum = gen_index();
-    sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
-    sprintf(tile_addline,"OBJECT_SHARED Models/Airport/glide-slope.xml %s %s %6.1f -%s\n",he_wgs_dlong,he_wgs_dlat, (dhe_elev+5.0)*SG_FEET_TO_METER,he_true_hdg);
+    snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
+    snprintf(tile_addline, 1000, "OBJECT_SHARED Models/Airport/glide-slope.xml %s %s %6.1f -%s\n",he_wgs_dlong,he_wgs_dlat, (dhe_elev+5.0)*SG_FEET_TO_METER,he_true_hdg);
 //    sprintf(tile_addline,"OBJECT_SHARED Models/Airport/glide-slope-1nm-by-3d.ac %s %s %6.1f -%s\n",le_wgs_dlong,le_wgs_dlat, dle_elev*SG_FEET_TO_METER,le_true_hdg);
     iclass=3;  //kludge
     do_tile_update();
@@ -3394,7 +3398,7 @@ void do_runway()
   else {
     fprintf(fp_rep," elevations for runway ends undefined\n");
   }
- 
+
 }
 
 void read_runway()
@@ -3452,7 +3456,7 @@ void read_runway()
 
   fprintf(fp_rep, " runway     :    %s - %s\n",high_ident, low_ident);
   fprintf(fp_rep, " true h     : %s - %s\n",he_true_hdg, le_true_hdg);
-  fprintf(fp_rep, " lat        : %s - %s\n", he_wgs_dlat, le_wgs_dlat); 
+  fprintf(fp_rep, " lat        : %s - %s\n", he_wgs_dlat, le_wgs_dlat);
   fprintf(fp_rep, " long       : %s - %s\n", he_wgs_dlong, le_wgs_dlong);
   fprintf(fp_rep, " elev       : %s - %s\n", he_elev, le_elev);
   fprintf(fp_rep, " disp-thr   : %s - %s\n", he_dt, le_dt);
@@ -3490,7 +3494,7 @@ DEFINITION: THE VISIBLE MATERIAL OR COMPOSITION OF THE MAJOR PORTION OF THE LAND
 
 SURFACE	DEFINITION
 CODE	HARD(PERMANENT)SURFACE
-ASP	ASPHALT, ASPHALTIC CONCRETE, 
+ASP	ASPHALT, ASPHALTIC CONCRETE,
 TAR	MACADAM, OR BITUMEN BOUND MACADAM 	(INCLUDING ANY OF THESE SURFACE TYPES WITH CONCRETE ENDS).
 BRI	BRICK, LAID OR MORTARED.
 CON	CONCRETE.
@@ -3578,14 +3582,14 @@ void find_segments ( char *f, int fs)
   // char tc='\t';
   // char tc2='\n';
   bool found=false;
-  int i=0; 
+  int i=0;
   // int n;
   char ch;
   while (!found) {
     if (!putbackflag) {
-      fsegment[0]=i=0; 
-      while (peek(fp_segment) != '\t') { 
-        fsegment[i]=fgetc(fp_segment); 
+      fsegment[0]=i=0;
+      while (peek(fp_segment) != '\t') {
+        fsegment[i]=fgetc(fp_segment);
         i++;
         if (i<fs) fsegment[i] =0;
       }
@@ -3604,9 +3608,9 @@ void find_segments ( char *f, int fs)
   }
   while (found) {
 
-   fsegment[0]=i=0; 
+   fsegment[0]=i=0;
     while (peek(fp_segment)!='\t') {
-      fsegment[i]=fgetc(fp_segment); 
+      fsegment[i]=fgetc(fp_segment);
       i++;
       if (i<fs) fsegment[i] =0;
     }
@@ -3638,14 +3642,14 @@ void find_suas_segments ( char *f, int fs)
   // char tc='\t';
   // char tc2='\n';
   bool found=false;
-  int i=0; 
+  int i=0;
   // int n;
   char ch;
   while (!found) {
     if (!putbackflag) {
-      fsegment[0]=i=0; 
-      while (peek(fp_segment)!= '\t') { 
-        fsegment[i]=fgetc(fp_segment); 
+      fsegment[0]=i=0;
+      while (peek(fp_segment)!= '\t') {
+        fsegment[i]=fgetc(fp_segment);
         i++;
         if (i<fs) fsegment[i] =0;
       }
@@ -3663,9 +3667,9 @@ void find_suas_segments ( char *f, int fs)
     }
   }
   while (found) {
-   fsegment[0]=i=0; 
-    while (peek(fp_segment) !='\t') { 
-      fsegment[i]=fgetc(fp_segment); 
+   fsegment[0]=i=0;
+    while (peek(fp_segment) !='\t') {
+      fsegment[i]=fgetc(fp_segment);
       i++;
       if (i<fs) fsegment[i] =0;
     }
@@ -3693,15 +3697,15 @@ void find_runways ( char *f, int fs)
   // char tc='\t';
   // char tc2='\n';
   bool found=false;
-  int i=0; 
+  int i=0;
   // int n;
   char ch;
   num_rwy=0;
   while (!found) {
     if (!putbackflag) {
-      frunway[0]=i=0; 
-      while (peek(fp_runway)!= '\t') { 
-        frunway[i]=fgetc(fp_runway); 
+      frunway[0]=i=0;
+      while (peek(fp_runway)!= '\t') {
+        frunway[i]=fgetc(fp_runway);
         i++;
         if (i<fs) frunway[i] =0;
       }
@@ -3719,9 +3723,9 @@ void find_runways ( char *f, int fs)
     }
   }
   while (found) {
-   frunway[0]=i=0; 
-    while (peek(fp_runway) !='\t') { 
-      frunway[i]=fgetc(fp_runway); 
+   frunway[0]=i=0;
+    while (peek(fp_runway) !='\t') {
+      frunway[i]=fgetc(fp_runway);
       i++;
       if (i<fs) frunway[i] =0;
     }
@@ -3741,12 +3745,12 @@ void find_parent( char * f, int fs)
 {
   char fparent[13];
   bool found=false;
-  int i=0; 
+  int i=0;
   char ch;
   while (!found) {
-    fparent[0]=i=0; 
-    while (peek(fp_parent)!='\t') {   
-      fparent[i]=fgetc(fp_parent); 
+    fparent[0]=i=0;
+    while (peek(fp_parent)!='\t') {
+      fparent[i]=fgetc(fp_parent);
       i++;
       if (i<fs) fparent[i] =0;
     }
@@ -3774,7 +3778,7 @@ void find_parent( char * f, int fs)
       read_field(fp_parent,(char *)&prnp,sizeof(prnp),tc);
       read_field(fp_parent,(char *)&pcycle_date,sizeof(pcycle_date),tc2);
 
-        
+
   //    fprintf( fp_icao, "%s\t[%s] [%s] [%s] [%s]\n",picao,pname,pcon_auth,pcomm_freq1,pcomm_freq2);
 
       fprintf(fp_rep, "     Airspace type: %s", ptype);
@@ -3794,7 +3798,7 @@ void find_parent( char * f, int fs)
 
       fprintf(fp_rep, "     Name: %s\n", pname);
       fprintf(fp_rep, "     ICAO ID: %s", picao);
-      fprintf(fp_rep, "     OFFICE CONTROLLING AIRSPACE: %s", pcon_auth);        
+      fprintf(fp_rep, "     OFFICE CONTROLLING AIRSPACE: %s", pcon_auth);
       fprintf(fp_rep, "     CALL SIGN : %s", pcomm_name);
       fprintf(fp_rep, "     FREQ.: %s %s", pcomm_freq1, pcomm_freq2);
       fprintf(fp_rep, "     Class: %s\n", pclass);
@@ -3807,15 +3811,15 @@ void find_parent( char * f, int fs)
       if (strncmp(pclass,"E",1)==0) iclass=4;
       if (iclass != -1) {
         cum_class[iclass]++;
-      }  
+      }
       else {
         fprintf(fp_rep, "WARNING unknown AIRSPACE class [%s], artificially setting class to Class A\n",pclass);
         iclass=0;
       }
       if (strncmp(pclass_exc,"Y",1)==0) {
-        fprintf(fp_rep, "     Class exception flag: %s\n",pclass_exc);  
+        fprintf(fp_rep, "     Class exception flag: %s\n",pclass_exc);
         fprintf(fp_rep, "     Class exception remarks: %s\n",pclass_ex_rmk);
-      } 
+      }
       fprintf(fp_rep, "     Level: ");
       if (strncmp(plevel,"B",1)==0) fprintf(fp_rep, "B - HIGH AND LOW LEVEL\n");
       if (strncmp(plevel,"H",1)==0) fprintf(fp_rep, "H - HIGH LEVEL\n");
@@ -3828,19 +3832,19 @@ void find_parent( char * f, int fs)
       if (iclass == 3) {
         if (strncmp(plower_alt,"SURFACE",7)!=0) fprintf(fp_rep,"CLASS D WITH NON SURFACE FLOOR?\n");
       }
-        
+
       if (prnp[0]!=0) fprintf(fp_rep, "     Required Navigation Performance: [%s] NAUTICAL MILES\n", prnp);
       do_decode_altitudes();
       fprintf(fp_rep,"Segment information: \n");
      // init_boundary_ave();
-      
+
 
       set_safe_bdry();
       find_segments((char *) &bdry_ident,sizeof(bdry_ident));
      // printf("airspace is centered at lat [%f] long  [%f]\n",ave_boundary_lat(), ave_boundary_long());
 
     }
-  } 
+  }
 }
 
 
@@ -3861,13 +3865,13 @@ void reset_moa_files()
   }
   if (nx!=0) {
     ix=0;
-  //  printf("use pname [%s] up to the %d'th character\n",pname,nx+1); 
+  //  printf("use pname [%s] up to the %d'th character\n",pname,nx+1);
     for (ix=0; ix<nx; ix++) {
       bdry_ident_safe[ix] = pname[ix];
-      if (bdry_ident_safe[ix]== ' ') bdry_ident_safe[ix] = '-'; 
-      if (bdry_ident_safe[ix]== '(') bdry_ident_safe[ix] = '-'; 
-      if (bdry_ident_safe[ix]== ')') bdry_ident_safe[ix] = '-'; 
-      if (bdry_ident_safe[ix]== ',') bdry_ident_safe[ix] = '-'; 
+      if (bdry_ident_safe[ix]== ' ') bdry_ident_safe[ix] = '-';
+      if (bdry_ident_safe[ix]== '(') bdry_ident_safe[ix] = '-';
+      if (bdry_ident_safe[ix]== ')') bdry_ident_safe[ix] = '-';
+      if (bdry_ident_safe[ix]== ',') bdry_ident_safe[ix] = '-';
       bdry_ident_safe[ix+1]='\0';
     }
     fprintf(fp_rep,"bdry_ident_safe reset to [%s]\n",bdry_ident_safe);
@@ -3881,12 +3885,12 @@ void find_suas_parent( char * f, int fs)
 {
   char fparent[13];
   bool found=false;
-  int i=0; 
+  int i=0;
   char ch;
   while (!found) {
-    fparent[0]=i=0; 
-    while (peek(fp_parent) !='\t') { 
-      fparent[i]= fgetc(fp_parent); 
+    fparent[0]=i=0;
+    while (peek(fp_parent) !='\t') {
+      fparent[i]= fgetc(fp_parent);
       i++;
       if (i<fs) fparent[i] =0;
     }
@@ -3923,11 +3927,11 @@ void find_suas_parent( char * f, int fs)
       if (strncmp(ptype,"P",1)==0) fprintf(fp_rep, "		P - PROHIBITED\n");
       if (strncmp(ptype,"R",1)==0) fprintf(fp_rep, "		R - RESTRICTED\n");
       if (strncmp(ptype,"T",1)==0) fprintf(fp_rep, "		T - TEMPORARY RESERVED AIRSPACE\n");
-      if (strncmp(ptype,"W",1)==0) fprintf(fp_rep, "		W - WARNING\n"); 
+      if (strncmp(ptype,"W",1)==0) fprintf(fp_rep, "		W - WARNING\n");
 
-      iclass = -1;           
+      iclass = -1;
       switch (ptype[0]) {
-        case 'A':  { 
+        case 'A':  {
           iclass = CLASS_SA;
           break;
         }
@@ -3942,7 +3946,7 @@ void find_suas_parent( char * f, int fs)
         case 'P':  {
           iclass = CLASS_SP;
           break;
-        } 
+        }
         case 'R':  {
           iclass = CLASS_SR;
           break;
@@ -3950,26 +3954,26 @@ void find_suas_parent( char * f, int fs)
         case 'T': {
           iclass = CLASS_ST;
           break;
-        }  
+        }
         case 'W':  {
           iclass = CLASS_SW;
           break;
-        }  
+        }
       }
     //  cout << "iclass code is " << iclass << "\n";
       fprintf(fp_rep, "     Name: %s", pname);
       fprintf(fp_rep, "     ICAO ID: %s",picao);
-      fprintf(fp_rep, "     CONTROLLING AGENCY: %s\n",suas_con_agcy);        
+      fprintf(fp_rep, "     CONTROLLING AGENCY: %s\n",suas_con_agcy);
       fprintf(fp_rep, "     CALL SIGN : %s",pcomm_name);
       fprintf(fp_rep, "     FREQ.: %s %s\n",pcomm_freq1, pcomm_freq2);
-//      cout << "     Class: " << pclass << '\n';    
+//      cout << "     Class: " << pclass << '\n';
       if (iclass != -1) {
         cum_class[iclass]++;
-      }  
+      }
       else {
         fprintf(fp_rep, "WARNING WHAT IS SPECIAL AIRSPACE [%s]?, arbitrarily setting to Warning type special use airspace\n",ptype);
         iclass= CLASS_SW;
-      }  
+      }
       fprintf(fp_rep, "     Level: ");
       if (strncmp(plevel,"B",1)==0) fprintf(fp_rep, "B - HIGH AND LOW LEVEL\n");
       if (strncmp(plevel,"H",1)==0) fprintf(fp_rep, "H - HIGH LEVEL\n");
@@ -3998,7 +4002,7 @@ void find_suas_parent( char * f, int fs)
 
         }
     }
-  } 
+  }
 }
 
 void read_boundary_country()
@@ -4091,7 +4095,7 @@ int type_unnamed=0;
 int type_ndb=0;
 int type_named=0;
 int type_off=0;
-int type_vfr=0; 
+int type_vfr=0;
 
 void print_wpt_type()
 {
@@ -4181,53 +4185,53 @@ void read_waypoint()
   read_field(fp_waypoint,(char *)&wgs_dlat,sizeof(wgs_dlat),tc);
   read_field(fp_waypoint,(char *)&wgs_long,sizeof(wgs_long),tc);
   read_field(fp_waypoint,(char *)&wgs_dlong,sizeof(wgs_dlong),tc);
-  read_field(fp_waypoint,(char *)&mag_var,sizeof(mag_var),tc);	
-  read_field(fp_waypoint,(char *)&nav_ident,sizeof(nav_ident),tc);	
-  read_field(fp_waypoint,(char *)&nav_type,sizeof(nav_type),tc);	
-  read_field(fp_waypoint,(char *)&nav_ctry,sizeof(nav_ctry),tc);	
+  read_field(fp_waypoint,(char *)&mag_var,sizeof(mag_var),tc);
+  read_field(fp_waypoint,(char *)&nav_ident,sizeof(nav_ident),tc);
+  read_field(fp_waypoint,(char *)&nav_type,sizeof(nav_type),tc);
+  read_field(fp_waypoint,(char *)&nav_ctry,sizeof(nav_ctry),tc);
   read_field(fp_waypoint,(char *)&nav_key_cd,sizeof(nav_key_cd),tc);
   read_field(fp_waypoint,(char *)&cycle_date,sizeof(cycle_date),tc2);
 //  printf("cycle_date=[%s]\n",cycle_date);
 
-//  
+//
 
   if (strncmp(ctry,country,2)==0) {
     nwp++;
     if (strncmp(desc,"(RW",3)==0) nwpskip++;
     else {
-      if (strncmp(wpt_nav_flag,"Y",1)==0) { 
+      if (strncmp(wpt_nav_flag,"Y",1)==0) {
 //        printf("wpt_ident[%s] collocated with [%s] ",wpt_ident,nav_ident);
         nwpskip++;
       }
       else {
         if ( (strchr((const char *) &usage_cd,'L')!=NULL)  || (strchr((const char *) &usage_cd,'B')!=NULL) ) {
-          if (strchr((const char *) &wpt_type,'R')!=NULL) { 
-            if (strchr((const char *) &wpt_type,'F')==NULL) { 
+          if (strchr((const char *) &wpt_type,'R')!=NULL) {
+            if (strchr((const char *) &wpt_type,'F')==NULL) {
               fprintf(fp_rep,"[%13s] - [%13s] ",wgs_dlat, wgs_dlong);
               fprintf(fp_rep,"wpt_ident[%s] ",wpt_ident);
               print_wpt_type();
-              fprintf(fp_rep,"desc[%s] icao[%s] ",   desc, icao); 
-              print_usage_cd(); 
+              fprintf(fp_rep,"desc[%s] icao[%s] ",   desc, icao);
+              print_usage_cd();
               fprintf(fp_rep," bearing[%s] wpt_distance[%s] ",bearing, wpt_distance);
               fprintf(fp_rep," nav_ident[%s] ",nav_ident);
-              print_nav_type();     
+              print_nav_type();
               fprintf(fp_rep," nav_key_cd[%s]\n",nav_key_cd);
               write_sign_files_waypoint( strtod((const char *) wgs_dlat,NULL), strtod((const char *) wgs_dlong,NULL), 14000.0);
-            } 
+            }
             else {
               nwpskip++;
-              fprintf(fp_rep,"waypoint [%s] of type [%s] skipped\n",icao,wpt_type);  
+              fprintf(fp_rep,"waypoint [%s] of type [%s] skipped\n",icao,wpt_type);
             }
-          } 
+          }
           else {
             nwpskip++;
-            fprintf(fp_rep,"waypoint [%s] of type [%s] skipped\n",icao,wpt_type);  
+            fprintf(fp_rep,"waypoint [%s] of type [%s] skipped\n",icao,wpt_type);
           }
         }
         else { //not low or both low and high coverage
           if  (strchr((const char *) &usage_cd,'T')==NULL) {
-            nwpskip++;  
-            fprintf(fp_rep,"waypoint [%s] with usage_cd [%s] skipped\n",icao,usage_cd);  
+            nwpskip++;
+            fprintf(fp_rep,"waypoint [%s] with usage_cd [%s] skipped\n",icao,usage_cd);
           }
           else { // terminal ...flag it in red...
             struct icao_list * twp = get_icao((char *) &icao);
@@ -4235,19 +4239,19 @@ void read_waypoint()
               fprintf(fp_rep,"[%13s] - [%13s] ",wgs_dlat, wgs_dlong);
               fprintf(fp_rep,"wpt_ident[%s] ",wpt_ident);
               print_wpt_type();
-              fprintf(fp_rep,"desc[%s] icao[%s] ",   desc, icao); 
-              print_usage_cd(); 
+              fprintf(fp_rep,"desc[%s] icao[%s] ",   desc, icao);
+              print_usage_cd();
               fprintf(fp_rep," bearing[%s] wpt_distance[%s] ",bearing, wpt_distance);
               fprintf(fp_rep," nav_ident[%s] ",nav_ident);
-              print_nav_type();     
+              print_nav_type();
               fprintf(fp_rep," nav_key_cd[%s]    *** TERMINAL WP ***\n",nav_key_cd);
               write_sign_files_t_waypoint( strtod((const char *) wgs_dlat,NULL), strtod((const char *) wgs_dlong,NULL), twp->elevation+1000.0);
             }
             else fprintf(fp_rep,"terminal waypoint [%s] not associated with airport...skipped\n",icao);
           }
-        } 
-      } 
-    } 
+        }
+      }
+    }
   }
 //  else {
 //    printf("skip country code [%s]\n",ctry);
@@ -4280,7 +4284,7 @@ void read_navaid()
   read_field(fp_navaid,(char *)&wgs_long,sizeof(wgs_long),tc);
   read_field(fp_navaid,(char *)&wgs_dlong,sizeof(wgs_dlong),tc);
   read_field(fp_navaid,(char *)&slaved_var,sizeof(slaved_var),tc);
-  read_field(fp_navaid,(char *)&mag_var,sizeof(mag_var),tc);	
+  read_field(fp_navaid,(char *)&mag_var,sizeof(mag_var),tc);
   read_field(fp_navaid,(char *)&elev,sizeof(elev),tc);
   read_field(fp_navaid,(char *)&dme_wgs_lat,sizeof(dme_wgs_lat),tc);
   read_field(fp_navaid,(char *)&dme_wgs_dlat,sizeof(dme_wgs_dlat),tc);
@@ -4313,29 +4317,29 @@ xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- ---- [--------
 */
 
   fprintf(fp_rep,"%4s ",nav_ident);
-  if (strncmp(type,"1",1)==0) 
+  if (strncmp(type,"1",1)==0)
     fprintf(fp_rep," VOR    ");
-  else 
-  if (strncmp(type,"2",1)==0) 
+  else
+  if (strncmp(type,"2",1)==0)
     fprintf(fp_rep," VORTAC ");
-  else 
-  if (strncmp(type,"3",1)==0) 
+  else
+  if (strncmp(type,"3",1)==0)
     fprintf(fp_rep," TACAN  ");
-  else 
-  if (strncmp(type,"4",1)==0) 
+  else
+  if (strncmp(type,"4",1)==0)
     fprintf(fp_rep," VOR-DME");
-  else 
-  if (strncmp(type,"5",1)==0) 
+  else
+  if (strncmp(type,"5",1)==0)
     fprintf(fp_rep," NDB    ");
-  else 
-  if (strncmp(type,"7",1)==0) 
+  else
+  if (strncmp(type,"7",1)==0)
     fprintf(fp_rep," NDB-DME");
-  else 
-  if (strncmp(type,"9",1)==0) 
+  else
+  if (strncmp(type,"9",1)==0)
     fprintf(fp_rep," DME    ");
-  else 
+  else
     fprintf(fp_rep," UNKOWN ");
-  
+
 //xx  printf(" key [%2s] ",nav_key_cd);
 //  printf("%38s ",name);
 //xx  printf(" icao [%4s] ",icao);
@@ -4350,47 +4354,47 @@ xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- ---- [--------
 
 **/
 
-  if (strncmp(usage_cd,"H",1)==0) 
+  if (strncmp(usage_cd,"H",1)==0)
     fprintf(fp_rep," HIGH LEVEL ");
-  else 
-  if (strncmp(usage_cd,"L",1)==0) 
+  else
+  if (strncmp(usage_cd,"L",1)==0)
     fprintf(fp_rep," LOW LEVEL  ");
-  else 
-  if (strncmp(usage_cd,"B",1)==0) 
+  else
+  if (strncmp(usage_cd,"B",1)==0)
     fprintf(fp_rep," BOTH       ");
-  else 
-   if (strncmp(usage_cd,"H",1)==0) 
+  else
+   if (strncmp(usage_cd,"H",1)==0)
     fprintf(fp_rep," RNAV       ");
-  else 
-  if (strncmp(usage_cd,"H",1)==0) 
+  else
+  if (strncmp(usage_cd,"H",1)==0)
     fprintf(fp_rep," TERMINAL   ");
-  else 
+  else
     fprintf(fp_rep," unknwn use ");
 
 //  printf("%4s ",chan);
 
   fprintf(fp_rep," rcc [%5s] ",rcc);
-  if (strncmp(rcc," H",2)==0) 
+  if (strncmp(rcc," H",2)==0)
     fprintf(fp_rep," NON-DIRECTIONAL RADIO BEACON (HOMING), 	POWER 50 WATTS TO LESS THAN 2000 WATTS.");
-  else 
-  if (strncmp(rcc," L",2)==0) 
+  else
+  if (strncmp(rcc," L",2)==0)
     fprintf(fp_rep," NORMAL ANTICIPATED INTERFERENCE-FREE 	SERVICE 40 NM UP TO 18,000 FEET.");
-  else 
-  if (strncmp(rcc," T",2)==0) 
+  else
+  if (strncmp(rcc," T",2)==0)
     fprintf(fp_rep," NORMAL ANTICIPATED INTERFERENCE-FREE 	SERVICE 25 NM UP TO 12,000 FEET.");
-  else 
-  if (strncmp(rcc,"MH",2)==0) 
+  else
+  if (strncmp(rcc,"MH",2)==0)
     fprintf(fp_rep," NON-DIRECTIONAL RADIO BEACON (HOMING) 	POWERLESS THAN 50 WATTS.");
-  else 
-  if (strncmp(rcc,"HH",2)==0) 
+  else
+  if (strncmp(rcc,"HH",2)==0)
     fprintf(fp_rep," NON-DIRECTIONAL RADIO BEACON (HOMING),  	POWER 2000 WATTS OR MORE.");
-  else 
-  if (strncmp(rcc,"HA",2)==0) 
+  else
+  if (strncmp(rcc,"HA",2)==0)
     fprintf(fp_rep," NORMAL ANTICIPATED INTERFERENCE - 	FREE SERVICE BELOW 18,000 FEET - 40 	NM; 14,500 - 17,999 FEET - 100 NM 	(CONTIGUOUS 48 STATES ONLY); 18,000 	FEET TO FL 450 - 130 NM;  ABOVE FL 450 - 100");
-  else 
-  if (strncmp(rcc,"HH",2)==0) 
+  else
+  if (strncmp(rcc,"HH",2)==0)
     fprintf(fp_rep," UNKNOWN.");
- 
+
 
 /**
 	H -	NON-DIRECTIONAL RADIO BEACON (HOMING), 	POWER 50 WATTS TO LESS THAN 2000 WATTS.
@@ -4424,7 +4428,7 @@ xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- ---- [--------
 
 
 //  printf("\n");
-  fprintf(fp_rep,"[");  
+  fprintf(fp_rep,"[");
   fprintf(fp_rep,"%s",nav_ident);
   sprintf(nav_line_1,"%s",nav_ident);
 
@@ -4432,32 +4436,32 @@ xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- ---- [--------
     fprintf(fp_rep," VOR    ");
     sprintf(nav_line_1,"%s VOR",nav_line_1);
   }
-  else 
+  else
   if (strncmp(type,"2",1)==0) {
     fprintf(fp_rep," VORTAC ");
     sprintf(nav_line_1,"%s VORTAC",nav_line_1);
   }
-  else 
+  else
   if (strncmp(type,"3",1)==0) {
     fprintf(fp_rep," TACAN  ");
     sprintf(nav_line_1,"%s TACAN",nav_line_1);
   }
-  else 
+  else
   if (strncmp(type,"4",1)==0) {
     fprintf(fp_rep," VOR-DME");
     sprintf(nav_line_1,"%s VOR-DME",nav_line_1);
   }
-  else 
+  else
   if (strncmp(type,"5",1)==0) {
     fprintf(fp_rep," NDB    ");
     sprintf(nav_line_1,"%s NDB",nav_line_1);
   }
-  else 
+  else
   if (strncmp(type,"7",1)==0) {
     fprintf(fp_rep," NDB-DME");
     sprintf(nav_line_1,"%s NDB-DME",nav_line_1);
   }
-  else 
+  else
   if (strncmp(type,"9",1)==0) {
     fprintf(fp_rep," DME    ");
     sprintf(nav_line_1,"%s DME",nav_line_1);
@@ -4466,7 +4470,7 @@ xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- ---- [--------
     fprintf(fp_rep," UNKOWN ");
     sprintf(nav_line_1,"%s UNKNOWN",nav_line_1);
    }
- 
+
   fprintf(fp_rep,"][%s ",name);
     sprintf(nav_line_2,"%s",name);
 
@@ -4493,7 +4497,7 @@ xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- ---- [--------
 //  printf("%5s",elev);
 
   fprintf(fp_rep,"]\n");
- 
+
   }
   } //not country...
 //  else printf("skipped navaid\n");
@@ -4504,14 +4508,14 @@ void find_airport ( char *f, int fs)
   // char tc='\t';
   // char tc2='\n';
   bool found=false;
-  int i=0; 
+  int i=0;
   // int n;
   char ch;
   while (!found) {
     if (!putbackflag) {
-      fairport[0]=i=0; 
-      while (peek(fp_airport)!= '\t') { 
-        fairport[i]=fgetc(fp_airport); 
+      fairport[0]=i=0;
+      while (peek(fp_airport)!= '\t') {
+        fairport[i]=fgetc(fp_airport);
         i++;
         if (i<fs) fairport[i] =0;
       }
@@ -4529,9 +4533,9 @@ void find_airport ( char *f, int fs)
     }
   }
   while (found) {
-   fairport[0]=i=0; 
-    while (peek(fp_airport) !='\t') { 
-      fairport[i]=fgetc(fp_airport); 
+   fairport[0]=i=0;
+    while (peek(fp_airport) !='\t') {
+      fairport[i]=fgetc(fp_airport);
       i++;
       if (i<fs) fairport[i] =0;
     }
@@ -4581,7 +4585,7 @@ void read_ils()
   read_field(fp_ils,(char *)&thd_crossing_hgt,sizeof(thd_crossing_hgt),tc);		//  THRESHOLD CROSSING HEIGHT	2	N	4-28
   read_field(fp_ils,(char *)&dme_bias,sizeof(dme_bias),tc);			//  ILS DME BIAS	2	N	4-29
   read_field(fp_ils,(char *)&cycle_date,sizeof(cycle_date),tc2);			//  cycle date	4	n	4-30
-  
+
   if (rwy_ident_ref[0]=='\0') {
     strncpy( (char *) rwy_ident_ref, (char *) rwy_ident,sizeof(rwy_ident));
     fprintf(fp_rep,"     rwy_ident [%s]\n",rwy_ident);
@@ -4598,40 +4602,40 @@ void read_ils()
 
 //                                         comp_type
 
-   if (mag_var[0]!='\0')   fprintf(fp_rep,"       mag_var: [%s]",mag_var); 
+   if (mag_var[0]!='\0')   fprintf(fp_rep,"       mag_var: [%s]",mag_var);
 
-//   if (wgs_lat[0]!='\0')   printf("[%s]-",wgs_lat); 
-   if (wgs_dlat[0]!='\0')   fprintf(fp_rep," [%s] -",wgs_dlat); 
-//   if (wgs_long[0]!='\0')   printf(" [%s]-",wgs_long); 
-   if (wgs_dlong[0]!='\0')   fprintf(fp_rep,"[%s]",wgs_dlong); 
+//   if (wgs_lat[0]!='\0')   printf("[%s]-",wgs_lat);
+   if (wgs_dlat[0]!='\0')   fprintf(fp_rep," [%s] -",wgs_dlat);
+//   if (wgs_long[0]!='\0')   printf(" [%s]-",wgs_long);
+   if (wgs_dlong[0]!='\0')   fprintf(fp_rep,"[%s]",wgs_dlong);
 
-  fprintf(fp_rep," type: "); 
+  fprintf(fp_rep," type: ");
 
   if (strncmp(comp_type,"L",1)==0) {
      fprintf(fp_rep,"Locator freq: [%s] loc_mkrlctn: [%s] ils_brg: [%s]",freq,loc_mkrlctn,ils_brg);
      if (strncmp(colctn,"L",1)==0) fprintf(fp_rep," collocation: Locator");
      fprintf(fp_rep,"\n");
   }
-  else 
+  else
   if (strncmp(comp_type,"D",1)==0) fprintf(fp_rep,"DME freq: [%s] chan: [%s] elev: [%s] dme_bias: [%s] ils_brg: [%s]\n",freq,chan,elev,dme_bias,ils_brg);
-  else 
+  else
   if (strncmp(comp_type,"Z",1)==0) fprintf(fp_rep,"Localizer freq: [%s] lczr_gslctn: [%s] elev: [%s] ils_cat: [%s] slave_var: [%s] loc_width: [%s] ils_brg: [%s]\n",freq,lczr_gslctn,elev,ils_cat,slave_var,loc_width,ils_brg);
-  else 
+  else
   if (strncmp(comp_type,"G",1)==0) {
     fprintf(fp_rep,"Glide Slope freq: [%s] angle [%s] lczr_gslctn: [%s] elev: [%s] thd_crossing_hgt: [%s]\n",freq, gs_angle,lczr_gslctn,elev,thd_crossing_hgt);
     ils_thd_crossing_hgt = strtod(thd_crossing_hgt, NULL);
     ils_gs_angle = strtod(gs_angle,NULL);
   }
-  else 
+  else
   if (strncmp(comp_type,"B",1)==0) fprintf(fp_rep,"Back Course Marker freq: [%s] elev: [%s]\n",freq,elev);
-  else 
+  else
   if (strncmp(comp_type,"I",1)==0) {
     fprintf(fp_rep,"Inner Marker name: [%s] freq: [%s] elev: [%s] loc_mkrlctn: [%s] ils_brg: [%s]\n",name,freq,elev,loc_mkrlctn,ils_brg);
       ils_inner_long  = strtod(wgs_dlong,NULL);
       ils_inner_lat   = strtod(wgs_dlat,NULL);
       strncpy((char *) &ils_inner_name,name,sizeof(ils_inner_name));
   }
-  else 
+  else
   if (strncmp(comp_type,"M",1)==0) {
     fprintf(fp_rep,"Middle Marker name: [%s] freq: [%s] elev: [%s] loc_mkrlctn: [%s] ils_brg: [%s]",name,freq,elev,loc_mkrlctn,ils_brg);
     if (strncmp(colctn,"L",1)==0) fprintf(fp_rep," collocation: Locator");
@@ -4640,7 +4644,7 @@ void read_ils()
       ils_middle_lat  = strtod(wgs_dlat,NULL);
       strncpy((char *) &ils_middle_name,name,sizeof(ils_middle_name));
   }
-  else 
+  else
   if (strncmp(comp_type,"O",1)==0) {
     fprintf(fp_rep,"Outer Marker, name: [%s] freq: [%s] elev: [%s] loc_mkrlctn: [%s] ils_brg: [%s]",name,freq,elev,loc_mkrlctn,ils_brg);
     if (strncmp(colctn,"L",1)==0) fprintf(fp_rep," collocation: Locator");
@@ -4648,29 +4652,29 @@ void read_ils()
       ils_outer_long  = strtod(wgs_dlong,NULL);
       ils_outer_lat  = strtod(wgs_dlat,NULL);
       strncpy((char *) &ils_outer_name,name,sizeof(ils_outer_name));
-  } 
-  else 
+  }
+  else
   if (strncmp(comp_type,"S",1)==0) fprintf(fp_rep,"mls localizer freq: [%s] elev: [%s] ils_cat: [%s] loc_width: [%s] ils_brg: [%s]\n",freq,elev,ils_cat,loc_width,ils_brg);
-  else 
+  else
   if (strncmp(comp_type,"P",1)==0) fprintf(fp_rep,"mls dme freq: [%s] chan: [%s] elev: [%s] dme_bias: [%s]\n",freq,chan,elev,dme_bias);
-  else 
+  else
   fprintf(fp_rep,"Warning: unknown ils equipment type, probably military... chan: [%s]\n",chan);
-  
+
 //                                          colctn
 //  if (strncmp(colctn,"L",1)==0) printf("         collocation: Locator\n");
 //  else
   if (strncmp(colctn,"N",1)==0) {
     fprintf(fp_rep,"         collocation: Navaid other than locator");
- 
-   if (nav_ident[0]!='\0')   fprintf(fp_rep," nav_ident: [%s]",nav_ident); 
-   if (nav_key_cd[0]!='\0')   fprintf(fp_rep," nav_key_cd: [%s]",nav_key_cd); 
-   if (strncmp(nav_type,"1",1)==0)   fprintf(fp_rep," nav_type: VOR\n"); 
-   if (strncmp(nav_type,"2",1)==0)   fprintf(fp_rep," nav_type: VORTAC\n"); 
-   if (strncmp(nav_type,"3",1)==0)   fprintf(fp_rep," nav_type: TACAN\n"); 
-   if (strncmp(nav_type,"4",1)==0)   fprintf(fp_rep," nav_type: VOR-DME\n"); 
-   if (strncmp(nav_type,"5",1)==0)   fprintf(fp_rep," nav_type: NDB\n"); 
-   if (strncmp(nav_type,"7",1)==0)   fprintf(fp_rep," nav_type: NDB-DME\n"); 
-   if (strncmp(nav_type,"9",1)==0)   fprintf(fp_rep," nav_type: DME (EXCLUDING ILS-DME)\n"); 
+
+   if (nav_ident[0]!='\0')   fprintf(fp_rep," nav_ident: [%s]",nav_ident);
+   if (nav_key_cd[0]!='\0')   fprintf(fp_rep," nav_key_cd: [%s]",nav_key_cd);
+   if (strncmp(nav_type,"1",1)==0)   fprintf(fp_rep," nav_type: VOR\n");
+   if (strncmp(nav_type,"2",1)==0)   fprintf(fp_rep," nav_type: VORTAC\n");
+   if (strncmp(nav_type,"3",1)==0)   fprintf(fp_rep," nav_type: TACAN\n");
+   if (strncmp(nav_type,"4",1)==0)   fprintf(fp_rep," nav_type: VOR-DME\n");
+   if (strncmp(nav_type,"5",1)==0)   fprintf(fp_rep," nav_type: NDB\n");
+   if (strncmp(nav_type,"7",1)==0)   fprintf(fp_rep," nav_type: NDB-DME\n");
+   if (strncmp(nav_type,"9",1)==0)   fprintf(fp_rep," nav_type: DME (EXCLUDING ILS-DME)\n");
 
   }
   else
@@ -4683,26 +4687,26 @@ void read_ils()
   if (strncmp(colctn,"O",1)==0) fprintf(fp_rep,"         collocation: Outer\n");
 
 //                          name
-//  if (name[0]!='\0')   printf("       name: [%s]\n",name); 
-//  if (freq[0]!='\0')   printf("       freq: [%s]\n",freq); 
-//  if (chan[0]!='\0')   printf("       chan: [%s]\n",chan); 
-//  if (lczr_gslctn[0]!='\0')   printf("       lczr_gslctn: [%s]\n",lczr_gslctn); 
-//  if (loc_mkrlctn[0]!='\0')   printf("       loc_mkrlctn: [%s]\n",loc_mkrlctn); 
-//  if (elev[0]!='\0')   printf("       elev: [%s]\n",elev); 
-//   if (loc_hdatum[0]!='\0')   printf("       loc_hdatum: [%s]\n",loc_hdatum); 
-//   if (wgs_datum[0]!='\0')   printf("       wgs_datum: [%s]\n",wgs_datum); 
-//   if (ils_cat[0]!='\0')   printf("       ils_cat: [%s]\n",ils_cat); 
+//  if (name[0]!='\0')   printf("       name: [%s]\n",name);
+//  if (freq[0]!='\0')   printf("       freq: [%s]\n",freq);
+//  if (chan[0]!='\0')   printf("       chan: [%s]\n",chan);
+//  if (lczr_gslctn[0]!='\0')   printf("       lczr_gslctn: [%s]\n",lczr_gslctn);
+//  if (loc_mkrlctn[0]!='\0')   printf("       loc_mkrlctn: [%s]\n",loc_mkrlctn);
+//  if (elev[0]!='\0')   printf("       elev: [%s]\n",elev);
+//   if (loc_hdatum[0]!='\0')   printf("       loc_hdatum: [%s]\n",loc_hdatum);
+//   if (wgs_datum[0]!='\0')   printf("       wgs_datum: [%s]\n",wgs_datum);
+//   if (ils_cat[0]!='\0')   printf("       ils_cat: [%s]\n",ils_cat);
 
-//   if (nav_ctry[0]!='\0')   printf("       nav_ctry: [%s]\n",nav_ctry); 
+//   if (nav_ctry[0]!='\0')   printf("       nav_ctry: [%s]\n",nav_ctry);
 
-//   if (nav_key_cd[0]!='\0')   printf("       nav_key_cd: [%s]\n",nav_key_cd); 
-//   if (mag_var[0]!='\0')   printf("       mag_var: [%s]\n",mag_var); 
-//   if (slave_var[0]!='\0')   printf("       slave_var: [%s]\n",slave_var); 
+//   if (nav_key_cd[0]!='\0')   printf("       nav_key_cd: [%s]\n",nav_key_cd);
+//   if (mag_var[0]!='\0')   printf("       mag_var: [%s]\n",mag_var);
+//   if (slave_var[0]!='\0')   printf("       slave_var: [%s]\n",slave_var);
 
-//   if (ils_brg[0]!='\0')   printf("       ils_brg: [%s]\n",ils_brg); 
-//   if (loc_width[0]!='\0')   printf("       loc_width: [%s]\n",loc_width); 
-//   if (thd_crossing_hgt[0]!='\0')   printf("       thd_crossing_hgt: [%s]\n",thd_crossing_hgt); 
-//   if (dme_bias[0]!='\0')   printf("       dme_bias: [%s]\n",dme_bias); 
+//   if (ils_brg[0]!='\0')   printf("       ils_brg: [%s]\n",ils_brg);
+//   if (loc_width[0]!='\0')   printf("       loc_width: [%s]\n",loc_width);
+//   if (thd_crossing_hgt[0]!='\0')   printf("       thd_crossing_hgt: [%s]\n",thd_crossing_hgt);
+//   if (dme_bias[0]!='\0')   printf("       dme_bias: [%s]\n",dme_bias);
 
 
 
@@ -4715,7 +4719,7 @@ int lookup_rwy_index(char * rw_nums)
   int i;
 //  printf("lookup_rwy_index(%s)\n",rw_nums);
   for (i=0; i<MAX_RWY; i++) {
-  //  printf("lookup_rwy_index(%s): i= %d [%s]\n",rw_nums,i,_rwy_ident[i]);  
+  //  printf("lookup_rwy_index(%s): i= %d [%s]\n",rw_nums,i,_rwy_ident[i]);
     if (strncmp(rw_nums,(const char *)&_rwy_ident[i],strlen(rw_nums)) ==0) {
 //      printf("found at i= %d\n",i);
       return i;
@@ -4734,9 +4738,9 @@ void write_ils_glideslope()
 
   set_subpath_for(dlat,dlong);
 
-  sprintf(ils_glideslope_filename_ac,"%s-%s.ac",icao,_rwy_ident[i_rwy]);
-  sprintf(ils_glideslope_filename_xml, "%s/Objects/%s%s-%s.xml", output_base.c_str(), subpath, icao,_rwy_ident[i_rwy]);
-  sprintf(ils_glideslope_filename_ac_long, "%s/Objects/%s%s-%s.ac", output_base.c_str(), subpath, icao,_rwy_ident[i_rwy]);
+  snprintf(ils_glideslope_filename_ac, 1000, "%s-%s.ac",icao,_rwy_ident[i_rwy]);
+  snprintf(ils_glideslope_filename_xml, 1000, "%s/Objects/%s%s-%s.xml", output_base.c_str(), subpath, icao,_rwy_ident[i_rwy]);
+  snprintf(ils_glideslope_filename_ac_long, 1000, "%s/Objects/%s%s-%s.ac", output_base.c_str(), subpath, icao,_rwy_ident[i_rwy]);
 
   fprintf(fp_rep,"Glideslope xml filename: [%s] ac filename [%s]\n",ils_glideslope_filename_xml, ils_glideslope_filename_ac);
 
@@ -4747,9 +4751,9 @@ void write_ils_glideslope()
 
   set_bucket(dlong,dlat);
   tilenum = gen_index();
-  sprintf( tile_filename, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
-//    sprintf(tile_addline,"OBJECT_SHARED Models/Airport/glide-slope-1nm-by-3d.ac %s %s %6.1f -%s\n",he_wgs_dlong,he_wgs_dlat, dhe_elev*SG_FEET_TO_METER,he_true_hdg);
-  sprintf(tile_addline,"OBJECT_STATIC %s-%s.xml %s %s %6.1f -%s\n",icao,_rwy_ident[i_rwy],_rwy_long[i_rwy],_rwy_lat[i_rwy],ils_elev*SG_FEET_TO_METER,_rwy_t_heading[i_rwy]);
+  snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg",output_base.c_str(), subpath, tilenum );
+//    snprintf(tile_addline, 1000, "OBJECT_SHARED Models/Airport/glide-slope-1nm-by-3d.ac %s %s %6.1f -%s\n",he_wgs_dlong,he_wgs_dlat, dhe_elev*SG_FEET_TO_METER,he_true_hdg);
+  snprintf(tile_addline, 1000, "OBJECT_STATIC %s-%s.xml %s %s %6.1f -%s\n",icao,_rwy_ident[i_rwy],_rwy_long[i_rwy],_rwy_lat[i_rwy],ils_elev*SG_FEET_TO_METER,_rwy_t_heading[i_rwy]);
   iclass=3;  //kludge
   do_tile_update();
 
@@ -4805,18 +4809,18 @@ void generate_glideslope()
 {
   i_rwy = lookup_rwy_index((char *)&rwy_ident_ref); //_last);
   if (i_rwy >=0) {
-    if (ils_thd_crossing_hgt<=BAD_ELEVATION) { 
-      ils_thd_crossing_hgt=50.0;  
-      fprintf(fp_rep,"Threshold crossing height set to [%f]\n",ils_thd_crossing_hgt); 
+    if (ils_thd_crossing_hgt<=BAD_ELEVATION) {
+      ils_thd_crossing_hgt=50.0;
+      fprintf(fp_rep,"Threshold crossing height set to [%f]\n",ils_thd_crossing_hgt);
     }
-    if (ils_gs_angle<=BAD_GS_ANGLE) { 
-      ils_gs_angle=3.0;  
-      fprintf(fp_rep,"Glide slope angle not specified, set to [%f] degrees\n",ils_gs_angle); 
+    if (ils_gs_angle<=BAD_GS_ANGLE) {
+      ils_gs_angle=3.0;
+      fprintf(fp_rep,"Glide slope angle not specified, set to [%f] degrees\n",ils_gs_angle);
     }
 
     ils_elev = strtod((const char *)_rwy_elev,NULL) + ils_thd_crossing_hgt;
 
-    fprintf(fp_rep,"Set glideslope visual for runway [%s] at lat [%s] long [%s] at elevation [%f] (thd_x_hgt) [%f] with angle [%f]\n",_rwy_ident[i_rwy],_rwy_lat[i_rwy],_rwy_long[i_rwy],ils_elev,ils_thd_crossing_hgt,ils_gs_angle); 
+    fprintf(fp_rep,"Set glideslope visual for runway [%s] at lat [%s] long [%s] at elevation [%f] (thd_x_hgt) [%f] with angle [%f]\n",_rwy_ident[i_rwy],_rwy_lat[i_rwy],_rwy_long[i_rwy],ils_elev,ils_thd_crossing_hgt,ils_gs_angle);
     if (ils_inner_lat!=BAD_LAT_LONG) {
       fprintf(fp_rep,"Set inner marker at lat [%f] long [%f] for marker [%s]\n",ils_inner_lat,ils_inner_long,ils_inner_name);
     }
@@ -4839,7 +4843,6 @@ void open_files()
 
 void close_files()
 {
-
   fclose(fp_tiles);
 //  fclose(fp_icao);
 }
@@ -4851,13 +4854,13 @@ int main(int argc, char **argv)
   int jarg;
   unsigned int i;
 
- 
+
   bool no_special=false;
   bool no_class_bcd=false;
-  bool no_airport=false; 
+  bool no_airport=false;
   bool no_navaid=false;
   bool no_waypoint=false;
-  bool no_ils=false; 
+  bool no_ils=false;
 
   if (argc<2) {
     cout << "form: airspace code options \nwhere code is a two character mnemomic\n";
@@ -4871,29 +4874,29 @@ int main(int argc, char **argv)
     narg=argc-2;
     for (jarg=0; jarg<narg; jarg++) {
       if (strncmp("--no-special",argv[jarg+2],12)==0) no_special=true;
-      else 
+      else
       if (strncmp("--no-class-bcd",argv[jarg+2],14)==0) no_class_bcd=true;
-      else 
+      else
       if (strncmp("--no-airport",argv[jarg+2],12)==0) no_airport=true;
-      else 
+      else
       if (strncmp("--no-navaid",argv[jarg+2],11)==0) no_navaid=true;
-      else 
+      else
       if (strncmp("--no-waypoint",argv[jarg+2],13)==0) no_waypoint=true;
-      else 
+      else
       if (strncmp("--no-ils",argv[jarg+2],8)==0) no_ils=true;
-      else 
+      else
       {
-        cout << "unrecognized options " << jarg+1 << " " << argv[jarg+2] << "\n"; 
+        cout << "unrecognized options " << jarg+1 << " " << argv[jarg+2] << "\n";
         exit(1);
       }
-      
-    } 
-  }  
+
+    }
+  }
 
   open_files();
 
   sprintf(country,"%s",argv[1]);
- 
+
  // no_class_bcd=true;
   fp_rep   = fopen("summary-airspace.txt","w+");  //airspace processing
   if (!no_class_bcd) {
@@ -4904,7 +4907,7 @@ int main(int argc, char **argv)
     SGPath d_segment(dafift_base);
     d_segment.append("./DAFIFT/BDRY/BDRY.TXT");
 
-    fp_country = fopen( d_country.c_str(), "r" ); 
+    fp_country = fopen( d_country.c_str(), "r" );
     fp_parent  = fopen( d_parent.c_str(), "r" );
     fp_segment = fopen( d_segment.c_str(), "r" );
 
@@ -4914,7 +4917,7 @@ int main(int argc, char **argv)
 
     bdry_ident_last[0]=0;
 
-    while (nextok(fp_country)) { 
+    while (nextok(fp_country)) {
       read_boundary_country();
       if (strncmp(ctry_1,country,2)==0) {
         if (strncmp(bdry_ident,bdry_ident_last,sizeof(bdry_ident)) != 0) {
@@ -4933,11 +4936,11 @@ int main(int argc, char **argv)
       fprintf(fp_rep," %d %d, %d\n",iclass, cum_class[iclass],cum_class_surface[iclass]);
     }
     fprintf(fp_rep,"max_r_diff was %f\n",max_r_diff);
-  
+
     fclose(fp_country);
     fclose(fp_parent);
     fclose(fp_segment);
-  }  
+  }
   else fprintf(fp_rep,"no Class B, C, D processing \n");
 
   fclose(fp_rep); //close the summary report...
@@ -4945,13 +4948,13 @@ int main(int argc, char **argv)
 //  no_special=true;
   fp_rep  = fopen("summary-suas.txt","w+"); //special use airspace processing
   if (!no_special) {
-    SGPath d_country(dafift_base); 
+    SGPath d_country(dafift_base);
     d_country.append("./DAFIFT/SUAS/SUAS_CTRY.TXT");
     SGPath d_parent(dafift_base);
     d_parent.append("./DAFIFT/SUAS/SUAS_PAR.TXT");
     SGPath d_segment(dafift_base);
     d_segment.append("./DAFIFT/SUAS/SUAS.TXT");
-    fp_country = fopen( d_country.c_str(), "r" ); 
+    fp_country = fopen( d_country.c_str(), "r" );
     fp_parent  = fopen( d_parent.c_str(), "r" );
     fp_segment = fopen( d_segment.c_str(), "r" );
     read_field(fp_country,(char *)&header,sizeof(header),'\n');
@@ -4959,7 +4962,7 @@ int main(int argc, char **argv)
     read_field(fp_segment,(char *)&header,sizeof(header),'\n');
     bdry_ident_last[0]=0;
     putbackflag=false;  //segment carry over
-    while (nextok(fp_country)) {  
+    while (nextok(fp_country)) {
       read_suas_boundary_country();
       if (strncmp(ctry_1,country,2)==0) {
         if (strncmp(bdry_ident,bdry_ident_last,sizeof(bdry_ident)) != 0) {
@@ -4991,45 +4994,45 @@ int main(int argc, char **argv)
   //no_airport=true;
   fp_rep  = fopen("summary-airport.txt","w+"); //airport processing
   if (!no_airport) {
-    SGPath d_airport(dafift_base); 
+    SGPath d_airport(dafift_base);
     d_airport.append("./DAFIFT/ARPT/ARPT.TXT");
     SGPath d_runway(dafift_base);
     d_runway.append("./DAFIFT/ARPT/RWY.TXT");
-    fp_airport = fopen( d_airport.c_str(), "r" ); 
+    fp_airport = fopen( d_airport.c_str(), "r" );
     fp_runway  = fopen( d_runway.c_str(), "r" );
     read_field(fp_airport,(char *)&header,sizeof(header),'\n');
     read_field(fp_runway,(char *)&header,sizeof(header),'\n');
     bdry_ident_last[0]=0;
     putbackflag=false;  //segment carry over
-    while (nextok(fp_airport)) {  
+    while (nextok(fp_airport)) {
       read_airport();
       if (strncmp(arpt_ident,country,2)==0) {
         nairports++;
-//        fprintf(fp_rep, "\nAirport Identifier: [" << arpt_ident <<  "] state [" << lookup_state((char *)&state_prov)  << "] name: " << name << " ICAO: "<< icao << " faa host id: " << faa_host_id 
+//        fprintf(fp_rep, "\nAirport Identifier: [" << arpt_ident <<  "] state [" << lookup_state((char *)&state_prov)  << "] name: " << name << " ICAO: "<< icao << " faa host id: " << faa_host_id
 //              <<" type: " << type << "cycle date: " << acycle_date << "\n";
         fprintf(fp_rep,"\nAirport Identifier: [%s] state [%s] name: [%s] ICAO: [%s] elev: %s faa host id [%s] type %s cycle date: %s\n",
                        arpt_ident, lookup_state((char *)&state_prov), name, icao, elev, faa_host_id, type, acycle_date);
         if ((strncmp(icao,"KZ",2) !=0) || (strlen(icao)>2) ) {
           if (strncmp(icao,"PH",2) !=0)  { ///hawai
             if (strncmp(icao,"PA",2) !=0)  { ///ALASKA
-              strncpy((char *)&airport_icao,(char *)&icao,sizeof(airport_icao)); 
+              strncpy((char *)&airport_icao,(char *)&icao,sizeof(airport_icao));
             }
-            else { 
-               sprintf(airport_icao,"%s",faa_host_id);    
-             } 
+            else {
+               sprintf(airport_icao,"%s",faa_host_id);
+             }
           }
           else {
-            sprintf(airport_icao,"%s",faa_host_id);    
+            sprintf(airport_icao,"%s",faa_host_id);
           }
         } else {
-          sprintf(airport_icao,"%s",faa_host_id);    
-          if (isdigit(airport_icao[1])) {   
+          sprintf(airport_icao,"%s",faa_host_id);
+          if (isdigit(airport_icao[1])) {
             int ai;
             for (ai=0; ai < (strlen(airport_icao)); ai++) {
               airport_icao[ai]=airport_icao[ai+1];
-            } 
-          } 
-        }      
+            }
+          }
+        }
         fprintf(fp_rep,"airport_icao [%s] icao [%s] faa_host_id [%s] name [%s]\n",airport_icao,icao, faa_host_id,name);
         if (get_icao((char *)&airport_icao)==NULL) add_icao((char *)&airport_icao,strtod((char *)&elev,NULL));
 
@@ -5062,9 +5065,9 @@ int main(int argc, char **argv)
     d_navaid.append("./DAFIFT/NAV/NAV.TXT");
     fp_navaid  = fopen( d_navaid.c_str(), "r" );
     read_field(fp_navaid,(char *)&header,sizeof(header),'\n');
-    fprintf(fp_rep," id     type               name                       freq   chan       lat              long       elev \n");     
+    fprintf(fp_rep," id     type               name                       freq   chan       lat              long       elev \n");
     fprintf(fp_rep,"xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- [-------------] - [-------------] -----\n");
-    while (nextok(fp_navaid)) {  
+    while (nextok(fp_navaid)) {
       read_navaid();
     }
     fclose(fp_navaid);
@@ -5079,18 +5082,18 @@ int main(int argc, char **argv)
     fp_waypoint  = fopen( d_waypoint.c_str(), "r" );
     if (fp_waypoint !=NULL) {
       read_field(fp_waypoint,(char *)&header,sizeof(header),'\n');
-      fprintf(fp_rep," id     type               name                       freq   chan       lat              long       elev \n");     
+      fprintf(fp_rep," id     type               name                       freq   chan       lat              long       elev \n");
       fprintf(fp_rep,"xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- [-------------] - [-------------] -----\n");
-      while (nextok(fp_waypoint)) {  
+      while (nextok(fp_waypoint)) {
         read_waypoint();
       }
     }
     fclose(fp_waypoint);
-    fprintf(fp_rep," Waypoints by type: unnamed [%d] ndb [%d] named [%d] off [%d] vfr [%d]\n",type_unnamed,type_ndb,type_named,type_off,type_vfr); 
+    fprintf(fp_rep," Waypoints by type: unnamed [%d] ndb [%d] named [%d] off [%d] vfr [%d]\n",type_unnamed,type_ndb,type_named,type_off,type_vfr);
     fprintf(fp_rep," Usage:  high [%d] low [%d] both [%d] rnav [%d] term [%d]\n",high_usage,low_usage,both_usage, rnav_usage,term_usage);
     fprintf(fp_rep," processed %d total %d skips %d\n",nwp-nwpskip,nwp, nwpskip);
   }
-  else { 
+  else {
     fprintf(fp_rep,"could not open waypoint file\n");
   }
   fclose(fp_rep); //close the summary report...
@@ -5112,27 +5115,27 @@ int main(int argc, char **argv)
     SGPath d_airport(dafift_base);
     d_airport.append("./DAFIFT/ARPT/ARPT.TXT");
     fp_ils  = fopen( d_ils.c_str(), "r" );
-    fp_airport = fopen( d_airport.c_str(), "r" ); 
+    fp_airport = fopen( d_airport.c_str(), "r" );
 
     SGPath d_runway(dafift_base);
     d_runway.append("./DAFIFT/ARPT/RWY.TXT");
     fp_runway  = fopen( d_runway.c_str(), "r" );
     read_field(fp_runway,(char *)&header,sizeof(header),'\n');
- 
+
     read_field(fp_ils,(char *)&header,sizeof(header),'\n');
     read_field(fp_airport,(char *)&header,sizeof(header),'\n');
     bdry_ident_last[0]=0;
     putbackflag=false;  //segment carry over
     char ref_arpt_ident[8];
-    read_field(fp_ils,(char *)&arpt_ident,sizeof(arpt_ident),tc);  
+    read_field(fp_ils,(char *)&arpt_ident,sizeof(arpt_ident),tc);
     bool done =false;
-    while (!done) { //nextok(fp_ils)) { 
+    while (!done) { //nextok(fp_ils)) {
       if (strncmp(arpt_ident,country,2)==0) {
         strncpy((char *)&ref_arpt_ident,(char *)&arpt_ident,sizeof(arpt_ident));
 //        printf("find airport: [%s]\n",arpt_ident);
         find_airport((char *) &arpt_ident,sizeof(arpt_ident));
-        
-//        fprintf(fp_rep, "\nAirport Identifier: [" << arpt_ident <<  "] name: [" << name << "] ICAO: ["<< icao << "] faa host id: [" << faa_host_id 
+
+//        fprintf(fp_rep, "\nAirport Identifier: [" << arpt_ident <<  "] name: [" << name << "] ICAO: ["<< icao << "] faa host id: [" << faa_host_id
 //             << "] type: [" << type << "] lat [" << wgs_dlat << "] long [" << wgs_dlong << "]\n";  //cycle date: [" << acycle_date << "]\n";
         fprintf(fp_rep,"\nAirport Identifier: [%s] name: [%s] ICAO: [%s] faa host id: [%s] type: [%s] lat [%s] long [%s]\n",
                        arpt_ident, name, icao, faa_host_id, type, wgs_dlat, wgs_dlong);
@@ -5159,7 +5162,7 @@ int main(int argc, char **argv)
           read_field(fp_ils,(char *)&arpt_ident,sizeof(arpt_ident),tc);
         }
         generate_glideslope();
-    
+
         if (ils_elev <= BAD_ELEVATION) fprintf(fp_rep,"WARNING no elevation referenced for ILS Glideslope!\n");
 //      fprintf(fp_rep,"\nGlide slope located at lat [%f] long [%f] at elevation [%f]\n",ils_lat, ils_long, ils_elev);
 
@@ -5169,11 +5172,11 @@ int main(int argc, char **argv)
         skip_record(fp_ils);
         if ((nextok(fp_ils)))
           read_field(fp_ils,(char *)&arpt_ident,sizeof(arpt_ident),tc);
-        else {  
-          done=true; 
-     //   printf("end of file!\n"); 
+        else {
+          done=true;
+     //   printf("end of file!\n");
         }
-      }  
+      }
     }
 
 //  printf("number of records for country %s with unique boundary identifiers is %d\n",country,ncountry);
@@ -5185,6 +5188,6 @@ int main(int argc, char **argv)
 
   close_files();
 //  printf("maxtilespan was %d\n",maxtilespan);
-//  printf("good lists were  %d, bad lists were %d\n",good_lists, bad_lists); 
-  return 0; 
+//  printf("good lists were  %d, bad lists were %d\n",good_lists, bad_lists);
+  return 0;
  }
