@@ -152,7 +152,7 @@ void tgShapefile::FromClipper( const ClipperLib::Paths& subject, const std::stri
     }
 
     // close after each write
-    if ( ds_id >= 0 ) {
+    if ( (unsigned long)ds_id >= 0 ) {
         ds_id = tgShapefile::CloseDatasource( ds_id );
     }
 }
