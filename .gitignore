@@ -25,3 +25,4 @@ CPackSourceConfig.cmake
 cmake_uninstall.cmake
 CTestTestfile.cmake
 .vscode/*
+.dccache
