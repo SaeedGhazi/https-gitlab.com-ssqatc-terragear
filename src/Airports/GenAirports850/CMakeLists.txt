@@ -23,6 +23,7 @@ add_executable(genapts850
     rwy_gen.cxx
     scheduler.cxx scheduler.hxx
     taxiway.cxx taxiway.hxx
+    trafficFlow.cxx trafficFlow.hxx
 )
 
 target_link_libraries(genapts850
