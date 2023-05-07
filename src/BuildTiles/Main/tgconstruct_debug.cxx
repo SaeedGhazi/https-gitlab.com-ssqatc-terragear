@@ -21,7 +21,7 @@
 // $Id: construct.cxx,v 1.4 2004-11-19 22:25:49 curt Exp $
 
 #ifdef HAVE_CONFIG_H
-#  include <config.h>
+#include <config.h>
 #endif
 
 #include <sstream>
@@ -32,7 +32,7 @@
 
 using std::string;
 
-void TGConstruct::set_debug( std::string path, std::vector<string> a_defs, std::vector<string> s_defs )
+void TGConstruct::set_debug(std::string path, std::vector<string> a_defs, std::vector<string> s_defs)
 {
     debug_path = path;
 
@@ -40,7 +40,7 @@ void TGConstruct::set_debug( std::string path, std::vector<string> a_defs, std::
     debug_shape_defs = s_defs;
 }
 
-void TGConstruct::get_debug( void )
+void TGConstruct::get_debug(void)
 {
     // clear out any previous entries
     debug_areas.clear();
@@ -48,20 +48,19 @@ void TGConstruct::get_debug( void )
 
     /* Find any ids for our tile */
     for (unsigned int i = 0; i < debug_area_defs.size(); ++i) {
-        string dsd     = debug_area_defs[i];
-        size_t d_pos   = dsd.find(":");
-        string tile    = dsd.substr(0, d_pos);
+        string dsd = debug_area_defs[i];
+        size_t d_pos = dsd.find(":");
+        string tile = dsd.substr(0, d_pos);
 
-        if ( tile == bucket.gen_index_str() ) {
+        if (tile == bucket.gen_index_str()) {
             dsd.erase(0, d_pos + 1);
 
-            if ( dsd == "all" ) {
+            if (dsd == "all") {
                 debug_all = true;
             } else {
                 std::stringstream ss(dsd);
                 int idx;
-                while (ss >> idx)
-                {
+                while (ss >> idx) {
                     SG_LOG(SG_GENERAL, SG_ALERT, "Adding debug area " << idx);
 
                     debug_areas.push_back(idx);
@@ -74,20 +73,19 @@ void TGConstruct::get_debug( void )
     }
 
     for (unsigned int i = 0; i < debug_shape_defs.size(); ++i) {
-        string dsd     = debug_shape_defs[i];
-        size_t d_pos   = dsd.find(":");
-        string tile    = dsd.substr(0, d_pos);
+        string dsd = debug_shape_defs[i];
+        size_t d_pos = dsd.find(":");
+        string tile = dsd.substr(0, d_pos);
 
-        if ( tile == bucket.gen_index_str() ) {
+        if (tile == bucket.gen_index_str()) {
             dsd.erase(0, d_pos + 1);
 
-            if ( dsd == "all" ) {
+            if (dsd == "all") {
                 debug_all = true;
             } else {
                 std::stringstream ss(dsd);
                 int idx;
-                while (ss >> idx)
-                {
+                while (ss >> idx) {
                     SG_LOG(SG_GENERAL, SG_ALERT, "Adding debug shape " << idx);
 
                     debug_shapes.push_back(idx);
@@ -100,16 +98,16 @@ void TGConstruct::get_debug( void )
     }
 }
 
-bool TGConstruct::IsDebugShape( unsigned int id )
+bool TGConstruct::IsDebugShape(unsigned int id)
 {
     bool is_debug = false;
 
     /* Check global flag */
-    if ( debug_all ) {
+    if (debug_all) {
         is_debug = true;
     } else {
-        for (unsigned int i=0; i<debug_shapes.size(); i++) {
-            if ( debug_shapes[i] == id ) {
+        for (unsigned int i = 0; i < debug_shapes.size(); i++) {
+            if (debug_shapes[i] == id) {
                 is_debug = true;
                 break;
             }
@@ -119,16 +117,16 @@ bool TGConstruct::IsDebugShape( unsigned int id )
     return is_debug;
 }
 
-bool TGConstruct::IsDebugArea( unsigned int area )
+bool TGConstruct::IsDebugArea(unsigned int area)
 {
     bool is_debug = false;
 
     /* Check global flag */
-    if ( debug_all ) {
+    if (debug_all) {
         is_debug = true;
     } else {
-        for (unsigned int i=0; i<debug_areas.size(); i++) {
-            if ( debug_areas[i] == area ) {
+        for (unsigned int i = 0; i < debug_areas.size(); i++) {
+            if (debug_areas[i] == area) {
                 is_debug = true;
                 break;
             }

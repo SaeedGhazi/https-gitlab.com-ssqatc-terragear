@@ -22,7 +22,7 @@
 // $Id: construct.cxx,v 1.4 2004-11-19 22:25:49 curt Exp $
 
 #ifdef HAVE_CONFIG_H
-#  include <config.h>
+#include <config.h>
 #endif
 
 #include <simgear/compiler.h>
@@ -32,28 +32,29 @@
 
 #include "tgconstruct.hxx"
 
-void TGConstruct::FixTJunctions( void ) {
+void TGConstruct::FixTJunctions(void)
+{
     int before, after;
     std::vector<TGNode*> points;
     tgRectangle bb;
 
     // traverse each poly, and add intermediate nodes
-    for ( unsigned int i = 0; i < area_defs.size(); ++i ) {
-        for( unsigned int j = 0; j < polys_clipped.area_size(i); ++j ) {
+    for (unsigned int i = 0; i < area_defs.size(); ++i) {
+        for (unsigned int j = 0; j < polys_clipped.area_size(i); ++j) {
             tgPolygon current = polys_clipped.get_poly(i, j);
             bb = current.GetBoundingBox();
-            nodes.get_nodes_inside( bb.getMin(), bb.getMax(), points );
+            nodes.get_nodes_inside(bb.getMin(), bb.getMax(), points);
 
-            before  = current.TotalNodes();
-            current = tgPolygon::AddColinearNodes( current, points );
-            after   = current.TotalNodes();
+            before = current.TotalNodes();
+            current = tgPolygon::AddColinearNodes(current, points);
+            after = current.TotalNodes();
 
             if (before != after) {
-               SG_LOG( SG_CLIPPER, SG_DEBUG, "Fixed T-Junctions in " << area_defs.get_area_name(i) << ":" << j+1 << " of " << (int)polys_clipped.area_size(i) << " nodes increased from " << before << " to " << after );
+                SG_LOG(SG_CLIPPER, SG_DEBUG, "Fixed T-Junctions in " << area_defs.get_area_name(i) << ":" << j + 1 << " of " << (int)polys_clipped.area_size(i) << " nodes increased from " << before << " to " << after);
             }
 
             /* Save it back */
-            polys_clipped.set_poly( i, j, current );
+            polys_clipped.set_poly(i, j, current);
         }
     }
 }
@@ -81,33 +82,34 @@ void TGConstruct::merge_slivers( TGLandclass& clipped,  tgcontour_list& sliver_l
 }
 #endif
 
-void TGConstruct::CleanClippedPolys() {
+void TGConstruct::CleanClippedPolys()
+{
     // Clean the polys
-    for ( unsigned int area = 0; area < area_defs.size(); area++ ) {
-        for( unsigned int p = 0; p < polys_clipped.area_size(area); p++ ) {
+    for (unsigned int area = 0; area < area_defs.size(); area++) {
+        for (unsigned int p = 0; p < polys_clipped.area_size(area); p++) {
             char layer[32];
 
             tgPolygon poly = polys_clipped.get_poly(area, p);
 
             // step 1 : snap
             poly = tgPolygon::Snap(poly, gSnap);
-            if ( IsDebugShape( poly.GetId() ) ) {
-                sprintf(layer, "snapped_%d", poly.GetId() );
-                tgShapefile::FromPolygon( poly, ds_name, layer, "poly" );
+            if (IsDebugShape(poly.GetId())) {
+                sprintf(layer, "snapped_%d", poly.GetId());
+                tgShapefile::FromPolygon(poly, ds_name, layer, "poly");
             }
 
             // step 2 : remove_dups
-            poly = tgPolygon::RemoveDups( poly );
-            if ( IsDebugShape( poly.GetId() ) ) {
-                sprintf(layer, "rem_dups_%d", poly.GetId() );
-                tgShapefile::FromPolygon( poly, ds_name, layer, "poly" );
+            poly = tgPolygon::RemoveDups(poly);
+            if (IsDebugShape(poly.GetId())) {
+                sprintf(layer, "rem_dups_%d", poly.GetId());
+                tgShapefile::FromPolygon(poly, ds_name, layer, "poly");
             }
 
             // step 3 : remove cycles
-            poly = tgPolygon::RemoveCycles( poly );
-            if ( IsDebugShape( poly.GetId() ) ) {
-                sprintf(layer, "rem_cycles_%d", poly.GetId() );
-                tgShapefile::FromPolygon( poly, ds_name, layer, "poly" );
+            poly = tgPolygon::RemoveCycles(poly);
+            if (IsDebugShape(poly.GetId())) {
+                sprintf(layer, "rem_cycles_%d", poly.GetId());
+                tgShapefile::FromPolygon(poly, ds_name, layer, "poly");
             }
 
             polys_clipped.set_poly(area, p, poly);
@@ -115,28 +117,28 @@ void TGConstruct::CleanClippedPolys() {
     }
 }
 
-void TGConstruct::AverageEdgeElevations( void )
+void TGConstruct::AverageEdgeElevations(void)
 {
-    for ( unsigned int i = 0; i < neighbor_faces.size(); i++ ) {
+    for (unsigned int i = 0; i < neighbor_faces.size(); i++) {
         TGNeighborFaces faces = neighbor_faces[i];
         double elevation = 0.0;
         unsigned int num_elevations = faces.elevations.size();
 
-        for ( unsigned int j = 0; j < num_elevations; j++ ) {
+        for (unsigned int j = 0; j < num_elevations; j++) {
             elevation += faces.elevations[j];
         }
 
         elevation = elevation / num_elevations;
 
         /* Find this node, and update it's elevation */
-        int idx = nodes.find( faces.node );
+        int idx = nodes.find(faces.node);
 
         if (idx != -1) {
-            TGNode const& node = nodes.get_node( idx );
+            TGNode const& node = nodes.get_node(idx);
 
-            if ( !node.GetFixedPosition() ) {
+            if (!node.GetFixedPosition()) {
                 // set elevation as the average between all tiles that have it
-                nodes.SetElevation( idx, elevation );
+                nodes.SetElevation(idx, elevation);
             }
         }
     }

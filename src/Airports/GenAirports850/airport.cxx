@@ -178,8 +178,6 @@ bool Airport::isDebugFeature( int feat )
     return dbg;
 }
 
-
-
 void Airport::BuildBtg(const std::string& root, const string_list& elev_src )
 {
     tgcontour_list slivers;

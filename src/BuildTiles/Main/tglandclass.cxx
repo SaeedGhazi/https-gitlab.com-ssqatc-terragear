@@ -27,7 +27,7 @@
 // $Id: construct.hxx,v 1.13 2004-11-19 22:25:49 curt Exp $
 
 #ifdef HAVE_CONFIG_H
-#  include <config.h>
+#include <config.h>
 #endif
 
 #include "tglandclass.hxx"
@@ -35,7 +35,7 @@
 
 void TGLandclass::clear(void)
 {
-    for (unsigned int i=0; i<polys.size(); i++) {
+    for (unsigned int i = 0; i < polys.size(); i++) {
         polys[i].clear();
     }
     // keep the number of arrays intact - it's constant throughout construct
@@ -47,32 +47,32 @@ void TGLandclass::LoadFromGzFile(gzFile& fp)
     int i, j, num_layers, num_polys;
 
     // Load all landclass shapes
-    sgReadInt( fp, &num_layers );
+    sgReadInt(fp, &num_layers);
 
     polys.clear();
-    for (i=0; i<num_layers; i++) {
+    for (i = 0; i < num_layers; i++) {
         tgpolygon_list lc;
-        sgReadInt( fp, &num_polys );
+        sgReadInt(fp, &num_polys);
 
         lc.clear();
-        for (j=0; j<num_polys; j++) {
+        for (j = 0; j < num_polys; j++) {
             tgPolygon poly;
-            poly.LoadFromGzFile( fp );
-            lc.push_back( poly );
+            poly.LoadFromGzFile(fp);
+            lc.push_back(poly);
         }
         polys.push_back(lc);
     }
 }
 
-std::ostream& operator<< ( std::ostream& out, const TGLandclass& lc )
+std::ostream& operator<<(std::ostream& out, const TGLandclass& lc)
 {
     tgPolygon poly;
 
     // Save all landclass shapes
-    for (unsigned int i=0; i<lc.polys.size(); i++) {
+    for (unsigned int i = 0; i < lc.polys.size(); i++) {
         unsigned int count = lc.polys[i].size();
         out << count << "\n";
-        for (unsigned int j=0; j<count; j++) {
+        for (unsigned int j = 0; j < count; j++) {
             out << lc.polys[i][j] << " ";
         }
         out << "\n";
@@ -88,13 +88,13 @@ void TGLandclass::SaveToGzFile(gzFile& fp)
 
     // Save all landclass shapes
     num_layers = polys.size();
-    sgWriteInt( fp, num_layers );
-    for (i=0; i<num_layers; i++) {
+    sgWriteInt(fp, num_layers);
+    for (i = 0; i < num_layers; i++) {
         int num_polys = polys[i].size();
-        sgWriteInt( fp, num_polys );
+        sgWriteInt(fp, num_polys);
 
-        for (j=0; j<num_polys; j++) {
-            polys[i][j].SaveToGzFile( fp );
+        for (j = 0; j < num_polys; j++) {
+            polys[i][j].SaveToGzFile(fp);
         }
     }
 }

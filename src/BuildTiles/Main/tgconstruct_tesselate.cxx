@@ -22,7 +22,7 @@
 // $Id: construct.cxx,v 1.4 2004-11-19 22:25:49 curt Exp $
 
 #ifdef HAVE_CONFIG_H
-#  include <config.h>
+#include <config.h>
 #endif
 
 #include <simgear/debug/logstream.hxx>
@@ -31,52 +31,51 @@
 
 #include "tgconstruct.hxx"
 
-void TGConstruct::TesselatePolys( void )
+void TGConstruct::TesselatePolys(void)
 {
     // tesselate the polygons and prepair them for final output
     std::vector<SGGeod> poly_extra;
     SGGeod min, max;
 
     for (unsigned int area = 0; area < area_defs.size(); area++) {
-        for (unsigned int p = 0; p < polys_clipped.area_size(area); p++ ) {
-            tgPolygon poly = polys_clipped.get_poly(area, p );
+        for (unsigned int p = 0; p < polys_clipped.area_size(area); p++) {
+            tgPolygon poly = polys_clipped.get_poly(area, p);
 
-            if ( IsDebugShape( poly.GetId() ) ) {
+            if (IsDebugShape(poly.GetId())) {
                 char layer[32];
-                sprintf(layer, "pretess_%u_%u", area, p );
-                tgShapefile::FromPolygon( poly, ds_name, layer, "poly" );
+                sprintf(layer, "pretess_%u_%u", area, p);
+                tgShapefile::FromPolygon(poly, ds_name, layer, "poly");
             }
 
             tgRectangle rect = poly.GetBoundingBox();
-            nodes.get_geod_inside( rect.getMin(), rect.getMax(), poly_extra );
+            nodes.get_geod_inside(rect.getMin(), rect.getMax(), poly_extra);
 
-            SG_LOG( SG_CLIPPER, SG_DEBUG, "Tesselating " << area_defs.get_area_name(area) << "(" << area << "): " <<
-                    p+1 << " of " << polys_clipped.area_size(area) << ": id = " << poly.GetId() );
+            SG_LOG(SG_CLIPPER, SG_DEBUG, "Tesselating " << area_defs.get_area_name(area) << "(" << area << "): " << p + 1 << " of " << polys_clipped.area_size(area) << ": id = " << poly.GetId());
 
-            if ( IsDebugShape( poly.GetId() ) ) {
-                SG_LOG( SG_CLIPPER, SG_INFO, poly );
+            if (IsDebugShape(poly.GetId())) {
+                SG_LOG(SG_CLIPPER, SG_INFO, poly);
             }
 
-            poly.Tesselate( poly_extra );
+            poly.Tesselate(poly_extra);
 
-            polys_clipped.set_poly( area, p, poly );
+            polys_clipped.set_poly(area, p, poly);
         }
     }
 
     for (unsigned int area = 0; area < area_defs.size(); area++) {
-        bool isRoad = area_defs.is_road_area( area );        
-        for (unsigned int p = 0; p < polys_clipped.area_size(area); p++ ) {
-            tgPolygon& poly = polys_clipped.get_poly(area, p );
+        bool isRoad = area_defs.is_road_area(area);
+        for (unsigned int p = 0; p < polys_clipped.area_size(area); p++) {
+            tgPolygon& poly = polys_clipped.get_poly(area, p);
 
             // ensure all added nodes are accounted for
-            for (unsigned int k=0; k < poly.Triangles(); k++) {
+            for (unsigned int k = 0; k < poly.Triangles(); k++) {
                 for (int l = 0; l < 3; l++) {
                     // ensure we have all nodes...
-                    SGGeod node = poly.GetTriNode( k, l );
-                    if ( CheckMatchingNode( node, isRoad, false ) ) {
-                        nodes.unique_add( node );
+                    SGGeod node = poly.GetTriNode(k, l);
+                    if (CheckMatchingNode(node, isRoad, false)) {
+                        nodes.unique_add(node);
                     } else {
-                        SG_LOG( SG_GENERAL, SG_INFO, "after tesselation, we can't add a node - quit");
+                        SG_LOG(SG_GENERAL, SG_INFO, "after tesselation, we can't add a node - quit");
                         exit(1);
                     }
                 }

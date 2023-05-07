@@ -611,7 +611,6 @@ void Runway::gen_rwy( tgpolygon_list& rwy_polys,
             runway_half.AddNode( 0, runway.GetNode(5) );
             runway_half.AddNode( 0, runway.GetNode(2) );
         }
-    
         else {
             heading = rwy.heading;
 

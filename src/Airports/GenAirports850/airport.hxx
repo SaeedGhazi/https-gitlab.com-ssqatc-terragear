@@ -158,7 +158,7 @@ private:
     SGTimeStamp triangulation_time;
 
     // debug
-    std::string          debug_path;
+    std::string     debug_path;
     debug_map       debug_runways;
     debug_map       debug_pavements;
     debug_map       debug_taxiways;
