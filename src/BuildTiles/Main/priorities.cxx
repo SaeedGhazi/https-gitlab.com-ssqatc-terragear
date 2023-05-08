@@ -23,20 +23,20 @@
 #include <simgear/io/iostreams/sgstream.hxx>
 
 #include <fstream>
-#include <vector>
 #include <map>
 #include <string>
+#include <vector>
 
 #include <stdlib.h>
 
 #include "priorities.hxx"
 
-int TGAreaDefinitions::init( const std::string& filename )
+int TGAreaDefinitions::init(const std::string& filename)
 {
-    std::ifstream in ( filename.c_str() );
+    std::ifstream in(filename.c_str());
     unsigned int cur_priority = 0;
 
-    if ( ! in ) {
+    if (!in) {
         SG_LOG(SG_GENERAL, SG_ALERT, "Unable to open priorities file " << filename);
         return 0;
     }
@@ -52,17 +52,17 @@ int TGAreaDefinitions::init( const std::string& filename )
 
     std::string name, category;
 
-    while ( !in.eof() ) {
+    while (!in.eof()) {
         in >> name;
         in >> category;
         in >> skipcomment;
 
-        if ( name == sa_name ) {
-            sliver_area_name     = sa_name;
+        if (name == sa_name) {
+            sliver_area_name = sa_name;
             sliver_area_priority = cur_priority;
         }
 
-        area_defs.push_back( TGAreaDefinition( name, category, cur_priority++ ) );
+        area_defs.push_back(TGAreaDefinition(name, category, cur_priority++));
     }
     in.close();
 
