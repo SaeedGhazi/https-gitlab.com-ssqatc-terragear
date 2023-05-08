@@ -53,8 +53,8 @@ $im->line( $width / 2, 0, $width / 2, $height, $red3 );
 $im->line( 0, $height / 2, $width, $height / 2, $red3 );
 
 # create html file
-open ( HTML, ">$outputdir/$htmlout" ) || 
-    die "cannot open $outputdir/$htmlout\n";
+open ( HTML, ">$outputdir/$htmlout" ) ||
+die "cannot open $outputdir/$htmlout\n";
 print HTML "<HTML>\n";
 print HTML "<TITLE>FGFS Scenery Downloads Version $version</TITLE>\n";
 print HTML "<BODY>\n";
@@ -72,90 +72,90 @@ print HTML "<MAP NAME=\"map\">\n";
 $toggle = 0;
 foreach $dir ( @ARGV ) {
     @files = `ls $dir/*.tgz`;
-
+    
     foreach $file ( @files ) {
         chop($file);
-
+        
         ($dev, $ino, $mode, $nlink, $uid, $gid, $rdev, $size, $atime,
-         $mtime, $ctime, $blksize, $blocks) = stat($file);
-
+        $mtime, $ctime, $blksize, $blocks) = stat($file);
+        
         $mb = $size / (1024*1024);
         # print "$file size = $mb\n";
-
+        
         # recover the modification date from the stat
         ($sec, $min, $hour, $mday, $mon, $year, $wday, $yday, $isdst) =
-            localtime($mtime);
-
+        localtime($mtime);
+        
         $date = sprintf("%2d/%02d/%02d", $mon + 1, $mday, 1900 + $year);
-
+        
         $age = (time() - $mtime) / $daysecs;
-
+        
         if ( !$toggle ) {
             if ( $age < 7 ) {
                 $color1 = $green1;
                 $color2 = $green2;
-            } elsif ( $age < 14 ) {
+                } elsif ( $age < 14 ) {
                 $color1 = $yellow1;
                 $color2 = $yellow2;
-            } else {
+                } else {
                 $color1 = $orange1;
                 $color2 = $orange2;
             }
-        } else {
+            } else {
             if ( $age < 7 ) {
                 $color1 = $orange1;
                 $color2 = $orange2;
-            } elsif ( $age < 14 ) {
+                } elsif ( $age < 14 ) {
                 $color1 = $yellow1;
                 $color2 = $yellow2;
-            } else {
+                } else {
                 $color1 = $orange1;
                 $color2 = $orange2;
             }
         }
-
+        
         $file =~ s/.*\///g;
         $file =~ s/.tgz//;
         # print "$file\n";
         ($ew, $lon, $ns, $lat) = $file =~ m/(\w)(\d\d\d)(\w)(\d\d)/;
         # print "$ew $lon, $ns, $lat\n";
-
+        
         if ( $ew eq "w" ) {
             $lon = $lon * -1;
-        } else {
+            } else {
             $lon = $lon * 1;
         }
-
+        
         if ( $ns eq "s" ) {
             $lat = $lat * -1;
-        } else {
+            } else {
             $lat = $lat * 1;
         }
-
+        
         # print "$lon $lat\n";
         $x1 = ($lon + 180) * $xstep / 10.0;
         $y1 = $height - ($lat + 90) * $ystep / 10.0;
         $x2 = ($lon + 10 + 180) * $xstep / 10.0;
         $y2 = $height - ($lat + 10 + 90) * $ystep / 10.0;
-
+        
         $im->line($x1, $y1, $x2, $y2, $color1);
         $im->line($x1, $y2, $x2, $y1, $color1);
         $im->rectangle($x1, $y1, $x2, $y2, $color2);
-
+        
         # $y1 = $height - $y1;
         # $y2 = $height - $y2;
         print HTML "<AREA SHAPE=rect COORDS=$x1,$y2,$x2,$y1 ";
         print HTML "HREF=$ftpurl/$file.tgz ";
         printf(HTML "ALT=\"%s  %.2f Mb  $date\">\n", $file, $mb);
     }
-
+    
     $toggle = !$toggle;
 }
 
 # write out gif
 $png_data = $im->png;
-open( OUTPUT, ">$outputdir/$mapout" ) || 
-    die "cannot open output $outputdir/$mapout\n";
+open( OUTPUT, ">$outputdir/$mapout" ) ||
+die "cannot open output $outputdir/$mapout\n";
 binmode OUTPUT;
 print OUTPUT $png_data;
 close OUTPUT;

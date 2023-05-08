@@ -27,7 +27,7 @@ $response = <STDIN>;
 chomp($response);
 if ( $response eq "y" || $response eq "Y" ) {
     system( "/bin/rm -rf $dest" );
-} else {
+    } else {
     die "Stopped with no action.\n";
 }
 
@@ -38,11 +38,11 @@ foreach $file ( @layout ) {
     }
     $dir = $file;
     $dir =~ s/\/[^\/]+$//;
-
+    
     if ( ! -d "$dest/$dir" ) {
         system( "mkdir -p $dest/$dir" );
     }
-
+    
     printf( "ln -sf $source/$base $dest/$file\n" );
     system( "ln -sf $source/$base $dest/$file" );
 }

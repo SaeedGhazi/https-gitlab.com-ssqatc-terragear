@@ -50,7 +50,7 @@ for ( $i = 0; $i < $height; $i++ ) {
         $d = <INPUT>; chomp($d);
         if ( $d > 0 ) {
             $level = 55 + int(200 * ( $d - $min ) / ( $max - $min ));
-        } else {
+            } else {
             $level = 0;
         }
         
@@ -65,7 +65,7 @@ $im->line( 0, 2, $width, 2, $red );
 # write out gif
 $data = $im->png;
 open( OUTPUT, ">$output" ) ||
-    die "cannot open $output\n";
+die "cannot open $output\n";
 binmode OUTPUT;
 print OUTPUT $data;
 close OUTPUT;

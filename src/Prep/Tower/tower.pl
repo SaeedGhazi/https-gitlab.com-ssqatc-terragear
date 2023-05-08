@@ -20,13 +20,13 @@ while( $arg = shift(@ARGV) ) {
         $arg =~ s/^--input=//;
         $infile = $arg;
         print "infile = $infile\n";
-    } elsif ( $arg =~ m/^--outdir=/ ) {
+        } elsif ( $arg =~ m/^--outdir=/ ) {
         $arg =~ s/^--outdir=//;
         $outdir = $arg;
         print "outdir = $outdir\n";
-    } elsif ( $arg =~ m/^--count-only/ ) {
+        } elsif ( $arg =~ m/^--count-only/ ) {
         $countonly = 1;
-    } else {
+        } else {
         usage();
     }
 }
@@ -59,13 +59,13 @@ while( <IN> ) {
 
     if ( $F[6] eq "" || $F[6] eq " " || $F[6] eq "N" ) {
         # do nothing
-    } else {
+        } else {
         print $_;
         $lat = -$lat;
     }
     if ( $F[11] eq "" || $F[11] eq " " || $F[11] eq "W" ) {
         $lon = -$lon
-    } else {
+        } else {
         # do nothing
         print $_;
     }
@@ -97,12 +97,12 @@ while( <IN> ) {
 
         # but let's skip because too many of these just get too crazy
         next;
-    } elsif ( $height < 200.0 ) {
+        } elsif ( $height < 200.0 ) {
         # medium tower
         $model = "Models/Structures/radio-medium.xml";
         $base_elev = $top_msl - 200.0;
         $mediumcount++;
-    } else {
+        } else {
         # tall tower
         $model = "Models/Structures/radio-tall.xml";
         $base_elev = $top_msl - 610.0;
@@ -115,11 +115,11 @@ while( <IN> ) {
 
     if ( ! $countonly ) {
         system( "mkdir -p $outdir/$dir" );
-    
+
         my( $indfile ) = "$outdir/$dir/$index.ind";
         open( INDEX, ">>$indfile" );
         printf( INDEX "OBJECT_SHARED %s %.6f %.6f %.1f 0.00\n",
-                $model, $lon, $lat, $base_elev );
+        $model, $lon, $lat, $base_elev );
     }
 }
 

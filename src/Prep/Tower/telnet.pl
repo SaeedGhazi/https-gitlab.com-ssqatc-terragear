@@ -10,20 +10,19 @@
 
 
 use IO::Socket;
-
 use strict;
 
 
 sub my_not() {
     my( $val ) = shift;
-
+    
     if ( $val eq "true" ) {
         return 0;
-    } elsif ( $val eq "false" ) {
+        } elsif ( $val eq "false" ) {
         return 1;
-    } elsif ( $val eq "" ) {
+        } elsif ( $val eq "" ) {
         return 1;
-    } else {
+        } else {
         return 0;
     }
 }
@@ -31,31 +30,31 @@ sub my_not() {
 
 sub get_prop() {
     my( $handle ) = shift;
-
+    
     &send( $handle, "get " . shift );
     eof $handle and die "\nconnection closed by host";
     $_ = <$handle>;
     s/\015?\012$//;
     /^-ERR (.*)/ and die "\nfgfs error: $1\n";
-
+    
     return $_;
 }
 
 
-sub set_prop() {	
+sub set_prop() {
     my( $handle ) = shift;
     my( $prop ) = shift;
     my( $value ) = shift;
-
+    
     &send( $handle, "set $prop $value");
-
+    
     # eof $handle and die "\nconnection closed by host";
 }
 
 
 sub send() {
     my( $handle ) = shift;
-
+    
     print $handle shift, "\015\012";
 }
 
@@ -68,12 +67,12 @@ sub connect() {
     STDOUT->autoflush(1);
     while ($timeout--) {
         if ($socket = IO::Socket::INET->new( Proto => 'tcp',
-                                             PeerAddr => $host,
-                                             PeerPort => $port) )
-        {
+            PeerAddr => $host,
+            PeerPort => $port) )
+            {
             $socket->autoflush(1);
             return $socket;
-        }	
+        }
         print "Attempting to connect to $host ... " . $timeout . "\n";
         sleep(1);
     }
