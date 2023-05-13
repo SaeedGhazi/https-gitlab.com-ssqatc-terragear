@@ -20,16 +20,18 @@
 // Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 //
 
+#pragma once
+
 #include <terragear/tg_surface.hxx>
 
 // lookup node elevations for each point in the SGGeod list.  Returns
 // average of all points.  Doesn't modify the original list.
-double tgAverageElevation( const std::string &root, const string_list elev_src,
-                           const std::vector<SGGeod>& points_source );
+double tgAverageElevation(const std::string& root, const string_list elev_src,
+                          const std::vector<SGGeod>& points_source);
 
 // lookup node elevations for each point in the specified nurbs++
 // matrix.
-void tgCalcElevations( const std::string &root, const string_list elev_src, tgMatrix& Pts, double average );
+void tgCalcElevations(const std::string& root, const string_list elev_src, tgMatrix& Pts, double average);
 
 // clamp all elevations to the specified range
-void tgClampElevations( tgMatrix& Pts, double center_m, double max_clamp_m );
+void tgClampElevations(tgMatrix& Pts, double center_m, double max_clamp_m);

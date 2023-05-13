@@ -1,11 +1,11 @@
-#ifndef _LINEARFEATURE_H_
-#define _LINEARFEATURE_H_
+#pragma once
 
 #include <memory>
 
-#include <terragear/tg_polygon.hxx>
 #include <terragear/tg_accumulator.hxx>
 #include <terragear/tg_light.hxx>
+#include <terragear/tg_polygon.hxx>
+
 #include "beznode.hxx"
 
 
@@ -81,8 +81,7 @@
 #define LF_UNIDIR_GREEN             (107)
 #define LF_UNIDIR_GREEN_AMBER       (108)
 
-struct Marking
-{
+struct Marking {
 public:
     unsigned int type;
     unsigned int start_idx;
@@ -90,8 +89,7 @@ public:
 };
 typedef std::vector<Marking*> MarkingList;
 
-struct Lighting
-{
+struct Lighting {
 public:
     unsigned int type;
     unsigned int start_idx;
@@ -102,8 +100,10 @@ public:
     // 0 for omnidirectional
     int LightDirection()
     {
-        if (type == 103 || type == 104) return 1;
-        else if (type == 101 || type == 105) return 2;
+        if (type == 103 || type == 104)
+            return 1;
+        else if (type == 101 || type == 105)
+            return 2;
         return 0;
     }
 };
@@ -112,15 +112,13 @@ typedef std::vector<Lighting*> LightingList;
 class LinearFeature
 {
 public:
-    LinearFeature( char* desc, double o ) :
-        LinearFeature(std::string(desc ? desc : "none"), o)
+    LinearFeature(char* desc, double o) : LinearFeature(std::string(desc ? desc : "none"), o)
     {
     }
 
-    LinearFeature( const std::string& desc, double o ) :
-        cur_mark(nullptr),
-        cur_light(nullptr),
-        description(desc)
+    LinearFeature(const std::string& desc, double o) : cur_mark(nullptr),
+                                                       cur_light(nullptr),
+                                                       description(desc)
     {
         offset = o;
         width = 0;
@@ -130,39 +128,37 @@ public:
 
     inline std::string GetDescription() { return description; }
 
-    void AddNode( std::shared_ptr<BezNode> b )
+    void AddNode(std::shared_ptr<BezNode> b)
     {
-        contour.push_back( b );
+        contour.push_back(b);
     }
 
-    int Finish( bool closed, unsigned int idx );
-    int BuildBtg( tgpolygon_list& line_polys, tglightcontour_list& lights, tgAccumulator& accum, bool debug );
+    int Finish(bool closed, unsigned int idx);
+    int BuildBtg(tgpolygon_list& line_polys, tglightcontour_list& lights, tgAccumulator& accum, bool debug);
 
 private:
-    double          offset;
-    double          width;
+    double offset;
+    double width;
 
-    MarkingList     marks;
-    Marking*        cur_mark;
+    MarkingList marks;
+    Marking* cur_mark;
 
-    LightingList    lights;
-    Lighting*       cur_light;
+    LightingList lights;
+    Lighting* cur_light;
 
-    void ConvertContour( const BezContour& src, bool closed );
+    void ConvertContour(const BezContour& src, bool closed);
 
     // text description
     std::string description;
 
     // contour definition (each beznode has marking type)
-    BezContour  contour;
+    BezContour contour;
 
     // contour definition after bezier interpolation
-    tgContour  points;
+    tgContour points;
 
-    tgpolygon_list      marking_polys;
+    tgpolygon_list marking_polys;
     tglightcontour_list lighting_polys;
 };
 
 typedef std::vector<std::shared_ptr<LinearFeature>> FeatureList;
-
-#endif

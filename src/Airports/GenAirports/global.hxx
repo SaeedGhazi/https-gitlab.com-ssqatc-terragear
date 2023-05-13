@@ -21,17 +21,11 @@
 // $Id: global.hxx,v 1.9 2005-10-31 18:43:27 curt Exp $
 //
 
-
-#ifndef _GEN_AIRPORT_GLOBAL_HXX
-#define _GEN_AIRPORT_GLOBAL_HXX
-
+#pragma once
 
 extern int nudge;
 
 // Each polygon vertex is snapped to a grid with this resolution (~1cm by default)
 extern double gSnap;
-
 extern double slope_max;
 extern double slope_eps;
-
-#endif

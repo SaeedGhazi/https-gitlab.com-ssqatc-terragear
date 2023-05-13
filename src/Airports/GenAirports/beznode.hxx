@@ -1,7 +1,7 @@
 #pragma once
 
-#include <vector>
 #include <memory>
+#include <vector>
 
 #include <simgear/debug/logstream.hxx>
 #include <simgear/math/SGMath.hxx>

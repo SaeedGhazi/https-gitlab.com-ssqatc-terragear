@@ -1,9 +1,9 @@
-#ifndef _LINKED_OBJECTS_H_
-#define _LINKED_OBJECTS_H_
+#pragma once
 
 #include <memory>
 
 #include <terragear/tg_polygon.hxx>
+
 
 class Windsock
 {
@@ -58,8 +58,8 @@ public:
     double lat;
     double lon;
     double heading;
-    int    reserved;
-    int    size;
+    int reserved;
+    int size;
     std::string sgn_def;
 
     SGGeod GetLoc()
@@ -84,5 +84,3 @@ public:
 };
 
 typedef std::vector<std::shared_ptr<Sign>> SignList;
-
-#endif

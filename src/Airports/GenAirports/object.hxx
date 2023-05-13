@@ -1,10 +1,10 @@
-#ifndef _OBJECT_H_
-#define _OBJECT_H_
+#pragma once
 
 #include <memory>
 
 #include <terragear/tg_light.hxx>
 #include <terragear/tg_polygon.hxx>
+
 
 class LightingObj
 {
@@ -19,9 +19,7 @@ public:
     char assoc_rw;
 
 
-void BuildBtg( tglightcontour_list& lights );
-
+    void BuildBtg(tglightcontour_list& lights);
 };
-typedef std::vector<std::shared_ptr<LightingObj>> LightingObjList;
 
-#endif
+typedef std::vector<std::shared_ptr<LightingObj>> LightingObjList;
