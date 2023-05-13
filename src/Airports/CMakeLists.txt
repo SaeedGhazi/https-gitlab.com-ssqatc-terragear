@@ -1,1 +1,1 @@
-add_subdirectory(GenAirports850)
+add_subdirectory(GenAirports)

@@ -2,7 +2,7 @@ include_directories(${GDAL_INCLUDE_DIR})
 include_directories(${PROJECT_SOURCE_DIR}/src/Lib)
 include_directories(${PROJECT_SOURCE_DIR}/src/Lib/terragear)
 
-add_executable(genapts850
+add_executable(genapts
     airport.hxx airport.cxx
     apt_math.hxx apt_math.cxx
     beznode.hxx
@@ -26,7 +26,7 @@ add_executable(genapts850
     trafficFlow.cxx trafficFlow.hxx
 )
 
-target_link_libraries(genapts850
+target_link_libraries(genapts
     terragear
     Array
     ${GDAL_LIBRARY}
@@ -36,4 +36,4 @@ target_link_libraries(genapts850
     ${SIMGEAR_CORE_LIBRARY_DEPENDENCIES}
     ${Boost_LIBRARIES})
 
-install(TARGETS genapts850 RUNTIME DESTINATION bin)
+install(TARGETS genapts RUNTIME DESTINATION bin)

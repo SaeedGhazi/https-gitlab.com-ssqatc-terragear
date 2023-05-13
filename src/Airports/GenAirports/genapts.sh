@@ -33,7 +33,7 @@ APTDAT=${HOME}/live/airfield/v10+/apt.dat
 DEM="--dem-path=SRTM2-VFP-3-NE --dem-path=SRTM2-VFP-3-NW \
      --dem-path=SRTM2-VFP-3-SE --dem-path=SRTM2-VFP-3-SW"
 
-GENAPTS=${HOME}/terragear/bin/genapts850
+GENAPTS=${HOME}/terragear/bin/genapts
 
 #${GENAPTS} --threads --input=${APTDAT} --work=${WORKBASE} ${DEM} ${NUDGE} ${SPAT}
 ${GENAPTS} --input=${APTDAT} --work=${WORKBASE} ${DEM} ${NUDGE} ${SPAT}

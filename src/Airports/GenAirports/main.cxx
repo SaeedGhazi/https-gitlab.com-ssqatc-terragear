@@ -147,7 +147,7 @@ int main(int argc, char** argv)
     // parse arguments
     std::string work_dir = "";
     std::string input_file = "";
-    std::string summary_file = "./genapt850.csv";
+    std::string summary_file = "./genapt.csv";
     std::string start_id = "";
     std::string airport_id = "";
     int num_threads = 1;
@@ -212,7 +212,7 @@ int main(int argc, char** argv)
     std::string airportareadir = work_dir + "/AirportArea";
 
     // this is the main program -
-    TG_LOG(SG_GENERAL, SG_INFO, "Genapts850 version " << getTGVersion() << " running with " << num_threads << " threads");
+    TG_LOG(SG_GENERAL, SG_INFO, "Genapts version " << getTGVersion() << " running with " << num_threads << " threads");
     TG_LOG(SG_GENERAL, SG_INFO, "Launch command was " << argv[0]);
     TG_LOG(SG_GENERAL, SG_INFO, "Input file = " << input_file);
     TG_LOG(SG_GENERAL, SG_INFO, "Work directory = " << work_dir);

@@ -18,6 +18,7 @@
 
 #include <memory>
 
+#include "runway.hxx"
 #include <terragear/tg_polygon.hxx>
 #include <terragear/tg_accumulator.hxx>
 #include <terragear/tg_light.hxx>
