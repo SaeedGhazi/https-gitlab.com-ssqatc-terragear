@@ -55,8 +55,6 @@ public:
 };
 
 
-
-
 inline void Vec3::copy(const Vec3& v)
 {
     elt[0]=v.elt[0]; elt[1]=v.elt[1]; elt[2]=v.elt[2];

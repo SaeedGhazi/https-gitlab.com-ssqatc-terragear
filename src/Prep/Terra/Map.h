@@ -31,8 +31,6 @@ public:
 
 extern Map *readPGM(std::istream&);
 
-
-
 template<class T>
 class DirectMap : public Map
 {
@@ -64,7 +62,6 @@ typedef DirectMap<unsigned short> ShortMap;
 typedef DirectMap<unsigned int>   WordMap;
 typedef DirectMap<real>           RealMap;
 
-
 
 template<class T>
 DirectMap<T>::DirectMap(int w, int h)

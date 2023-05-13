@@ -90,7 +90,6 @@ inline boolean inCircle(const Vec2& a, const Vec2& b, const Vec2& c,
 	   (d[0]*d[0] + d[1]*d[1]) * triArea(a, b, c) > EPS;
 }
 
-
 
 class Plane {
 public:
@@ -120,7 +119,6 @@ inline void Plane::init(const Vec3& p, const Vec3& q, const Vec3& r)
     c = p[Z] - a*p[X] - b*p[Y];
 }
 
-
 
 class Line {
 

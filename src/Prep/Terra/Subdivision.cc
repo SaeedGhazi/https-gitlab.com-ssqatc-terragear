@@ -84,7 +84,6 @@ void Subdivision::initMesh(const Vec2& A,const Vec2& B,
 
 }
 
-
 
 void Subdivision::deleteEdge(Edge *e)
 {
@@ -124,7 +123,6 @@ void Subdivision::swap(Edge *e)
     f2->reshape(e->Sym());
 }
 
-
 
 //
 // Subdivision iterators
@@ -167,8 +165,6 @@ void Subdivision::overFaces(face_callback fn, void *closure)
     }
 }
 
-
-
 
 //
 // Random predicates
@@ -219,9 +215,6 @@ boolean Subdivision::shouldSwap(const Vec2& x, Edge *e)
         return inCircle(e->Org(), t->Dest(), e->Dest(), x);
 }
 
-
-
-
 
 Edge *Subdivision::locate(const Vec2& x, Edge *start)
 {
@@ -412,7 +405,6 @@ Edge *Subdivision::insert(Vec2& x, Triangle *tri)
     return start_spoke;
 }
 
-
 
 Triangle *Subdivision::allocFace(Edge *e)
 {
@@ -430,11 +422,6 @@ Triangle& Subdivision::makeFace(Edge *e)
     return *t;
 }
 
-
-
-
-
-
 
 void Triangle::dontAnchor(Edge *e)
 {

@@ -74,7 +74,6 @@ inline void array<T>::resize(int l)
     delete[] old;
 }
 
-
 
 template<class T>
 class array2 {

@@ -24,7 +24,7 @@
 
    This file was modified slightly by Ian Lance Taylor, June 1992, for
    Taylor UUCP.  */
-
+
 
 /* If GETOPT_COMPAT is defined, `+' as well as `--' can introduce a
    long-named option.  Because this is not POSIX.2 compliant, it is
@@ -124,10 +124,10 @@ static enum
   REQUIRE_ORDER, PERMUTE, RETURN_IN_ORDER
 }
 ordering;
-
+
 #define	my_index	strchr
 #define	my_bcopy(src, dst, n)	memcpy ((dst), (src), (n))
-
+
 /* Handle permutation of arguments.  */
 
 /* Describe the part of ARGV that contains non-options that have
@@ -170,7 +170,7 @@ static void exchange(argv)
   first_nonopt += (optind - last_nonopt);
   last_nonopt = optind;
 }
-
+
 /* Scan elements of ARGV (whose length is ARGC) for option characters
    given in OPTSTRING.
 
@@ -544,7 +544,7 @@ int getopt(argc, argv, optstring)
   return _getopt_internal(argc, argv, optstring, (const struct option *) 0,
                           (int *) 0, 0);
 }
-
+
 #ifdef TEST
 
 /* Compile with -DTEST to make an executable for use in testing
@@ -633,7 +633,7 @@ int main(argc, argv)
    You should have received a copy of the GNU Library General Public License
    along with this program; if not, write to the Free Software
    Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.  */
-
+
 #ifdef HAVE_CONFIG_H
 #if defined (emacs) || defined (CONFIG_BROKETS)
 
@@ -705,7 +705,7 @@ int getopt_long_only(argc, argv, options, long_options, opt_index)
 }
 
 #endif /* _LIBC or not __GNU_LIBRARY__.  */
-
+
 #ifdef TEST
 
 #include <stdio.h>

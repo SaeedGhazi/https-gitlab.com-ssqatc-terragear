@@ -56,7 +56,6 @@ public:
     }
 };
 
-
 
 inline void Vec2::copy(const Vec2& v)
 {

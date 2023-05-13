@@ -45,7 +45,6 @@ void Heap::downheap(int i)
     }
 }
 
-
 
 void Heap::insert(Labelled *t,real v)
 {

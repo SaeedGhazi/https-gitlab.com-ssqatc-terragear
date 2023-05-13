@@ -18,8 +18,6 @@ void TrackedTriangle::update(Subdivision& s)
     gs.scanTriangle(*this);
 }
 
-
-
 
 GreedySubdivision::GreedySubdivision(Map *map)
 {
@@ -85,8 +83,6 @@ Triangle *GreedySubdivision::allocFace(Edge *e)
     return t;
 }
 
-
-
 
 void GreedySubdivision::compute_plane(Plane& plane,
 				      Triangle& T,

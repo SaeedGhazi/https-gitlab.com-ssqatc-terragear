@@ -21,7 +21,6 @@
  *
  *************************************************************************/
 
-
 
 inline void glV(GLdouble x, GLdouble y) { glVertex2d(x,y); }
 inline void glV(GLfloat x, GLfloat y) { glVertex2f(x,y); }
@@ -59,7 +58,6 @@ inline void glV4(const GLfloat *v) { glVertex4fv(v); }
 inline void glV4(const GLint *v) { glVertex4iv(v); }
 inline void glV4(const GLshort *v) { glVertex4sv(v); }
 
-
 
 inline void glN(GLdouble x, GLdouble y, GLdouble z) { glNormal3d(x,y,z); }
 inline void glN(GLfloat x, GLfloat y, GLfloat z) { glNormal3f(x,y,z); }
@@ -71,7 +69,6 @@ inline void glN3(const GLfloat *v) { glNormal3fv(v); }
 inline void glN3(const GLint *v) { glNormal3iv(v); }
 inline void glN3(const GLshort *v) { glNormal3sv(v); }
 
-
 
 inline void glC(GLdouble x, GLdouble y, GLdouble z) { glColor3d(x,y,z); }
 inline void glC(GLfloat x, GLfloat y, GLfloat z) { glColor3f(x,y,z); }
@@ -96,7 +93,6 @@ inline void glC4(const GLfloat *v) { glColor4fv(v); }
 inline void glC4(const GLint *v) { glColor4iv(v); }
 inline void glC4(const GLshort *v) { glColor4sv(v); }
 
-
 
 inline void glLoadMatrix(const GLdouble *m) { glLoadMatrixd(m); }
 inline void glLoadMatrix(const GLfloat *m) { glLoadMatrixf(m); }
@@ -106,7 +102,6 @@ inline void glGetMatrix(GLdouble *m,GLenum src=GL_PROJECTION_MATRIX)
 inline void glGetMatrix(GLfloat *m,GLenum src=GL_PROJECTION_MATRIX)
 { glGetFloatv(src,m); }
 
-
 
 /*************************************************************************
  *

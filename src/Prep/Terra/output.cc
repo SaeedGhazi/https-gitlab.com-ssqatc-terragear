@@ -58,8 +58,6 @@ void generate_output(char *filename, FileFormat format)
 }
 
 
-
-
 static ostream *output_stream;
 
 
