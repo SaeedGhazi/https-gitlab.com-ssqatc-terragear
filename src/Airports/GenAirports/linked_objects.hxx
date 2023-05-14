@@ -14,12 +14,12 @@ public:
     double lon;
     int lit;
 
-    SGGeod GetLoc()
+    SGGeod GetLoc() const
     {
         return SGGeod::fromDeg(lon, lat);
     }
 
-    bool IsLit()
+    bool IsLit() const
     {
         return (lit == 1) ? true : false;
     }
@@ -37,12 +37,12 @@ public:
     double lon;
     int code;
 
-    SGGeod GetLoc()
+    SGGeod GetLoc() const
     {
         return SGGeod::fromDeg(lon, lat);
     }
 
-    int GetCode()
+    int GetCode() const
     {
         return code;
     }
@@ -62,22 +62,22 @@ public:
     int size;
     std::string sgn_def;
 
-    SGGeod GetLoc()
+    SGGeod GetLoc() const
     {
         return SGGeod::fromDeg(lon, lat);
     }
 
-    double GetHeading()
+    double GetHeading() const
     {
         return heading;
     }
 
-    std::string GetDefinition()
+    std::string GetDefinition() const
     {
         return sgn_def;
     }
 
-    int GetSize()
+    int GetSize() const
     {
         return size;
     }
