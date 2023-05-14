@@ -125,7 +125,7 @@ public:
                                                                                                 cur_airport(nullptr),
                                                                                                 cur_taxiway(nullptr),
                                                                                                 cur_runway(nullptr),
-                                                                                                cur_waterrunway(nullptr),
+                                                                                                cur_waterRunway(nullptr),
                                                                                                 cur_helipad(nullptr),
                                                                                                 cur_pavement(nullptr),
                                                                                                 cur_boundary(nullptr),
@@ -171,7 +171,7 @@ private:
     std::shared_ptr<Airport> cur_airport;
     std::shared_ptr<Taxiway> cur_taxiway;
     std::shared_ptr<Runway> cur_runway;
-    std::shared_ptr<WaterRunway> cur_waterrunway;
+    std::shared_ptr<WaterRunway> cur_waterRunway;
     std::shared_ptr<Helipad> cur_helipad;
     std::shared_ptr<ClosedPoly> cur_pavement;
     std::shared_ptr<ClosedPoly> cur_boundary;

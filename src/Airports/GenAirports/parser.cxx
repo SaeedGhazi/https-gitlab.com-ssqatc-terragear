@@ -6,6 +6,7 @@
 
 #include "parser.hxx"
 
+
 bool Parser::GetAirportDefinition(char* line, std::string& icao)
 {
     bool match = false;
@@ -44,8 +45,7 @@ void Parser::set_debug(const std::string& path, std::vector<std::string> runway_
     debug_path = path;
 
     /* Find any ids for our tile */
-    for (unsigned int i = 0; i < runway_defs.size(); i++) {
-        std::string dsd = runway_defs[i];
+    for (std::string& dsd : runway_defs) {
         size_t d_pos = dsd.find(":");
 
         std::string icao = dsd.substr(0, d_pos);
@@ -71,8 +71,7 @@ void Parser::set_debug(const std::string& path, std::vector<std::string> runway_
         debug_runways[icao] = shapes;
     }
 
-    for (unsigned int i = 0; i < pavement_defs.size(); i++) {
-        std::string dsd = pavement_defs[i];
+    for (std::string& dsd : pavement_defs) {
         size_t d_pos = dsd.find(":");
 
         std::string icao = dsd.substr(0, d_pos);
@@ -98,8 +97,7 @@ void Parser::set_debug(const std::string& path, std::vector<std::string> runway_
         debug_pavements[icao] = shapes;
     }
 
-    for (unsigned int i = 0; i < taxiway_defs.size(); i++) {
-        std::string dsd = taxiway_defs[i];
+    for (std::string& dsd : taxiway_defs) {
         size_t d_pos = dsd.find(":");
 
         std::string icao = dsd.substr(0, d_pos);
@@ -125,8 +123,7 @@ void Parser::set_debug(const std::string& path, std::vector<std::string> runway_
         debug_taxiways[icao] = shapes;
     }
 
-    for (unsigned int i = 0; i < feature_defs.size(); i++) {
-        std::string dsd = feature_defs[i];
+    for (std::string& dsd : feature_defs) {
         size_t d_pos = dsd.find(":");
 
         std::string icao = dsd.substr(0, d_pos);
@@ -225,7 +222,11 @@ void Parser::run()
             }
 
             log_time = time(0);
-            TG_LOG(SG_GENERAL, SG_ALERT, "Finished airport " << icao << " : parse " << parse_time << " : build " << build_time << " : clean " << clean_time << " : tesselate " << triangulation_time);
+            TG_LOG(SG_GENERAL, SG_ALERT, "Finished airport " << icao <<
+                                         " : parse " << parse_time <<
+                                         " : build " << build_time <<
+                                         " : clean " << clean_time <<
+                                         " : tesselate " << triangulation_time);
         } else {
             TG_LOG(SG_GENERAL, SG_INFO, "Not an airport at pos " << pos << " line is: " << line);
         }
@@ -499,9 +500,9 @@ int Parser::ParseLine(char* line)
         case WATER_RUNWAY_CODE:
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing water runway: " << line);
-            cur_waterrunway = std::make_shared<WaterRunway>(line);
+            cur_waterRunway = std::make_shared<WaterRunway>(line);
             if (cur_airport) {
-                cur_airport->AddWaterRunway(cur_waterrunway);
+                cur_airport->AddWaterRunway(cur_waterRunway);
             }
             break;
         case HELIPAD_CODE:
