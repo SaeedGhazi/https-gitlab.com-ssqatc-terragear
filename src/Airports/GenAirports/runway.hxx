@@ -14,22 +14,22 @@ class Runway
 public:
     explicit Runway(char* def);
 
-    SGGeod GetStart()
+    SGGeod GetStart() const
     {
         return SGGeod::fromDeg(rwy.lon[0], rwy.lat[0]);
     }
 
-    SGGeod GetEnd()
+    SGGeod GetEnd() const
     {
         return SGGeod::fromDeg(rwy.lon[1], rwy.lat[1]);
     }
 
-    SGGeod GetMidpoint()
+    SGGeod GetMidpoint() const
     {
         return SGGeod::fromDeg((rwy.lon[0] + rwy.lon[1]) / 2.0f, (rwy.lat[0] + rwy.lat[1]) / 2.0f);
     }
 
-    bool GetsShoulder()
+    bool GetsShoulder() const
     {
         return (rwy.surface < 3) ? true : false;
     }
@@ -54,7 +54,7 @@ public:
 
 private:
     struct TGRunway {
-        // data for whole runway
+        // data for the whole runway
         int surface;
         int shoulder;
         int centerline_lights;
@@ -187,12 +187,12 @@ public:
 
     tgContour GetBuoys();
 
-    SGGeod GetStart(void)
+    SGGeod GetStart() const
     {
         return SGGeod::fromDeg(lon[0], lat[0]);
     }
 
-    SGGeod GetEnd(void)
+    SGGeod GetEnd() const
     {
         return SGGeod::fromDeg(lon[1], lat[1]);
     }
@@ -204,4 +204,5 @@ private:
     double lat[2];
     double lon[2];
 };
+
 typedef std::vector<std::shared_ptr<WaterRunway>> WaterRunwayList;
