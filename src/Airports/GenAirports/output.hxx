@@ -25,6 +25,7 @@
 #include <config.h>
 #endif
 
+
 // update index file (list of objects to be included in final scenery build)
 void write_index_object(const std::string& base, const SGBucket& b, const std::string& name);
 
