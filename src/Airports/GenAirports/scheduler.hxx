@@ -1,15 +1,17 @@
 #pragma once
 
-#include <string>
-#include <iostream>
 #include <fstream>
+#include <iostream>
+#include <string>
 
 #include <simgear/compiler.h>
 #include <simgear/math/sg_types.hxx>
-#include <simgear/timing/timestamp.hxx>
-#include <simgear/threads/SGThread.hxx>
 #include <simgear/threads/SGQueue.hxx>
+#include <simgear/threads/SGThread.hxx>
+#include <simgear/timing/timestamp.hxx>
+
 #include <terragear/tg_rectangle.hxx>
+
 #include "airport.hxx"
 
 
@@ -21,10 +23,10 @@
 #define P_STATE_DONE                (8)
 #define P_STATE_KILLED              (9)
 
-#define P_STATE_INIT_TIME           (1*60)
-#define P_STATE_PARSE_TIME          (1*60)
+#define P_STATE_INIT_TIME           (60)
+#define P_STATE_PARSE_TIME          (60)
 #define P_STATE_BUILD_TIME          (30*60)
-#define P_STATE_TRIANGULATE_TIME    (1*60)
+#define P_STATE_TRIANGULATE_TIME    (60)
 #define P_STATE_OUTPUT_TIME         (10*60)
 
 #define GENAPT_PORT                 (12397)
@@ -56,21 +58,21 @@ public:
         numTaxiways = -1;
     }
 
-    std::string GetIcao(void)           { return icao; }
-    long GetPos(void)                   { return pos; }
-    double GetSnap(void)                { return snap; }
+    std::string GetIcao() const { return icao; }
+    long GetPos() const { return pos; }
+    double GetSnap() const { return snap; }
 
-    void SetRunways(int r)              { numRunways = r; }
-    void SetPavements(int p)            { numPavements = p; }
-    void SetFeats(int f)                { numFeats = f; }
-    void SetTaxiways(int t)             { numTaxiways = t; }
-    void SetParseTime(SGTimeStamp t)    { parseTime = t; }
-    void SetBuildTime(SGTimeStamp t)    { buildTime = t; }
-    void SetCleanTime(SGTimeStamp t)    { cleanTime = t; }
-    void SetTessTime(SGTimeStamp t)     { tessTime = t; }
-    void SetErrorString(char* e)        { errString = e; }
+    void SetRunways(int r) { numRunways = r; }
+    void SetPavements(int p) { numPavements = p; }
+    void SetFeats(int f) { numFeats = f; }
+    void SetTaxiways(int t) { numTaxiways = t; }
+    void SetParseTime(SGTimeStamp t) { parseTime = t; }
+    void SetBuildTime(SGTimeStamp t) { buildTime = t; }
+    void SetCleanTime(SGTimeStamp t) { cleanTime = t; }
+    void SetTessTime(SGTimeStamp t) { tessTime = t; }
+    void SetErrorString(char* e) { errString = e; }
 
-    void IncreaseSnap(void)             { snap *= 2.0f; }
+    void IncreaseSnap() { snap *= 2.0f; }
 
     friend std::ostream& operator<<(std::ostream& output, const AirportInfo& ai);
 
