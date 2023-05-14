@@ -40,12 +40,12 @@ public:
                   tgpolygon_list& apt_clearing_polys,
                   tgAccumulator& accum);
 
-    SGGeod GetLoc()
+    SGGeod GetLoc() const
     {
         return SGGeod::fromDeg(heli.lon, heli.lat);
     }
 
-    bool GetsShoulder()
+    bool GetsShoulder() const
     {
         return (heli.surface < 3) ? true : false;
     }
@@ -57,7 +57,7 @@ public:
 private:
     struct TGRunway {
         // data for helipad
-        char designator[16];
+        std::string designator;
         double lat;
         double lon;
         double heading;
@@ -74,7 +74,7 @@ private:
 
     // generate an area for a runway with expansion specified in meters
     // (return result points in degrees)
-    tgContour gen_helipad_area_w_extend(double length_extend, double width_extend)
+    tgContour gen_helipad_area_w_extend(double length_extend, double width_extend) const
     {
         return (gen_wgs84_area(GetLoc(), heli.length + 2.0 * length_extend, 0.0, 0.0, heli.width + 2.0 * width_extend, heli.heading, false));
     }
