@@ -45,10 +45,9 @@ public:
 
 private:
     // convert the BezierPoly to a normal Poly (adding nodes for the curves)
-    void CreateConvexHull(void);
+    void CreateConvexHull();
     void ConvertContour(const BezContour& src, tgContour& dst);
     std::string GetMaterial(int surface);
-
 
     bool is_pavement;
     bool is_border;
