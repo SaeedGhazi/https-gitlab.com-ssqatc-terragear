@@ -19,6 +19,7 @@
 #define LF_SAFETYZONE_CENTERLINE    (7)
 #define LF_SINGLE_LANE_QUEUE        (8)
 #define LF_DOUBLE_LANE_QUEUE        (9)
+
 #define LF_SOLID_YELLOW_WIDE        (10)
 #define LF_TAXI_HOLD_WIDE           (11)
 #define LF_DOUBLE_HOLD_WIDE         (12)

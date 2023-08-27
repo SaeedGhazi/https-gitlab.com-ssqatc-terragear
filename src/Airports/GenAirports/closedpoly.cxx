@@ -337,6 +337,39 @@ std::string ClosedPoly::GetMaterial(int surface)
     case 15:
         break;
 
+    case 20:                            // Light colored asphalt
+    case 21:
+    case 22:
+    case 23:
+    case 24:                            // Asphalt
+    case 25:
+    case 26:
+    case 27:                            // Darker colored asphalt
+    case 28:
+    case 29:
+    case 30:
+    case 31:                            // Very dark colored asphalt
+    case 32:
+    case 33:
+    case 34:
+    case 35:                            // Near black, ‘new’ looking asphalt
+    case 36:
+    case 37:
+    case 38:
+        material = "pa_tiedown";
+        break;
+
+    case 50:                            // Light “new” looking concrete
+    case 51:
+    case 52:
+    case 53:                            // Concrete
+    case 54:
+    case 55:                            // Dark concrete
+    case 56:
+    case 57:
+        material = "pc_tiedown";
+        break;
+
     default:
         TG_LOG(SG_GENERAL, SG_ALERT, "ClosedPoly::BuildBtg: unknown surface type " << surface_type);
         exit(1);

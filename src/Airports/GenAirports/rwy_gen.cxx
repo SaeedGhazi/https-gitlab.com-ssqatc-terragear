@@ -753,10 +753,12 @@ void Runway::gen_rwy(tgpolygon_list& rwy_polys,
 
             switch (rwy.marking[rwhalf]) {
             case 2:
+            case 6:     // EASA-style non-precision approach
                 rw_marking_list.insert(rw_marking_list.begin(), nprec, nprec + sizeof(nprec) / sizeof(nprec[0]));
                 break;
 
             case 3:
+            case 7:     // EASA-style precision approach
                 rw_marking_list.insert(rw_marking_list.begin(), prec, prec + sizeof(prec) / sizeof(prec[0]));
                 break;
 
