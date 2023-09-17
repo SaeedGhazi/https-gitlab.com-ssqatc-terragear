@@ -28,11 +28,13 @@ public:
                  tgAccumulator& accum,
                  std::string& shapefile_name);
 
+    bool valid {true};
+
 private:
     SGGeod origin;
     double heading;
-    double length;
-    double width;
+    double length {-9999};
+    double width {-9999};
     int surface;
     char lighting[6];
 

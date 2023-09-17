@@ -492,7 +492,7 @@ int Parser::ParseLine(char* line)
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing runway: " << line);
             cur_runway = std::make_shared<Runway>(line);
-            if (cur_airport) {
+            if (cur_airport && cur_runway->valid) {
                 cur_airport->AddRunway(cur_runway);
             }
             break;
@@ -501,7 +501,7 @@ int Parser::ParseLine(char* line)
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing water runway: " << line);
             cur_waterRunway = std::make_shared<WaterRunway>(line);
-            if (cur_airport) {
+            if (cur_airport && cur_waterRunway->valid) {
                 cur_airport->AddWaterRunway(cur_waterRunway);
             }
             break;
@@ -509,7 +509,7 @@ int Parser::ParseLine(char* line)
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing helipad: " << line);
             cur_helipad = std::make_shared<Helipad>(line);
-            if (cur_airport) {
+            if (cur_airport && cur_helipad->valid) {
                 cur_airport->AddHelipad(cur_helipad);
             }
             break;
@@ -518,7 +518,7 @@ int Parser::ParseLine(char* line)
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing taxiway: " << line);
             cur_taxiway = std::make_shared<Taxiway>(line);
-            if (cur_airport) {
+            if (cur_airport && cur_taxiway->valid) {
                 cur_airport->AddTaxiway(cur_taxiway);
             }
             break;
@@ -643,25 +643,33 @@ int Parser::ParseLine(char* line)
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing light beacon: " << line);
             cur_beacon = std::make_shared<Beacon>(line);
-            cur_airport->AddBeacon(cur_beacon);
+            if (cur_airport && cur_beacon->valid) {
+                cur_airport->AddBeacon(cur_beacon);
+            }
             break;
         case WINDSOCK_CODE:
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing windsock: " << line);
             cur_windsock = std::make_shared<Windsock>(line);
-            cur_airport->AddWindsock(cur_windsock);
+            if (cur_airport && cur_windsock->valid) {
+                cur_airport->AddWindsock(cur_windsock);
+            }
             break;
         case TAXIWAY_SIGN:
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing taxiway sign: " << line);
             cur_sign = std::make_shared<Sign>(line);
-            cur_airport->AddSign(cur_sign);
+            if (cur_airport && cur_sign->valid) {
+                cur_airport->AddSign(cur_sign);
+            }
             break;
         case LIGHTING_OBJECT:
             SetState(STATE_PARSE_SIMPLE);
             TG_LOG(SG_GENERAL, SG_DEBUG, "Parsing lighting object: " << line);
             cur_object = std::make_shared<LightingObj>(line);
-            cur_airport->AddObj(cur_object);
+            if (cur_airport && cur_object->valid) {
+                cur_airport->AddObj(cur_object);
+            }
             break;
 
         case COMM_FREQ1_CODE:

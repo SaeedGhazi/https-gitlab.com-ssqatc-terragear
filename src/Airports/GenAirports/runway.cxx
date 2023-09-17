@@ -65,6 +65,11 @@ Runway::Runway(char* definition)
         >> rwy.tz_lights[1]
         >> rwy.reil[1];
 
+    if (rwy.width == -9999 || rwy.lat[0] < -90 || rwy.lat[0] > 90 || rwy.lon[0] < -180 || rwy.lon[0] > 180 || rwy.lat[1] < -90 || rwy.lat[1] > 90 || rwy.lon[1] < -180 || rwy.lon[1] > 180 || rwy.smoothness > 1 || rwy.smoothness < 0 || !(rwy.centerline_lights == 0 || rwy.centerline_lights == 1) || rwy.edge_lights < 0 || rwy.edge_lights > 3 || !(rwy.dist_remain_signs == 0 || rwy.dist_remain_signs == 1) || rwy.marking[0] < 0 || rwy.marking[0] > 7 || rwy.marking[1] < 0 || rwy.marking[1] > 7 || rwy.approach_lights[0] < 0 || rwy.approach_lights[0] > 12 || rwy.approach_lights[1] < 0 || rwy.approach_lights[1] > 12 || !(rwy.tz_lights[0] == 0 || rwy.tz_lights[0] == 1) || !(rwy.tz_lights[1] == 0 || rwy.tz_lights[1] == 1) || rwy.reil[0] < 0 || rwy.reil[0] > 2 || rwy.reil[1] < 0 || rwy.reil[1] > 2 || rwy.surface < 1 || rwy.surface > 57) {
+	valid = false;
+	TG_LOG(SG_GENERAL, SG_ALERT, "Invalid runway line: " << definition);
+    }
+
     // calculate runway heading and length (used a lot)
     SGGeodesy::inverse(GetStart(), GetEnd(), rwy.heading, az2, rwy.length);
 
@@ -87,6 +92,11 @@ WaterRunway::WaterRunway(char* definition)
         >> rwnum[1]
         >> lat[1]
         >> lon[1];
+
+    if (width == -9999 || lat[0] < -90 || lat[0] > 90 || lon[0] < -180 || lon[0] > 180 || lat[1] < -90 || lat[1] > 90 || lon[1] < -180 || lon[1] > 180 || !(buoys == 0 || buoys == 1)) {
+	valid = false;
+	TG_LOG(SG_GENERAL, SG_ALERT, "Invalid water runway line: " << definition);
+    }
 
     TG_LOG(SG_GENERAL, SG_DEBUG, "Read water runway: (" << lon[0] << "," << lat[0] <<
                                  ") to (" << lon[1] << "," << lat[1] <<

@@ -16,7 +16,7 @@ extern int nudge;
 Taxiway::Taxiway(char* definition)
 {
     // variables for adjusting 810 rwy format to 850 rwy format
-    double lon = 0, lat = 0;
+    double lon = -9999, lat = -9999;
 
     // variables to store unused parameters
     char designation[16];
@@ -49,6 +49,11 @@ Taxiway::Taxiway(char* definition)
           markings >>
           smoothness >>
           signs;
+
+    if (width == -9999 || length == -9999 || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+	valid = false;
+	TG_LOG(SG_GENERAL, SG_ALERT, "Invalid taxiway line: " << definition);
+    }
 
     TG_LOG(SG_GENERAL, SG_DEBUG, "Read taxiway: (" << lon << "," << lat << ") heading: " << heading << " length: " << length << " width: " << width);
 

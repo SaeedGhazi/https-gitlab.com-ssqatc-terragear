@@ -10,9 +10,10 @@ class Windsock
 public:
     explicit Windsock(char* def);
 
-    double lat;
-    double lon;
+    double lat {-9999};
+    double lon {-9999};
     int lit;
+    bool valid {true};
 
     SGGeod GetLoc() const
     {
@@ -33,9 +34,10 @@ class Beacon
 public:
     explicit Beacon(char* def);
 
-    double lat;
-    double lon;
+    double lat {-9999};
+    double lon {-9999};
     int code;
+    bool valid {true};
 
     SGGeod GetLoc() const
     {
@@ -55,12 +57,13 @@ class Sign
 public:
     explicit Sign(char* def);
 
-    double lat;
-    double lon;
+    double lat {-9999};
+    double lon {-9999};
     double heading;
     int reserved;
     int size;
     std::string sgn_def;
+    bool valid {true};
 
     SGGeod GetLoc() const
     {

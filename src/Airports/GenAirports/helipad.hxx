@@ -54,12 +54,14 @@ public:
                        tgcontour_list& slivers,
                        tgAccumulator& accum);
 
+    bool valid {true};
+
 private:
     struct TGRunway {
         // data for helipad
         std::string designator;
-        double lat;
-        double lon;
+        double lat {-9999};
+        double lon {-9999};
         double heading;
         double length;
         double width;

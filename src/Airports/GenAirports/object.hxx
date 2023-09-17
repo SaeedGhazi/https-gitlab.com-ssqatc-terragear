@@ -11,12 +11,13 @@ class LightingObj
 public:
     explicit LightingObj(char* def);
 
-    double lat;
-    double lon;
+    double lat {-9999};
+    double lon {-9999};
     int type;
     double heading;
     double glideslope;
     char assoc_rw;
+    bool valid {true};
 
 
     void BuildBtg(tglightcontour_list& lights);
