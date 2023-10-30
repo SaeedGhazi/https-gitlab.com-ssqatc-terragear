@@ -125,11 +125,11 @@ public:
     }
 
     int GetColStepArcsec() {
-        return pxSizeX * 3600;
+        return std::round(pxSizeX * 3600.0);
     }
 
     int GetRowStepArcsec() {
-        return pxSizeY * 3600;
+        return std::round(pxSizeY * 3600.0);
     }
 
     void GetDataChunk(int *buffer,
