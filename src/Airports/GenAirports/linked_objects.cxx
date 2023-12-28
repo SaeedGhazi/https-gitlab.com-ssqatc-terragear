@@ -24,7 +24,7 @@ Sign::Sign( char* definition )
 
     sscanf(definition, "%lf %lf %lf %d %d %s", &lat, &lon, &def_heading, &reserved, &size, sgdef );
 
-    // 850 format sign heading is the heading which points away from the visible numbers
+    // sign heading is the heading which points away from the visible numbers
     // Flightgear wants the heading to be the heading in which the sign is read
     heading = -def_heading + 360.0;
 

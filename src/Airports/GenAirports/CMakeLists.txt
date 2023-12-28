@@ -1,7 +1,7 @@
 include_directories(${GDAL_INCLUDE_DIR})
 include_directories(${PROJECT_SOURCE_DIR}/src/Lib)
 
-add_executable(genapts850
+add_executable(genapts
     airport.hxx airport.cxx
     airport_base.cxx
     airport_features.cxx
@@ -27,7 +27,7 @@ add_executable(genapts850
     taxiway.cxx taxiway.hxx
 )
 
-target_link_libraries(genapts850
+target_link_libraries(genapts
     terragear
     ${GDAL_LIBRARY}
     ${ZLIB_LIBRARY}
@@ -36,4 +36,4 @@ target_link_libraries(genapts850
     ${SIMGEAR_CORE_LIBRARY_DEPENDENCIES}
     ${RT_LIBRARY})
 
-install(TARGETS genapts850 RUNTIME DESTINATION bin)
+install(TARGETS genapts RUNTIME DESTINATION bin)
