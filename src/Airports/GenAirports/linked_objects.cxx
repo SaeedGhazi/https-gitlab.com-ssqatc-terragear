@@ -43,7 +43,7 @@ Sign::Sign(char* definition)
 	TG_LOG(SG_GENERAL, SG_ALERT, "Invalid sign line: " << definition);
     }
 
-    // 850 format sign heading is the heading which points away from the visible numbers
+    // sign heading is the heading which points away from the visible numbers
     // Flightgear wants the heading to be the heading in which the sign is read
     heading = -def_heading + 360.0;
 
