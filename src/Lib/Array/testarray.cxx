@@ -11,7 +11,6 @@
 
 #include <sys/types.h>
 #include <iostream>
-#include <string.h>
 #include <stdlib.h>
 #include "array.hxx"
 

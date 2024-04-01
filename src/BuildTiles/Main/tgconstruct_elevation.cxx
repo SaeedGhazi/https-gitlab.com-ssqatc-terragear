@@ -67,7 +67,7 @@ void TGConstruct::LoadElevationArray(bool add_nodes)
 
 // fix the elevations of the geodetic nodes
 // This should be done in the nodes class itself, except for the need for the triangle type
-// hopefully, this will get better when we have the area lookup via superpoly...
+// hopefully, this will get better when we have the area lookup via super-poly...
 void TGConstruct::CalcElevations(void)
 {
     std::vector<SGGeod> raw_nodes;

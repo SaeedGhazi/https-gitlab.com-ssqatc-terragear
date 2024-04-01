@@ -23,7 +23,6 @@
 #  include <netinet/in.h>
 #  include <unistd.h>
 #  include <utmp.h>
-#  include <strings.h>		// bcopy() on Irix
 #endif
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -33,7 +32,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>		// atoi()
-#include <string.h>		// bcopy(), sterror()
 
 #include <simgear/compiler.h>
 
@@ -255,7 +253,7 @@ static bool must_generate( const SGBucket& b ) {
 }
 
 
-// build the specified tile, return true if contruction completed
+// build the specified tile, return true if construction completed
 // successfully
 bool construct_tile( const SGBucket& b,
 		     const string& result_file,
@@ -418,7 +416,7 @@ int main(int argc, char *argv[]) {
 	// check if the master switch is on
 	check_master_switch();
 
-	// niceness policy: This whole process should run niced.  But
+	// niceness policy: This whole process should run nicely.  But
 	// additionally, if there is interactive use, we will sleep
 	// for 60 seconds between each tile to stagger out the load
 	// and impose less of an impact on the machine.

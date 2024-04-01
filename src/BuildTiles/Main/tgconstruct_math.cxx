@@ -69,7 +69,7 @@ SGVec3f TGConstruct::calc_normal(double area, const SGVec3d& p1, const SGVec3d& 
 
 void TGConstruct::calc_normals(std::vector<SGGeod>& geod_nodes, std::vector<SGVec3d>& wgs84_nodes, tgPolygon& poly)
 {
-    // for each face in the superpoly, calculate a face normal
+    // for each face in the super-poly, calculate a face normal
     SGVec3f normal;
 
     for (unsigned int tri = 0; tri < poly.Triangles(); tri++) {

@@ -1,9 +1,9 @@
-// TGLandclass.cxx -- Class toSimnplify dealing with shape heiarchy:
+// TGLandclass.cxx -- Class to simplify dealing with shape heirarchy:
 //                    landclass contains each area (layer) of a tile
 //                    Each area is a list of shapes
 //                    A shape has 1 or more segments
 //                    (when the shape represents line data)
-//                    And the segment is a superpoly, containing
+//                    And the segment is a super-poly, containing
 //                      - a polygon, triangulation, point normals, face normals, etc.
 //
 // Written by Curtis Olson, started May 1999.

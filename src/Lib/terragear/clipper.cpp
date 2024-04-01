@@ -1636,7 +1636,7 @@ bool Clipper::ExecuteInternal()
 void Clipper::SetWindingCount(TEdge &edge)
 {
   TEdge *e = edge.PrevInAEL;
-  //find the edge of the same polytype that immediately preceeds 'edge' in AEL
+  //find the edge of the same polytype that immediately precedes 'edge' in AEL
   while (e  && ((e->PolyTyp != edge.PolyTyp) || (e->WindDelta == 0))) e = e->PrevInAEL;
   if (!e)
   {
@@ -2691,7 +2691,7 @@ void Clipper::ProcessHorizontal(TEdge *horzEdge)
     {
 
         //this code block inserts extra coords into horizontal edges (in output
-        //polygons) whereever maxima touch these horizontal edges. This helps
+        //polygons) wherever maxima touch these horizontal edges. This helps
         //'simplifying' polygons (ie if the Simplify property is set).
         if (m_Maxima.size() > 0)
         {
@@ -3546,7 +3546,7 @@ bool Clipper::JoinPoints(Join *j, OutRec* outRec1, OutRec* outRec2)
     if (op2b->Next == op2 || op2b->Next == op1) return false; //a flat 'polygon'
 
     cInt Left, Right;
-    //Op1 --> Op1b & Op2 --> Op2b are the extremites of the horizontal edges
+    //Op1 --> Op1b & Op2 --> Op2b are the extremities of the horizontal edges
     if (!GetOverlap(op1->Pt.X, op1b->Pt.X, op2->Pt.X, op2b->Pt.X, Left, Right))
       return false;
 
@@ -4136,7 +4136,6 @@ void ClipperOffset::DoOffset(double delta)
       }
       else
       {
-        k = 1;
         m_sinA = 0;
         if (node.m_endtype == EndType::OpenSquare)
           DoSquare(0, 1);

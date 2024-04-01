@@ -10,7 +10,6 @@
 namespace TNT
 {
 
-using namespace std;
 /**
 	@returns hypotenuse of real (non-complex) scalars a and b by 
 	avoiding underflow/overflow

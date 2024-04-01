@@ -175,7 +175,6 @@ SGGeod InterpolateElevation( const SGGeod& dst_node, const SGGeod& start, const 
     return SGGeod::fromDegM( dst_node.getLongitudeDeg(), dst_node.getLatitudeDeg(), dest_elevation );
 }
 
-
 void tgPolygon::InheritElevations( const tgPolygon& source )
 {
     UniqueSGGeodSet     src_nodes;
