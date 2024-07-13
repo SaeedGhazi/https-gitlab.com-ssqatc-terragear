@@ -103,7 +103,7 @@ int Taxiway::BuildBtg(tgpolygon_list& rwy_polys, tglightcontour_list& rwy_lights
 
     std::string material;
 
-    if (surface == 1 /* Asphalt */) {
+    if (surface == 1 || (surface >= 20 && surface <= 38)/* Asphalt */) {
         if ((width <= 50) && (lighting[1] == '6')) {
             material = "pa_taxiway"s;
             GenLights(rwy_lights);
@@ -111,7 +111,7 @@ int Taxiway::BuildBtg(tgpolygon_list& rwy_polys, tglightcontour_list& rwy_lights
             material = "pa_tiedown"s;
         }
 
-    } else if (surface == 2 /* Concrete */) {
+    } else if (surface == 2 || (surface >= 50 && surface <= 57)/* Concrete */) {
         if ((width <= 50) && (lighting[1] == '6')) {
             material = "pc_taxiway"s;
             GenLights(rwy_lights);
