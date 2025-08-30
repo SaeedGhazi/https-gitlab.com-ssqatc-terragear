@@ -46,4 +46,3 @@ GrassCover
 GrassCover
 # 24: Snow or Ice
 SnowCover
-

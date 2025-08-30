@@ -10,6 +10,7 @@
 
 const double TGConstruct::gSnap = 0.00000001; // approx 1 mm
 
+
 // Constructor
 TGConstruct::TGConstruct(const TGAreaDefinitions& areas, unsigned int s, SGLockedQueue<SGBucket>& q, SGMutex* l) : area_defs(areas),
                                                                                                                    workQueue(q),

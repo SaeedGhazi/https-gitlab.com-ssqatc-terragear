@@ -1,43 +1,22 @@
-// tgconstruct_elevation.cxx -- handle elevation functionality for tgconstruct
-//
-// Written by Curtis Olson, started May 1999.
-//
-// Copyright (C) 1999  Curtis L. Olson  - http://www.flightgear.org/~curt
-//
-// This program is free software; you can redistribute it and/or
-// modify it under the terms of the GNU General Public License as
-// published by the Free Software Foundation; either version 2 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful, but
-// WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-// General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
-// $Id: construct.cxx,v 1.4 2004-11-19 22:25:49 curt Exp $
+// SPDX-FileComment: handle elevation functionality for tgconstruct
+// SPDX-FileCopyrightText: 1999 Curtis Olson
+// SPDX-License-Identifier: GPL-2.0-or-later
 
-#ifdef HAVE_CONFIG_H
 #include <config.h>
-#endif
 
 #include <simgear/debug/logstream.hxx>
 
 #include "tgconstruct.hxx"
 
-using std::string;
 
 // Load elevation data from an Array file (a regular grid of elevation data)
 // and return list of fitted nodes.
 void TGConstruct::LoadElevationArray(bool add_nodes)
 {
-    string base = bucket.gen_base_path();
+    std::string base = bucket.gen_base_path();
 
     for (int i = 0; i < (int)load_dirs.size(); ++i) {
-        string array_path = work_base + "/" + load_dirs[i] + "/" + base + "/" + bucket.gen_index_str();
+        std::string array_path = work_base + "/" + load_dirs[i] + "/" + base + "/" + bucket.gen_index_str();
 
         if (array.open(array_path)) {
             break;

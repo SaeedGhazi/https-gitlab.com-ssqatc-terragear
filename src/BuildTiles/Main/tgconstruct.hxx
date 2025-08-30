@@ -3,10 +3,6 @@
 
 #pragma once
 
-#ifndef __cplusplus
-#error This library requires C++
-#endif
-
 #include <simgear/threads/SGQueue.hxx>
 #include <simgear/threads/SGThread.hxx>
 
@@ -18,6 +14,7 @@
 #include "tglandclass.hxx"
 
 #define FIND_SLIVERS (0)
+
 
 // Stage2 shared edge data
 struct TGNeighborFaces {

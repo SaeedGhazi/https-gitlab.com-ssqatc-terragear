@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 add_executable(tg-construct-server server.cxx)
 
 target_link_libraries(tg-construct-server SimGearCore)

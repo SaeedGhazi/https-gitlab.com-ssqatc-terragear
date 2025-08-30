@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: 1999 Curtis L. Olson
 // SPDX-FileComment: manage material priorities
+// SPDX-FileCopyrightText: 1999 Curtis L. Olson
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #pragma once
 
@@ -11,6 +11,7 @@
 #include <simgear/props/props.hxx>
 
 #include <terragear/tg_polygon.hxx>
+
 
 class TGAreaDefinition
 {

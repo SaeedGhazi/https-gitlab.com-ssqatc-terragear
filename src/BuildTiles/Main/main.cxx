@@ -1,26 +1,8 @@
-// main.cxx -- top level construction routines
-//
-// Written by Curtis Olson, started March 1999.
-//
-// Copyright (C) 1999  Curtis L. Olson  - http://www.flightgear.org/~curt
-//
-// This program is free software; you can redistribute it and/or
-// modify it under the terms of the GNU General Public License as
-// published by the Free Software Foundation; either version 2 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful, but
-// WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-// General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
-#ifdef HAVE_CONFIG_H
+// SPDX-FileComment: top level construction routines
+// SPDX-FileCopyrightText: 1999 Curtis Olson
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include <config.h>
-#endif
 
 #ifdef _MSC_VER
 #include <windows.h>
@@ -40,11 +22,9 @@
 #include "priorities.hxx"
 #include "tgconstruct.hxx"
 
-using std::string;
-using std::vector;
 
 // display usage and exit
-static int usage(const string name)
+static int usage(const std::string name)
 {
     SG_LOG(SG_GENERAL, SG_ALERT, "Usage: " << name);
     SG_LOG(SG_GENERAL, SG_ALERT, "[ --output-dir=<directory>");
@@ -80,22 +60,22 @@ void RemoveDuplicateBuckets(std::vector<SGBucket>& keep, std::vector<SGBucket>& 
 
 int main(int argc, char** argv)
 {
-    string output_dir = ".";
-    string work_dir = ".";
-    string share_dir = "";
-    string match_dir = "";
-    string priorities_file = DEFAULT_PRIORITIES_FILE;
+    std::string output_dir = ".";
+    std::string work_dir = ".";
+    std::string share_dir = "";
+    std::string match_dir = "";
+    std::string priorities_file = DEFAULT_PRIORITIES_FILE;
     SGGeod min, max;
     long tile_id = -1;
     int num_threads = 1;
 
-    vector<string> load_dirs;
+    std::vector<std::string> load_dirs;
     bool ignoreLandmass = false;
     double nudge = 0.0;
 
-    string debug_dir = ".";
-    vector<string> debug_shape_defs;
-    vector<string> debug_area_defs;
+    std::string debug_dir = ".";
+    std::vector<std::string> debug_shape_defs;
+    std::vector<std::string> debug_area_defs;
 
     auto start_time = std::chrono::high_resolution_clock::now();
 
@@ -106,7 +86,7 @@ int main(int argc, char** argv)
     //
     int arg_pos;
     for (arg_pos = 1; arg_pos < argc; ++arg_pos) {
-        string arg = argv[arg_pos];
+        std::string arg = argv[arg_pos];
 
         if (arg.find("--output-dir=") == 0) {
             output_dir = arg.substr(13);
@@ -225,7 +205,7 @@ int main(int argc, char** argv)
     if (match_dir != "") {
         RemoveDuplicateBuckets(matchList, bucketList);
 
-        // generate the immuatble shared files - when tile matching, we must not
+        // generate the immutable shared files - when tile matching, we must not
         // modify shared edges from an immutable file - new tile will collapse
         // triangles as appropriate.
         TGConstruct* construct = new TGConstruct(areas, 1, wq, &filelock);

@@ -14,7 +14,6 @@
 
 #include "tgconstruct.hxx"
 
-using std::string;
 
 // collect custom objects and move to scenery area
 void TGConstruct::AddCustomObjects(void)
@@ -23,15 +22,15 @@ void TGConstruct::AddCustomObjects(void)
     SGPath dest_d(output_base);
     dest_d.append(bucket.gen_base_path());
 #ifdef _MSC_VER
-    string dest_dir = dest_d.str_native();
+    std::string dest_dir = dest_d.str_native();
 #else
-    string dest_dir = dest_d.utf8Str();
+    std::string dest_dir = dest_d.utf8Str();
 #endif
 
     SGPath dest_i(dest_d);
     dest_i.append(bucket.gen_index_str());
     dest_i.concat(".stg");
-    string dest_ind = dest_i.utf8Str();
+    std::string dest_ind = dest_i.utf8Str();
 
     FILE* fp;
 
@@ -55,7 +54,7 @@ void TGConstruct::AddCustomObjects(void)
         SGPath index(base);
         index.append(bucket.gen_index_str());
         index.concat(".ind");
-        string index_file = index.utf8Str();
+        std::string index_file = index.utf8Str();
 
         sg_gzifstream in(index_file);
 
@@ -78,11 +77,11 @@ void TGConstruct::AddCustomObjects(void)
                         srcbase.append(name);
                         srcbase.concat(".gz");
 #ifdef _MSC_VER
-                        string basecom = srcbase.str_native();
-                        string command = "copy /Y " + basecom + " " + dest_dir;
+                        std::string basecom = srcbase.str_native();
+                        std::string command = "copy /Y " + basecom + " " + dest_dir;
 #else
-                        string basecom = srcbase.utf8Str();
-                        string command = "cp \"" + basecom + "\" \"" + dest_dir + "\"";
+                        std::string basecom = srcbase.utf8Str();
+                        std::string command = "cp \"" + basecom + "\" \"" + dest_dir + "\"";
 #endif
                         SG_LOG(SG_GENERAL, SG_DEBUG, "running " << command);
 
@@ -126,10 +125,10 @@ void TGConstruct::WriteBtgFile(void)
     SG_LOG(SG_GENERAL, SG_DEBUG, "Done with wgs84 node mapping");
     SG_LOG(SG_GENERAL, SG_DEBUG, "  center = " << gbs_center << " radius = " << gbs_radius);
 
-    string base = output_base;
-    string binname = bucket.gen_index_str();
+    std::string base = output_base;
+    std::string binname = bucket.gen_index_str();
     binname += ".btg";
-    string txtname = bucket.gen_index_str();
+    std::string txtname = bucket.gen_index_str();
     txtname += ".txt";
 
     SGBinObject obj;
@@ -141,7 +140,7 @@ void TGConstruct::WriteBtgFile(void)
                 SG_LOG(SG_CLIPPER, SG_DEBUG, "Ouput nodes for " << area_defs.get_area_name(area) << ":" << p + 1 << " of " << polys_clipped.area_size(area));
 
                 tgPolygon poly = polys_clipped.get_poly(area, p);
-                string material = poly.GetMaterial();
+                std::string material = poly.GetMaterial();
                 SGBinObjectTriangle sgboTri;
 
                 for (unsigned int k = 0; k < poly.Triangles(); ++k) {
