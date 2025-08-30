@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include <simgear/debug/logstream.hxx>
 
 #include <terragear/tg_polygon.hxx>
@@ -8,6 +10,7 @@
 #include "global.hxx"
 
 #define NO_BEZIER (0)
+
 
 static void stringPurifier(std::string& s)
 {
@@ -303,68 +306,68 @@ std::string ClosedPoly::GetMaterial(int surface)
 
     switch (surface) {
     case 1:
-        material = "pa_tiedown";        // Asphalt
+        material = "pa_tiedown"; // Asphalt
         break;
 
     case 2:
-        material = "pc_tiedown";        // Concrete
+        material = "pc_tiedown"; // Concrete
         break;
 
     case 3:
-        material = "Grass";             // Grass / Turf
+        material = "Grass"; // Grass / Turf
         break;
 
     case 4:
-        material = "Dirt";              // Dirt
+        material = "Dirt"; // Dirt
         break;
 
     case 5:
-        material = "Gravel";            // Gravel
+        material = "Gravel"; // Gravel
         break;
 
     case 12:
-        material = "lakebed_taxiway";   // Dry lakebed
+        material = "lakebed_taxiway"; // Dry lakebed
         break;
 
     case 13:
-        material = "Lake";              // Water
+        material = "Lake"; // Water
         break;
 
     case 14:
-        material = "SnowCover";         // Snow
+        material = "SnowCover"; // Snow
         break;
 
     case 15:
         break;
 
-    case 20:                            // Light colored asphalt
+    case 20: // Light colored asphalt
     case 21:
     case 22:
     case 23:
-    case 24:                            // Asphalt
+    case 24: // Asphalt
     case 25:
     case 26:
-    case 27:                            // Darker colored asphalt
+    case 27: // Darker colored asphalt
     case 28:
     case 29:
     case 30:
-    case 31:                            // Very dark colored asphalt
+    case 31: // Very dark colored asphalt
     case 32:
     case 33:
     case 34:
-    case 35:                            // Near black, ‘new’ looking asphalt
+    case 35: // Near black, ‘new’ looking asphalt
     case 36:
     case 37:
     case 38:
         material = "pa_tiedown";
         break;
 
-    case 50:                            // Light “new” looking concrete
+    case 50: // Light “new” looking concrete
     case 51:
     case 52:
-    case 53:                            // Concrete
+    case 53: // Concrete
     case 54:
-    case 55:                            // Dark concrete
+    case 55: // Dark concrete
     case 56:
     case 57:
         material = "pc_tiedown";

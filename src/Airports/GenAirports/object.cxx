@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include <simgear/debug/logstream.hxx>
 #include <simgear/math/SGMathFwd.hxx>
 
@@ -11,8 +13,8 @@ LightingObj::LightingObj(char* definition)
     ss >> lat >> lon >> type >> heading >> glideslope >> assoc_rw;
 
     if (lat < -90 || lat > 90 || lon < -180 || lon > 180 || type < 1 || type > 6 || heading < 0 || heading > 360) {
-	valid = false;
-	TG_LOG(SG_GENERAL, SG_ALERT, "Invalid lighting object line: " << definition);
+        valid = false;
+        TG_LOG(SG_GENERAL, SG_ALERT, "Invalid lighting object line: " << definition);
     }
 
     TG_LOG(SG_GENERAL, SG_DEBUG, "Read lighting object: (" << lon << "," << lat << ") heading: " << heading << " type: " << type);

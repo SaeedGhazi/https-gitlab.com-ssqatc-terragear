@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #pragma once
 
 #include <memory>
@@ -52,7 +54,7 @@ public:
                        tgcontour_list& slivers,
                        tgAccumulator& accum);
 
-    bool valid {true};
+    bool valid{true};
 
 private:
     struct TGRunway {
@@ -63,15 +65,15 @@ private:
         int edge_lights;
         int dist_remain_signs;
 
-        double width {-9999};
+        double width{-9999};
         double length;
         double heading;
         double smoothness;
 
         // data for each end
         char rwnum[2][16];
-        double lat[2] {-9999, -9999};
-        double lon[2] {-9999, -9999};
+        double lat[2]{-9999, -9999};
+        double lon[2]{-9999, -9999};
         double threshold[2];
         double overrun[2];
 
@@ -199,14 +201,14 @@ public:
         return SGGeod::fromDeg(lon[1], lat[1]);
     }
 
-    bool valid {true};
+    bool valid{true};
 
 private:
-    double width {-9999};
+    double width{-9999};
     int buoys;
     char rwnum[2][16];
-    double lat[2] {-9999, -9999};
-    double lon[2] {-9999, -9999};
+    double lat[2]{-9999, -9999};
+    double lon[2]{-9999, -9999};
 };
 
 typedef std::vector<std::shared_ptr<WaterRunway>> WaterRunwayList;

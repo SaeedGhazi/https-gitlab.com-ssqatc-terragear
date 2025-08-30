@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <simgear/compiler.h>
 #include <simgear/debug/logstream.hxx>
@@ -12,6 +13,7 @@
 #include "taxiway.hxx"
 
 extern int nudge;
+
 
 Taxiway::Taxiway(char* definition)
 {
@@ -39,20 +41,20 @@ Taxiway::Taxiway(char* definition)
 
     std::istringstream ss(definition);
     ss >> lat >> lon >>
-          designation >>
-          heading >> length >>
-          threshold >> overrun >>
-          width >>
-          lighting >>
-          surface >>
-          shoulder >>
-          markings >>
-          smoothness >>
-          signs;
+        designation >>
+        heading >> length >>
+        threshold >> overrun >>
+        width >>
+        lighting >>
+        surface >>
+        shoulder >>
+        markings >>
+        smoothness >>
+        signs;
 
     if (width == -9999 || length == -9999 || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-	valid = false;
-	TG_LOG(SG_GENERAL, SG_ALERT, "Invalid taxiway line: " << definition);
+        valid = false;
+        TG_LOG(SG_GENERAL, SG_ALERT, "Invalid taxiway line: " << definition);
     }
 
     TG_LOG(SG_GENERAL, SG_DEBUG, "Read taxiway: (" << lon << "," << lat << ") heading: " << heading << " length: " << length << " width: " << width);
@@ -103,7 +105,7 @@ int Taxiway::BuildBtg(tgpolygon_list& rwy_polys, tglightcontour_list& rwy_lights
 
     std::string material;
 
-    if (surface == 1 || (surface >= 20 && surface <= 38)/* Asphalt */) {
+    if (surface == 1 || (surface >= 20 && surface <= 38) /* Asphalt */) {
         if ((width <= 50) && (lighting[1] == '6')) {
             material = "pa_taxiway"s;
             GenLights(rwy_lights);
@@ -111,7 +113,7 @@ int Taxiway::BuildBtg(tgpolygon_list& rwy_polys, tglightcontour_list& rwy_lights
             material = "pa_tiedown"s;
         }
 
-    } else if (surface == 2 || (surface >= 50 && surface <= 57)/* Concrete */) {
+    } else if (surface == 2 || (surface >= 50 && surface <= 57) /* Concrete */) {
         if ((width <= 50) && (lighting[1] == '6')) {
             material = "pc_taxiway"s;
             GenLights(rwy_lights);

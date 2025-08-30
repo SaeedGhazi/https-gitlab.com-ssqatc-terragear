@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include "linearfeature.hxx"
 #include "beznode.hxx"
 #include "global.hxx"
@@ -43,26 +45,21 @@ void LinearFeature::ConvertContour(const BezContour& src, bool closed)
         // are we watching a mark for the end?
         if (cur_mark) {
             if (curNode->GetMarking() != cur_mark->type) {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Marking has changed from " << cur_mark->type <<
-                                             " to " << curNode->GetMarking() <<
-                                             " save mark from " << cur_mark->start_idx <<
-                                             " to " << points.GetSize());
+                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Marking has changed from " << cur_mark->type << " to " << curNode->GetMarking() << " save mark from " << cur_mark->start_idx << " to " << points.GetSize());
 
                 // marking has ended, or changed
                 cur_mark->end_idx = points.GetSize();
                 marks.push_back(cur_mark);
                 cur_mark = nullptr;
             } else {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Continue Marking from " << cur_mark->start_idx <<
-                                             " with type " << cur_mark->type);
+                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Continue Marking from " << cur_mark->start_idx << " with type " << cur_mark->type);
             }
         }
 
         // should we start a new mark?
         if (cur_mark == nullptr) {
             if (curNode->GetMarking()) {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Start Marking from " << points.GetSize() <<
-                                             " with type " << curNode->GetMarking());
+                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Start Marking from " << points.GetSize() << " with type " << curNode->GetMarking());
 
                 // we aren't watching a mark, and this node has one
                 cur_mark = std::make_shared<Marking>();
@@ -79,26 +76,21 @@ void LinearFeature::ConvertContour(const BezContour& src, bool closed)
         // are we watching a mark for the end?
         if (cur_light) {
             if (curNode->GetLighting() != cur_light->type) {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Lighting has changed from " << cur_light->type <<
-                                             " to " << curNode->GetLighting() <<
-                                             " save light from " << cur_light->start_idx <<
-                                             " to " << points.GetSize());
+                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Lighting has changed from " << cur_light->type << " to " << curNode->GetLighting() << " save light from " << cur_light->start_idx << " to " << points.GetSize());
 
                 // lighting has ended, or changed : add final light
                 cur_light->end_idx = points.GetSize();
                 lights.push_back(cur_light);
                 cur_light = nullptr;
             } else {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Continue Lighting from " << cur_light->start_idx <<
-                                             " with type " << cur_light->type);
+                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Continue Lighting from " << cur_light->start_idx << " with type " << cur_light->type);
             }
         }
 
         // should we start a new light?
         if (cur_light == nullptr) {
             if (curNode->GetLighting()) {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Start Lighting from " << points.GetSize() <<
-                                             " with type " << curNode->GetLighting());
+                TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Start Lighting from " << points.GetSize() << " with type " << curNode->GetLighting());
 
                 // we aren't watching a mark, and this node has one
                 cur_light = std::make_shared<Lighting>();
@@ -149,39 +141,31 @@ void LinearFeature::ConvertContour(const BezContour& src, bool closed)
         // point 2 at close to 180 at the control point to the cur node and next node
         if (curve_type == CURVE_QUADRATIC) {
             if ((std::abs(theta1 - 180.0) < 5.0) || (std::abs(theta1) < 5.0) || (std::isnan(theta1))) {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature: Quadratic curve with cp in line : convert to linear: " <<
-                                             description << ": theta is " << theta1);
+                TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature: Quadratic curve with cp in line : convert to linear: " << description << ": theta is " << theta1);
                 curve_type = CURVE_LINEAR;
             } else {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature: Quadratic curve withOUT cp in line : keep quadratic: " <<
-                                             description << ": theta is " << theta1);
+                TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature: Quadratic curve withOUT cp in line : keep quadratic: " << description << ": theta is " << theta1);
             }
         }
 
         if (curve_type == CURVE_CUBIC) {
             if ((std::abs(theta1 - 180.0) < 5.0) || (std::abs(theta1) < 5.0) || (std::isnan(theta1))) {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature: Cubic curve with cp1 in line : " <<
-                                             description << ": theta is " << theta1);
+                TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature: Cubic curve with cp1 in line : " << description << ": theta is " << theta1);
 
                 if ((std::abs(theta2 - 180.0) < 5.0) || (std::abs(theta2) < 5.0) || (std::isnan(theta2))) {
-                    TG_LOG(SG_GENERAL, SG_DEBUG, "\n               and cp2 in line : " <<
-                                                 description << ": theta is " << theta2 << " CONVERTING TO LINEAR");
+                    TG_LOG(SG_GENERAL, SG_DEBUG, "\n               and cp2 in line : " << description << ": theta is " << theta2 << " CONVERTING TO LINEAR");
 
                     curve_type = CURVE_LINEAR;
                 } else {
-                    TG_LOG(SG_GENERAL, SG_DEBUG, "\n               BUT cp2 NOT in line : " <<
-                                                 description << ": theta is " << theta2);
+                    TG_LOG(SG_GENERAL, SG_DEBUG, "\n               BUT cp2 NOT in line : " << description << ": theta is " << theta2);
                 }
             } else {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature: Cubic curve withOUT cp1 in line : keep quadratic: " <<
-                                             description << ": theta is " << theta1);
+                TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature: Cubic curve withOUT cp1 in line : keep quadratic: " << description << ": theta is " << theta1);
 
                 if ((std::abs(theta2 - 180.0) < 5.0) || (std::abs(theta2) < 5.0) || (std::isnan(theta2))) {
-                    TG_LOG(SG_GENERAL, SG_DEBUG, "\n               BUT cp2 IS in line : " <<
-                                                 description << ": theta is " << theta2);
+                    TG_LOG(SG_GENERAL, SG_DEBUG, "\n               BUT cp2 IS in line : " << description << ": theta is " << theta2);
                 } else {
-                    TG_LOG(SG_GENERAL, SG_DEBUG, "\n               AND cp2 NOT in line : " <<
-                                                 description << ": theta is " << theta2);
+                    TG_LOG(SG_GENERAL, SG_DEBUG, "\n               AND cp2 NOT in line : " << description << ": theta is " << theta2);
                 }
             }
         }
@@ -279,9 +263,7 @@ void LinearFeature::ConvertContour(const BezContour& src, bool closed)
 
     // check for marking that goes all the way to the end...
     if (cur_mark) {
-        TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Marking from " << cur_mark->start_idx <<
-                                     " with type " << cur_mark->type <<
-                                     " ends at the end of the contour: " << points.GetSize());
+        TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Marking from " << cur_mark->start_idx << " with type " << cur_mark->type << " ends at the end of the contour: " << points.GetSize());
 
         cur_mark->end_idx = points.GetSize() - 1;
         marks.push_back(cur_mark);
@@ -290,9 +272,7 @@ void LinearFeature::ConvertContour(const BezContour& src, bool closed)
 
     // check for lighting that goes all the way to the end...
     if (cur_light) {
-        TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Lighting from " << cur_light->start_idx <<
-                                     " with type " << cur_light->type <<
-                                     " ends at the end of the contour: " << points.GetSize());
+        TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::ConvertContour Lighting from " << cur_light->start_idx << " with type " << cur_light->type << " ends at the end of the contour: " << points.GetSize());
 
         cur_light->end_idx = points.GetSize() - 1;
         lights.push_back(cur_light);
@@ -607,10 +587,7 @@ int LinearFeature::Finish(bool closed, unsigned int idx)
         }
 
         for (unsigned int j = marks[i]->start_idx; j <= marks[i]->end_idx; j++) {
-            TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::Finish: calculating offsets for mark " << i <<
-                                         " whose start idx is " << marks[i]->start_idx <<
-                                         " and end idx is " << marks[i]->end_idx <<
-                                         " cur idx is " << j);
+            TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::Finish: calculating offsets for mark " << i << " whose start idx is " << marks[i]->start_idx << " and end idx is " << marks[i]->end_idx << " cur idx is " << j);
 
             // for each point on the PointsList, generate a quad from
             // start to next, offset by 2 distances from the edge
@@ -720,10 +697,7 @@ int LinearFeature::Finish(bool closed, unsigned int idx)
         }
 
         for (unsigned int j = lights[i]->start_idx; j <= lights[i]->end_idx; j++) {
-            TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::Finish: calculating offsets for light " << i <<
-                                         " whose start idx is " << lights[i]->start_idx <<
-                                         " and end idx is " << lights[i]->end_idx <<
-                                         " cur idx is " << j);
+            TG_LOG(SG_GENERAL, SG_DEBUG, "LinearFeature::Finish: calculating offsets for light " << i << " whose start idx is " << lights[i]->start_idx << " and end idx is " << lights[i]->end_idx << " cur idx is " << j);
 
             // for each point on the PointsList, offset by 2 distances from the edge, and add a point to the super-poly contour
             if (j == lights[i]->start_idx) {
@@ -806,21 +780,18 @@ int LinearFeature::Finish(bool closed, unsigned int idx)
 
         // if there were lights generated - create the super-poly
         if (cur_light_contour.ContourSize()) {
-            TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature::Finish: Adding light contour with " <<
-                                         cur_light_contour.ContourSize() << " lights");
+            TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature::Finish: Adding light contour with " << cur_light_contour.ContourSize() << " lights");
             cur_light_contour.SetFlag("");
             lighting_polys.push_back(cur_light_contour);
         }
 
         // create the super-poly for the alternating light color
         if (alt_light_contour.ContourSize()) {
-            TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature::Finish: Adding light contour with " <<
-                                         cur_light_contour.ContourSize() << " lights");
+            TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature::Finish: Adding light contour with " << cur_light_contour.ContourSize() << " lights");
             alt_light_contour.SetFlag("");
             lighting_polys.push_back(cur_light_contour);
         } else {
-            TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature::Finish: No points for linear feature " <<
-                                         description << " light index " << i);
+            TG_LOG(SG_GENERAL, SG_DEBUG, "\nLinearFeature::Finish: No points for linear feature " << description << " light index " << i);
         }
     }
 

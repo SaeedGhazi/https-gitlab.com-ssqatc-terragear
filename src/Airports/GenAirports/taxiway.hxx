@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #pragma once
 
 #include <memory>
@@ -28,13 +30,13 @@ public:
                  tgAccumulator& accum,
                  std::string& shapefile_name);
 
-    bool valid {true};
+    bool valid{true};
 
 private:
     SGGeod origin;
     double heading;
-    double length {-9999};
-    double width {-9999};
+    double length{-9999};
+    double width{-9999};
     int surface;
     char lighting[6];
 

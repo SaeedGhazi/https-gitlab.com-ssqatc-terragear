@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #pragma once
 
 #include <fstream>
@@ -15,26 +17,26 @@
 #include "airport.hxx"
 
 
-#define P_STATE_INIT                (0)
-#define P_STATE_PARSE               (1)
-#define P_STATE_BUILD               (2)
-#define P_STATE_TRIANGULATE         (3)
-#define P_STATE_OUTPUT              (4)
-#define P_STATE_DONE                (8)
-#define P_STATE_KILLED              (9)
+#define P_STATE_INIT (0)
+#define P_STATE_PARSE (1)
+#define P_STATE_BUILD (2)
+#define P_STATE_TRIANGULATE (3)
+#define P_STATE_OUTPUT (4)
+#define P_STATE_DONE (8)
+#define P_STATE_KILLED (9)
 
-#define P_STATE_INIT_TIME           (60)
-#define P_STATE_PARSE_TIME          (60)
-#define P_STATE_BUILD_TIME          (30*60)
-#define P_STATE_TRIANGULATE_TIME    (60)
-#define P_STATE_OUTPUT_TIME         (10*60)
+#define P_STATE_INIT_TIME (60)
+#define P_STATE_PARSE_TIME (60)
+#define P_STATE_BUILD_TIME (30 * 60)
+#define P_STATE_TRIANGULATE_TIME (60)
+#define P_STATE_OUTPUT_TIME (10 * 60)
 
-#define GENAPT_PORT                 (12397)
-#define PL_STATE_INIT               (0)
-#define PL_STATE_WAIT_FOR_LAUNCH    (1)
-#define PL_STATE_LIST_FULL          (2)
-#define PL_STATE_ALL_LAUNCHED       (3)
-#define PL_STATE_DONE               (10)
+#define GENAPT_PORT (12397)
+#define PL_STATE_INIT (0)
+#define PL_STATE_WAIT_FOR_LAUNCH (1)
+#define PL_STATE_LIST_FULL (2)
+#define PL_STATE_ALL_LAUNCHED (3)
+#define PL_STATE_DONE (10)
 
 
 // Forward declaration

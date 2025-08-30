@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #ifdef _MSC_VER
 #include <windows.h>
 #define sleep(x) Sleep(x * 1000)
@@ -17,6 +19,7 @@
 extern double gSnap;
 
 SGLockedQueue<AirportInfo> global_workQueue;
+
 
 std::ostream& operator<<(std::ostream& out, const AirportInfo& ai)
 {

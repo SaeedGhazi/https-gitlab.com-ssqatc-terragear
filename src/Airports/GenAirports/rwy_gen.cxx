@@ -1,23 +1,6 @@
-// rwy_gen.cxx -- Build a runway
-//
-// Written by Curtis Olson, started February 2002.
-//
-// Copyright (C) 2002  Curtis L. Olson  - http://www.flightgear.org/~curt
-//
-// This program is free software; you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation; either version 2 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
+// SPDX-FileComment: Build a runway
+// SPDX-FileCopyrightText: 2002 Curtis Olson
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <simgear/compiler.h>
 #include <simgear/constants.h>
@@ -560,7 +543,7 @@ void Runway::gen_rwy(tgpolygon_list& rwy_polys,
                      std::string& shapefile_name)
 {
     TG_LOG(SG_GENERAL, SG_DEBUG, "Building runway = " << rwy.rwnum[0] << " / " << rwy.rwnum[1]);
-    std::string section_name {""};
+    std::string section_name{""};
     bool debug = shapefile_name.size() != 0;
 
     //
@@ -753,12 +736,12 @@ void Runway::gen_rwy(tgpolygon_list& rwy_polys,
 
             switch (rwy.marking[rwhalf]) {
             case 2:
-            case 6:     // EASA-style non-precision approach
+            case 6: // EASA-style non-precision approach
                 rw_marking_list.insert(rw_marking_list.begin(), nprec, nprec + sizeof(nprec) / sizeof(nprec[0]));
                 break;
 
             case 3:
-            case 7:     // EASA-style precision approach
+            case 7: // EASA-style precision approach
                 rw_marking_list.insert(rw_marking_list.begin(), prec, prec + sizeof(prec) / sizeof(prec[0]));
                 break;
 
@@ -773,10 +756,7 @@ void Runway::gen_rwy(tgpolygon_list& rwy_polys,
 
             // Now create the marking sections of the runway type
             for (unsigned int i = 0; i < rw_marking_list.size(); ++i) {
-                TG_LOG(SG_GENERAL, SG_DEBUG, "Runway section texture = " << rw_marking_list[i].tex <<
-                                             " start_pct: " << start1_pct <<
-                                             " end_pct: " << end1_pct <<
-                                             " length: " << rw_marking_list[i].size);
+                TG_LOG(SG_GENERAL, SG_DEBUG, "Runway section texture = " << rw_marking_list[i].tex << " start_pct: " << start1_pct << " end_pct: " << end1_pct << " length: " << rw_marking_list[i].size);
 
                 if (end1_pct < 1.0) {
                     start1_pct = end1_pct;

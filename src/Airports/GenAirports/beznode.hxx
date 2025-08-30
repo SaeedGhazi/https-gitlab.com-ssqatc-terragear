@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #pragma once
 
 #include <memory>
@@ -103,14 +105,14 @@ inline double CalculateTheta(const SGVec3d& dirCur, const SGVec3d& dirNext, cons
 }
 
 
-#define BEZIER_DETAIL   (8)
-#define LINE_WIDTH      (0.75)
-#define WIREFRAME       (1)
+#define BEZIER_DETAIL (8)
+#define LINE_WIDTH (0.75)
+#define WIREFRAME (1)
 
-#define CURVE_NONE      (0)
-#define CURVE_LINEAR    (1)
+#define CURVE_NONE (0)
+#define CURVE_LINEAR (1)
 #define CURVE_QUADRATIC (2)
-#define CURVE_CUBIC     (3)
+#define CURVE_CUBIC (3)
 
 
 class BezNode
@@ -234,8 +236,8 @@ public:
     {
         TG_LOG(SG_GENERAL, SG_DEBUG,
                "\tLoc:     " << loc << "\n"
-               << "\tprev_cp: " << prev_cp << "\n"
-               << "\tnext_cp: " << next_cp << "\n");
+                             << "\tprev_cp: " << prev_cp << "\n"
+                             << "\tnext_cp: " << next_cp << "\n");
     }
 
 private:

@@ -1,6 +1,9 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #pragma once
 
 #include <terragear/tg_polygon.hxx>
+
 
 tgContour gen_wgs84_area(SGGeod origin,
                          double length_m,

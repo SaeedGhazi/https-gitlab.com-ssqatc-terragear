@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #pragma once
 
 #include <memory>
@@ -10,10 +12,10 @@ class Windsock
 public:
     explicit Windsock(char* def);
 
-    double lat {-9999};
-    double lon {-9999};
+    double lat{-9999};
+    double lon{-9999};
     int lit;
-    bool valid {true};
+    bool valid{true};
 
     SGGeod GetLoc() const
     {
@@ -34,10 +36,10 @@ class Beacon
 public:
     explicit Beacon(char* def);
 
-    double lat {-9999};
-    double lon {-9999};
+    double lat{-9999};
+    double lon{-9999};
     int code;
-    bool valid {true};
+    bool valid{true};
 
     SGGeod GetLoc() const
     {
@@ -57,13 +59,13 @@ class Sign
 public:
     explicit Sign(char* def);
 
-    double lat {-9999};
-    double lon {-9999};
+    double lat{-9999};
+    double lon{-9999};
     double heading;
     int reserved;
     int size;
     std::string sgn_def;
-    bool valid {true};
+    bool valid{true};
 
     SGGeod GetLoc() const
     {

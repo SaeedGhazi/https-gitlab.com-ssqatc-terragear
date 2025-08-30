@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include <ctime>
 
 #include <simgear/debug/logstream.hxx>
@@ -21,13 +23,11 @@ bool Parser::GetAirportDefinition(char* line, std::string& icao)
         switch (code) {
         case LAND_AIRPORT_CODE:
         case SEA_AIRPORT_CODE:
-        case HELIPORT_CODE: {
+        case HELIPORT_CODE:
             Airport ap(code, line);
             icao = ap.GetIcao();
-            match = true;
-        } break;
 
-        default:
+            match = true;
             break;
         }
     }
@@ -35,7 +35,8 @@ bool Parser::GetAirportDefinition(char* line, std::string& icao)
     return match;
 }
 
-void Parser::set_debug(const std::string& path, std::vector<std::string> runway_defs,
+void Parser::set_debug(const std::string& path,
+                       std::vector<std::string> runway_defs,
                        std::vector<std::string> pavement_defs,
                        std::vector<std::string> taxiway_defs,
                        std::vector<std::string> feature_defs)
@@ -174,9 +175,8 @@ void Parser::run()
     while (!global_workQueue.empty()) {
         AirportInfo ai = global_workQueue.pop();
 
-        if (ai.GetIcao() == "NZSP") {
+        if (ai.GetIcao() == "NZSP")
             continue;
-        }
 
         DebugRegisterPrefix(ai.GetIcao());
         pos = ai.GetPos();
@@ -222,11 +222,7 @@ void Parser::run()
             }
 
             log_time = time(0);
-            TG_LOG(SG_GENERAL, SG_ALERT, "Finished airport " << icao <<
-                                         " : parse " << parse_time <<
-                                         " : build " << build_time <<
-                                         " : clean " << clean_time <<
-                                         " : tesselate " << triangulation_time);
+            TG_LOG(SG_GENERAL, SG_ALERT, "Finished airport " << icao << " : parse " << parse_time << " : build " << build_time << " : clean " << clean_time << " : tesselate " << triangulation_time);
         } else {
             TG_LOG(SG_GENERAL, SG_INFO, "Not an airport at pos " << pos << " line is: " << line);
         }
@@ -410,7 +406,6 @@ std::shared_ptr<ClosedPoly> Parser::ParseBoundary(char* line)
 
 std::shared_ptr<TrafficFlow> Parser::ParseTrafficFlow(char* line)
 {
-    std::shared_ptr<TrafficFlow> poly;
     char desc[256];
     char* d = nullptr;
     int numParams;
@@ -423,10 +418,9 @@ std::shared_ptr<TrafficFlow> Parser::ParseTrafficFlow(char* line)
         d = (char*)"none";
     }
 
-    TG_LOG(SG_GENERAL, SG_DEBUG, "Creating Closed Poly for airport boundary : " << d);
-    poly = std::make_shared<TrafficFlow>(d);
+    TG_LOG(SG_GENERAL, SG_DEBUG, "Creating Traffic Flow : " << d);
 
-    return poly;
+    return std::make_shared<TrafficFlow>(d);
 }
 
 int Parser::SetState(int state)

@@ -1,15 +1,16 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 
-#include <simgear/compiler.h>
-#include <simgear/structure/exception.hxx>
-#include <simgear/debug/logstream.hxx>
 #include <simgear/bucket/newbucket.hxx>
+#include <simgear/compiler.h>
+#include <simgear/debug/logstream.hxx>
 #include <simgear/math/SGGeodesy.hxx>
+#include <simgear/structure/exception.hxx>
 
 #include <terragear/tg_polygon.hxx>
 
-#include "global.hxx"
 #include "apt_math.hxx"
 #include "beznode.hxx"
+#include "global.hxx"
 #include "runway.hxx"
 
 
@@ -21,16 +22,16 @@ Runway::Runway(char* definition)
 
     // runway format:
     //      width   surface  shoulder  smoothness centerline lights  edge lighting distance remaining signs
-    //      46.02   2        1         0.00       1                  2             1 
-    //     
-    //      runway number  runway end lat runway end long   threshold  overrun  markings  approach lighting
-    //      09L            33.63470475     -084.44798671    0.00       120.09   3         7 
-    // 
-    //      touchdown zone lighting  runway end identifier lights
-    //      0                        1                              
+    //      46.02   2        1         0.00       1                  2             1
     //
     //      runway number  runway end lat runway end long   threshold  overrun  markings  approach lighting
-    //      27R             33.63469907   -084.40893004     0.00       120.09   3         6 
+    //      09L            33.63470475     -084.44798671    0.00       120.09   3         7
+    //
+    //      touchdown zone lighting  runway end identifier lights
+    //      0                        1
+    //
+    //      runway number  runway end lat runway end long   threshold  overrun  markings  approach lighting
+    //      27R             33.63469907   -084.40893004     0.00       120.09   3         6
     //
     //      touchdown zone lighting  runway end identifier lights
     //      0                        1
@@ -39,69 +40,31 @@ Runway::Runway(char* definition)
     //      46.02   2   1 0.00 1 2 1 09L  33.63470475 -084.44798671    0.00  120.09 3  7 0 1 27R  33.63469907 -084.40893004    0.00  120.09 3  6 0 1
 
     std::istringstream ss(definition);
-    ss  >> rwy.width
-        >> rwy.surface
-        >> rwy.shoulder
-        >> rwy.smoothness
-        >> rwy.centerline_lights
-        >> rwy.edge_lights
-        >> rwy.dist_remain_signs
-        >> rwy.rwnum[0]
-        >> rwy.lat[0]
-        >> rwy.lon[0]
-        >> rwy.threshold[0]
-        >> rwy.overrun[0]
-        >> rwy.marking[0]
-        >> rwy.approach_lights[0]
-        >> rwy.tz_lights[0]
-        >> rwy.reil[0]
-        >> rwy.rwnum[1]
-        >> rwy.lat[1]
-        >> rwy.lon[1]
-        >> rwy.threshold[1]
-        >> rwy.overrun[1]
-        >> rwy.marking[1]
-        >> rwy.approach_lights[1]
-        >> rwy.tz_lights[1]
-        >> rwy.reil[1];
+    ss >> rwy.width >> rwy.surface >> rwy.shoulder >> rwy.smoothness >> rwy.centerline_lights >> rwy.edge_lights >> rwy.dist_remain_signs >> rwy.rwnum[0] >> rwy.lat[0] >> rwy.lon[0] >> rwy.threshold[0] >> rwy.overrun[0] >> rwy.marking[0] >> rwy.approach_lights[0] >> rwy.tz_lights[0] >> rwy.reil[0] >> rwy.rwnum[1] >> rwy.lat[1] >> rwy.lon[1] >> rwy.threshold[1] >> rwy.overrun[1] >> rwy.marking[1] >> rwy.approach_lights[1] >> rwy.tz_lights[1] >> rwy.reil[1];
 
     if (rwy.width == -9999 || rwy.lat[0] < -90 || rwy.lat[0] > 90 || rwy.lon[0] < -180 || rwy.lon[0] > 180 || rwy.lat[1] < -90 || rwy.lat[1] > 90 || rwy.lon[1] < -180 || rwy.lon[1] > 180 || rwy.smoothness > 1 || rwy.smoothness < 0 || !(rwy.centerline_lights == 0 || rwy.centerline_lights == 1) || rwy.edge_lights < 0 || rwy.edge_lights > 3 || !(rwy.dist_remain_signs == 0 || rwy.dist_remain_signs == 1) || rwy.marking[0] < 0 || rwy.marking[0] > 7 || rwy.marking[1] < 0 || rwy.marking[1] > 7 || rwy.approach_lights[0] < 0 || rwy.approach_lights[0] > 12 || rwy.approach_lights[1] < 0 || rwy.approach_lights[1] > 12 || !(rwy.tz_lights[0] == 0 || rwy.tz_lights[0] == 1) || !(rwy.tz_lights[1] == 0 || rwy.tz_lights[1] == 1) || rwy.reil[0] < 0 || rwy.reil[0] > 2 || rwy.reil[1] < 0 || rwy.reil[1] > 2 || rwy.surface < 1 || rwy.surface > 57) {
-	valid = false;
-	TG_LOG(SG_GENERAL, SG_ALERT, "Invalid runway line: " << definition);
+        valid = false;
+        TG_LOG(SG_GENERAL, SG_ALERT, "Invalid runway line: " << definition);
     }
 
     // calculate runway heading and length (used a lot)
     SGGeodesy::inverse(GetStart(), GetEnd(), rwy.heading, az2, rwy.length);
 
-    TG_LOG(SG_GENERAL, SG_DEBUG, "Read runway: (" << rwy.lon[0] << "," << rwy.lat[0] <<
-                                 ") to (" << rwy.lon[1] << "," << rwy.lat[1] <<
-                                 ") heading: " << rwy.heading <<
-                                 " length: " << rwy.length <<
-                                 " width: " << rwy.width );
-} 
+    TG_LOG(SG_GENERAL, SG_DEBUG, "Read runway: (" << rwy.lon[0] << "," << rwy.lat[0] << ") to (" << rwy.lon[1] << "," << rwy.lat[1] << ") heading: " << rwy.heading << " length: " << rwy.length << " width: " << rwy.width);
+}
 
 
 WaterRunway::WaterRunway(char* definition)
 {
     std::istringstream ss(definition);
-    ss  >> width
-        >> buoys
-        >> rwnum[0]
-        >> lat[0]
-        >> lon[0]
-        >> rwnum[1]
-        >> lat[1]
-        >> lon[1];
+    ss >> width >> buoys >> rwnum[0] >> lat[0] >> lon[0] >> rwnum[1] >> lat[1] >> lon[1];
 
     if (width == -9999 || lat[0] < -90 || lat[0] > 90 || lon[0] < -180 || lon[0] > 180 || lat[1] < -90 || lat[1] > 90 || lon[1] < -180 || lon[1] > 180 || !(buoys == 0 || buoys == 1)) {
-	valid = false;
-	TG_LOG(SG_GENERAL, SG_ALERT, "Invalid water runway line: " << definition);
+        valid = false;
+        TG_LOG(SG_GENERAL, SG_ALERT, "Invalid water runway line: " << definition);
     }
 
-    TG_LOG(SG_GENERAL, SG_DEBUG, "Read water runway: (" << lon[0] << "," << lat[0] <<
-                                 ") to (" << lon[1] << "," << lat[1] <<
-                                 ") width: " << width <<
-                                 " buoys = " << buoys);
+    TG_LOG(SG_GENERAL, SG_DEBUG, "Read water runway: (" << lon[0] << "," << lat[0] << ") to (" << lon[1] << "," << lat[1] << ") width: " << width << " buoys = " << buoys);
 }
 
 tgContour WaterRunway::GetBuoys()
@@ -135,7 +98,7 @@ tgContour WaterRunway::GetBuoys()
 
 int Runway::BuildBtg(tgpolygon_list& rwy_polys, tglightcontour_list& rwy_lights, tgcontour_list& slivers, tgAccumulator& accum, std::string& shapefile_name)
 {
-    if (rwy.surface == 1 || (rwy.surface >= 20 && rwy.surface <= 38)/* Asphalt */) {
+    if (rwy.surface == 1 || (rwy.surface >= 20 && rwy.surface <= 38) /* Asphalt */) {
         material_prefix = "pa_";
     } else if (rwy.surface == 2 || (rwy.surface >= 50 && rwy.surface <= 57) /* Concrete */) {
         material_prefix = "pc_";
