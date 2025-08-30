@@ -1,33 +1,12 @@
-// gdalchop.cxx -- chop up a GDAL-readable raster-file into it's corresponding pieces
-//                 and stuff them into the workspace directory
-//
-// Written by Ralf Gerlich, started February 20th, 2007
-//
-// Copyright (C) 2007 Ralf Gerlich - ralf.gerlich@custom-scenery.org
-//
-// Loosely based on hgtchop by Curtis L. Olson - http://www.flightgear.org/~curt
-//
-// This program is free software; you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation; either version 2 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
+// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-FileCopyrightText: 2007 Ralf Gerlich
 
 #include <algorithm>
 #include <chrono>
 #include <iostream>
 
-#include <simgear/compiler.h>
 #include <simgear/bucket/newbucket.hxx>
+#include <simgear/compiler.h>
 #include <simgear/debug/logstream.hxx>
 #include <simgear/io/lowlevel.hxx>
 #include <simgear/misc/sg_path.hxx>
@@ -72,9 +51,9 @@ struct SimpleRasterTransformerInfo {
     double col_step, row_step;
 };
 
-int SimpleRasterTransformer(void *pTransformerArg,
+int SimpleRasterTransformer(void* pTransformerArg,
                             int bDstToSrc, int nPointCount,
-                            double *x, double *y, double *z, int *panSuccess )
+                            double* x, double* y, double* z, int* panSuccess)
 {
     SimpleRasterTransformerInfo* info = static_cast<SimpleRasterTransformerInfo*>(pTransformerArg);
     int success;
@@ -103,36 +82,42 @@ int SimpleRasterTransformer(void *pTransformerArg,
     return success;
 }
 
-class ImageInfo {
+class ImageInfo
+{
 public:
-    explicit ImageInfo(GDALDataset *dataset);
+    explicit ImageInfo(GDALDataset* dataset);
 
-    void GetBounds(double &n, double &s, double &e, double &w) const {
+    void GetBounds(double& n, double& s, double& e, double& w) const
+    {
         n = north;
         s = south;
         e = east;
         w = west;
     }
 
-    tgRectangle GetBoundingBox() const {
-        tgRectangle box( SGGeod::fromDeg(east, south), SGGeod::fromDeg(west, north) );
+    tgRectangle GetBoundingBox() const
+    {
+        tgRectangle box(SGGeod::fromDeg(east, south), SGGeod::fromDeg(west, north));
         box.sanify();
         return box;
     }
 
-    const char* GetDescription() const {
+    const char* GetDescription() const
+    {
         return dataset->GetDescription();
     }
 
-    int GetColStepArcsec() {
+    int GetColStepArcsec()
+    {
         return std::round(pxSizeX * 3600.0);
     }
 
-    int GetRowStepArcsec() {
+    int GetRowStepArcsec()
+    {
         return std::round(pxSizeY * 3600.0);
     }
 
-    void GetDataChunk(int *buffer,
+    void GetDataChunk(int* buffer,
                       double x, double y,
                       double colstep, double rowstep,
                       int w, int h,
@@ -140,7 +125,7 @@ public:
 
 protected:
     /* The dataset */
-    GDALDataset *dataset;
+    GDALDataset* dataset;
 
     /* Source spatial reference system */
     OGRSpatialReference srs;
@@ -149,7 +134,7 @@ protected:
     double geoXfrm[6];
 
     /* Coordinate transformation to WGS84 */
-    OGRCoordinateTransformation *wgs84xform;
+    OGRCoordinateTransformation* wgs84xform;
 
     /* geographical edge coordinates in CCW order, WGS84 */
     double geoX[4], geoY[4];
@@ -161,15 +146,14 @@ protected:
     double pxSizeX, pxSizeY;
 };
 
-ImageInfo::ImageInfo(GDALDataset *dataset) :
-    dataset(dataset),
-    srs(dataset->GetProjectionRef())
+ImageInfo::ImageInfo(GDALDataset* dataset) : dataset(dataset),
+                                             srs(dataset->GetProjectionRef())
 {
     OGRSpatialReference wgs84SRS;
 
     // NOTE : This is equivelent to WGS84 - just using th formal EPSG db.
     // GDAL knows this well known projection already
-    wgs84SRS.SetWellKnownGeogCS( "EPSG:4326" );
+    wgs84SRS.SetWellKnownGeogCS("EPSG:4326");
 
     /* Determine the bounds of the input file in WGS84 */
     int w = dataset->GetRasterXSize();
@@ -201,7 +185,7 @@ ImageInfo::ImageInfo(GDALDataset *dataset) :
 
     srs = OGRSpatialReference(projRef);
 
-    wgs84xform = OGRCreateCoordinateTransformation( &srs, &wgs84SRS );
+    wgs84xform = OGRCreateCoordinateTransformation(&srs, &wgs84SRS);
 
     if (!wgs84xform->Transform(4, geoX, geoY)) {
         SG_LOG(SG_GENERAL, SG_ALERT,
@@ -227,7 +211,7 @@ ImageInfo::ImageInfo(GDALDataset *dataset) :
            " e=" << east << " w=" << west);
 }
 
-void ImageInfo::GetDataChunk(int *buffer,
+void ImageInfo::GetDataChunk(int* buffer,
                              double x, double y,
                              double colstep, double rowstep,
                              int w, int h,
@@ -235,7 +219,7 @@ void ImageInfo::GetDataChunk(int *buffer,
 {
     OGRSpatialReference wgs84SRS;
 
-    wgs84SRS.SetWellKnownGeogCS( "EPSG:4326" );
+    wgs84SRS.SetWellKnownGeogCS("EPSG:4326");
 
     char* wgs84WKT;
     wgs84SRS.exportToWkt(&wgs84WKT);
@@ -258,14 +242,14 @@ void ImageInfo::GetDataChunk(int *buffer,
     // TODO: check if this image can actually cover part of the chunk
 
     /* establish the full source to target transformation */
-    GDALWarpOptions *psWarpOptions = GDALCreateWarpOptions();
+    GDALWarpOptions* psWarpOptions = GDALCreateWarpOptions();
 
-    int srcBandNumbers[] = { srcband };
-    int dstBandNumbers[] = { 1 };
+    int srcBandNumbers[] = {srcband};
+    int dstBandNumbers[] = {1};
 
     double srcNodataReal;
-    double srcNodataImag   =  0.0;
-    int    srcHasNodataValue;
+    double srcNodataImag = 0.0;
+    int srcHasNodataValue;
 
     srcNodataReal = dataset->GetRasterBand(srcband)->GetNoDataValue(&srcHasNodataValue);
 
@@ -286,13 +270,14 @@ void ImageInfo::GetDataChunk(int *buffer,
     psWarpOptions->pTransformerArg = &xformData;
 
     GDALWarpOperation oOperation;
-    oOperation.Initialize( psWarpOptions );
+    oOperation.Initialize(psWarpOptions);
 
     /* do the warp */
     if (oOperation.WarpRegionToBuffer(0, 0, w, h, buffer, GDT_Int32) != CE_None) {
         SG_LOG(SG_GENERAL, SG_ALERT,
                "Could not warp to buffer on dataset '" << GetDescription() << "'"
-               ":" << CPLGetLastErrorMsg());
+                                                                              ":"
+                                                       << CPLGetLastErrorMsg());
     }
 
     /* clean up */
@@ -302,8 +287,8 @@ void ImageInfo::GetDataChunk(int *buffer,
     psWarpOptions->padfSrcNoDataImag = NULL;
     psWarpOptions->padfDstNoDataReal = NULL;
 
-    GDALDestroyGenImgProjTransformer( xformData.pTransformerArg );
-    GDALDestroyWarpOptions( psWarpOptions );
+    GDALDestroyGenImgProjTransformer(xformData.pTransformerArg);
+    GDALDestroyWarpOptions(psWarpOptions);
 }
 
 void write_bucket(const std::string& work_dir, SGBucket bucket,
@@ -315,27 +300,30 @@ void write_bucket(const std::string& work_dir, SGBucket bucket,
     // generate output file name
     std::string base = bucket.gen_base_path();
     std::string path = work_dir + "/" + base;
-    SGPath sgp( path );
-    sgp.append( "dummy" );
-    sgp.create_dir( 0755 );
+    SGPath sgp(path);
+    sgp.append("dummy");
+    sgp.create_dir(0755);
 
     std::string array_file = path + "/" + bucket.gen_index_str() + ".arr.gz";
 
     gzFile fp;
-    if ( (fp = gzopen(array_file.c_str(), "wb9")) == NULL ) {
+    if ((fp = gzopen(array_file.c_str(), "wb9")) == NULL) {
         SG_LOG(SG_GENERAL, SG_ALERT, "cannot open " << array_file << " for writing!");
         exit(-1);
     }
 
     int32_t header = 0x54474152; // 'TGAR'
     sgWriteLong(fp, header);
-    sgWriteInt(fp, min_x); sgWriteInt(fp, min_y);
-    sgWriteInt(fp, span_x); sgWriteInt(fp, col_step);
-    sgWriteInt(fp, span_y); sgWriteInt(fp, row_step);
+    sgWriteInt(fp, min_x);
+    sgWriteInt(fp, min_y);
+    sgWriteInt(fp, span_x);
+    sgWriteInt(fp, col_step);
+    sgWriteInt(fp, span_y);
+    sgWriteInt(fp, row_step);
 
-    for ( int x = 0; x < span_x; ++x ) {
-        for ( int y = 0; y < span_y; ++y ) {
-            sgWriteShort(fp, buffer[ y * span_x + x ]);
+    for (int x = 0; x < span_x; ++x) {
+        for (int y = 0; y < span_y; ++y) {
+            sgWriteShort(fp, buffer[y * span_x + x]);
         }
     }
 
@@ -367,10 +355,10 @@ void process_bucket(const SGPath& work_dir, SGBucket bucket,
     // Determine minimum common arcsec steps across images
     int col_step = -1, row_step = -1;
     for (int i = 0; i < imagecount; i++) {
-        if ( images[i]->GetColStepArcsec() > col_step ) {
+        if (images[i]->GetColStepArcsec() > col_step) {
             col_step = images[i]->GetColStepArcsec();
         }
-        if ( images[i]->GetRowStepArcsec() > row_step ) {
+        if (images[i]->GetRowStepArcsec() > row_step) {
             row_step = images[i]->GetRowStepArcsec();
         }
     }
@@ -384,11 +372,11 @@ void process_bucket(const SGPath& work_dir, SGBucket bucket,
     ::memset(buffer.get(), 0, cellcount * sizeof(int));
 
     for (int i = 0; i < imagecount; i++) {
-        if ( images[i]->GetBoundingBox().intersects(BucketBounds) ) {
+        if (images[i]->GetBoundingBox().intersects(BucketBounds)) {
             images[i]->GetDataChunk(buffer.get(),
                                     bwest, bsouth,
                                     col_step / 3600.0, row_step / 3600.0,
-                                    span_x, span_y );
+                                    span_x, span_y);
         }
     }
 
@@ -421,11 +409,11 @@ void process_bucket(const SGPath& work_dir, SGBucket bucket,
                  col_step, row_step);
 }
 
-int main(int argc, const char **argv)
+int main(int argc, const char** argv)
 {
-    sglog().setLogLevels( SG_ALL, SG_INFO );
+    sglog().setLogLevels(SG_ALL, SG_INFO);
 
-    if ( argc < 3 ) {
+    if (argc < 3) {
         SG_LOG(SG_GENERAL, SG_ALERT,
                "Usage " << argv[0] << " <work_dir> <datasetname...> [-- <bucket-idx> ...]");
         return EXIT_FAILURE;
@@ -433,8 +421,8 @@ int main(int argc, const char **argv)
 
     auto start_time = std::chrono::high_resolution_clock::now();
 
-    SGPath work_dir(argv[1]);
-    work_dir.create_dir( 0755 );
+    SGPath work_dir(std::string{argv[1]});
+    work_dir.create_dir(0755);
 
     GDALAllRegister();
 
@@ -457,7 +445,7 @@ int main(int argc, const char **argv)
     const char** tilenames = argv + dashpos + 1;
     const char** datasetnames = argv + 2;
 
-    boost::scoped_array<ImageInfo *> images( new ImageInfo *[datasetcount] );
+    boost::scoped_array<ImageInfo*> images(new ImageInfo*[datasetcount]);
 
     double north = -1000, south = 1000, east = -1000, west = 1000;
 
@@ -485,8 +473,8 @@ int main(int argc, const char **argv)
 
         north = std::max(north, inorth);
         south = std::min(south, isouth);
-        east = std::max(east, ieast );
-        west = std::min(west, iwest );
+        east = std::max(east, ieast);
+        west = std::min(west, iwest);
     }
 
     SG_LOG(SG_GENERAL, SG_INFO, "Bounds of all datasets: n=" << north << " s=" << south << " e=" << east << " w=" << west);
@@ -505,7 +493,7 @@ int main(int argc, const char **argv)
          * specified datasets and check all the tiles contained in them.
          */
 
-        SGBucket start( SGGeod::fromDeg(west, south) ), end( SGGeod::fromDeg(east, north) );
+        SGBucket start(SGGeod::fromDeg(west, south)), end(SGGeod::fromDeg(east, north));
 
         int dx, dy;
 
@@ -536,7 +524,9 @@ int main(int argc, const char **argv)
 
     auto finish_time = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = finish_time - start_time;
-    std::cout << std::endl << "Elapsed time: " << elapsed.count() << " seconds" << std::endl << std::endl;
+    std::cout << std::endl
+              << "Elapsed time: " << elapsed.count() << " seconds" << std::endl
+              << std::endl;
 
     return EXIT_SUCCESS;
 }

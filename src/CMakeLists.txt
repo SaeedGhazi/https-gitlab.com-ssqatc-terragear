@@ -1,3 +1,5 @@
+include_directories(${SimGear_DIR}/../../../include)
+
 add_subdirectory(Prep)
 add_subdirectory(Lib)
 add_subdirectory(Airports)

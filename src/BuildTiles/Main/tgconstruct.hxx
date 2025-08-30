@@ -1,30 +1,7 @@
-// construct.hxx -- Class to manage the primary data used in the
-//                  construction process
-//
-// Written by Curtis Olson, started May 1999.
-//
-// Copyright (C) 1999  Curtis L. Olson  - http://www.flightgear.org/~curt
-//
-// This program is free software; you can redistribute it and/or
-// modify it under the terms of the GNU General Public License as
-// published by the Free Software Foundation; either version 2 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful, but
-// WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-// General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
-// $Id: construct.hxx,v 1.13 2004-11-19 22:25:49 curt Exp $
+// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-FileCopyrightText: 1999 Curtis L. Olson
 
-
-#ifndef _CONSTRUCT_HXX
-#define _CONSTRUCT_HXX
-
+#pragma once
 
 #ifndef __cplusplus
 #error This library requires C++
@@ -37,8 +14,8 @@
 #include <landcover/landcover.hxx>
 #include <terragear/tg_nodes.hxx>
 
-#include "tglandclass.hxx"
 #include "priorities.hxx"
+#include "tglandclass.hxx"
 
 #define FIND_SLIVERS (0)
 
@@ -47,8 +24,8 @@ struct TGNeighborFaces {
 public:
     SGGeod node;
 
-    double_list elevations; // we'll take the average
-    double_list face_areas;
+    std::vector<double> elevations; // we'll take the average
+    std::vector<double> face_areas;
     std::vector<SGVec3f> face_normals;
 };
 
@@ -242,5 +219,3 @@ private:
     // file lock
     SGMutex* lock;
 };
-
-#endif // _CONSTRUCT_HXX

@@ -1,7 +1,8 @@
 include_directories(${GDAL_INCLUDE_DIR})
 include_directories(${PROJECT_SOURCE_DIR}/src/Lib/terragear)
 
-add_executable(tg-construct
+add_executable(
+    tg-construct
     tgconstruct.hxx
     tgconstruct.cxx
     tgconstruct_cleanup.cxx
@@ -21,20 +22,22 @@ add_executable(tg-construct
     priorities.hxx
     main.cxx)
 
-set_target_properties(tg-construct PROPERTIES
-        COMPILE_DEFINITIONS 
-        "DEFAULT_PRIORITIES_FILE=\"${PKGDATADIR}/default_priorities.txt\"" )
+set_target_properties(
+    tg-construct
+    PROPERTIES
+        COMPILE_DEFINITIONS
+        "DEFAULT_PRIORITIES_FILE=\"${PKGDATADIR}/default_priorities.txt\"")
 
-target_link_libraries(tg-construct
+target_link_libraries(
+    tg-construct
     terragear
-    Array landcover
+    Array
+    landcover
     ${Boost_LIBRARIES}
     ${GDAL_LIBRARY}
     ${ZLIB_LIBRARY}
-    ${SIMGEAR_CORE_LIBRARIES}
-    ${SIMGEAR_CORE_LIBRARY_DEPENDENCIES}
-)
+    SimGearCore)
 
 install(TARGETS tg-construct RUNTIME DESTINATION bin)
 
-INSTALL(FILES default_priorities.txt DESTINATION ${PKGDATADIR} )
+install(FILES default_priorities.txt DESTINATION ${PKGDATADIR})

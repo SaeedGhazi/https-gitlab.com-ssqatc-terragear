@@ -1,9 +1,12 @@
 include_directories(${GDAL_INCLUDE_DIR})
 include_directories(${PROJECT_SOURCE_DIR}/src/Lib/terragear)
 
-include( ${CGAL_USE_FILE} )
+if(${CGAL_USE_FILE})
+    include(${CGAL_USE_FILE})
+endif()
 
-add_library(terragear STATIC
+add_library(
+    terragear STATIC
     clipper.cpp
     clipper.hpp
     tg_accumulator.cxx
@@ -32,5 +35,4 @@ add_library(terragear STATIC
     tg_unique_tgnode.hxx
     tg_unique_vec2f.hxx
     tg_unique_vec3d.hxx
-    tg_unique_vec3f.hxx
-)
+    tg_unique_vec3f.hxx)

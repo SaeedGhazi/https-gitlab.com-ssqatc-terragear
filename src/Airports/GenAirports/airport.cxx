@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include <string>
 
 #include <simgear/bucket/newbucket.hxx>
@@ -178,7 +180,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src)
 
     tglightcontour_list rwy_lights;
 
-    std::string debug_root {"./airport_dbf/"s + icao + "/"s};
+    std::string debug_root{"./airport_dbf/"s + icao + "/"s};
 
     // parse main airport information
     double apt_lon = 0.0, apt_lat = 0.0;
@@ -191,8 +193,8 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src)
     SGTimeStamp triangulation_end;
     time_t log_time;
 
-    std::string shapefile_name {};
-    std::string shapefile {};
+    std::string shapefile_name{};
+    std::string shapefile{};
 
     // Find the average of all the runway and heliport long / lats
     int num_samples = 0;
@@ -221,10 +223,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src)
         }
     }
 
-    TG_LOG(SG_GENERAL, SG_INFO, "Parse Complete - Runways: " << runways.size() <<
-                                " Pavements: " << pavements.size() <<
-                                " Features: " << features.size() <<
-                                " Taxiways: " << taxiways.size());
+    TG_LOG(SG_GENERAL, SG_INFO, "Parse Complete - Runways: " << runways.size() << " Pavements: " << pavements.size() << " Features: " << features.size() << " Taxiways: " << taxiways.size());
 
     // Starting to clip the polys (for now - only UNIX builds)
     build_start.stamp();
@@ -256,7 +255,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src)
 
         unsigned i = 0;
         for (auto& runway : runways) {
-            TG_LOG(SG_GENERAL, SG_DEBUG, "Build Runway " << i+1 << " of " << runways.size());
+            TG_LOG(SG_GENERAL, SG_DEBUG, "Build Runway " << i + 1 << " of " << runways.size());
 
             if (isDebugRunway(i))
                 shapefile_name = "runway_"s + std::to_string(i);
@@ -307,7 +306,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src)
 
         unsigned i = 0;
         for (auto& pavement : pavements) {
-            TG_LOG(SG_GENERAL, SG_DEBUG, "Build Pavement " << i+1 << " of " << pavements.size() << " : " << pavement->GetDescription());
+            TG_LOG(SG_GENERAL, SG_DEBUG, "Build Pavement " << i + 1 << " of " << pavements.size() << " : " << pavement->GetDescription());
 
             if (isDebugPavement(i))
                 shapefile_name = "pvmnt_"s + std::to_string(i);
@@ -332,7 +331,7 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src)
 
         unsigned i = 0;
         for (auto& taxiway : taxiways) {
-            TG_LOG(SG_GENERAL, SG_DEBUG, "Build Taxiway " << i+1 << " of " << taxiways.size());
+            TG_LOG(SG_GENERAL, SG_DEBUG, "Build Taxiway " << i + 1 << " of " << taxiways.size());
 
             if (isDebugTaxiway(i))
                 shapefile_name = "taxiway_"s + std::to_string(i);
@@ -611,9 +610,9 @@ void Airport::BuildBtg(const std::string& root, const string_list& elev_src)
     string_list strip_materials;
     strip_materials.clear();
 
-    int_list pt_v, tri_v, strip_v;
-    int_list pt_n, tri_n, strip_n;
-    int_list tri_tc, strip_tc;
+    std::vector<int> pt_v, tri_v, strip_v;
+    std::vector<int> pt_n, tri_n, strip_n;
+    std::vector<int> tri_tc, strip_tc;
 
     // calculate "the" normal for this airport
     SGVec3f vnt = SGVec3f::fromGeod(base_poly.GetNode(0, 0));
@@ -1014,7 +1013,7 @@ bool Airport::CheckZFightingTriangles(const std::string& prefix, const std::stri
                 tgRectangle subBB = subTri.GetBoundingBox();
 
                 unsigned k = 0;
-                for  (tgPolygon test : pvmt_polys) {
+                for (tgPolygon test : pvmt_polys) {
                     for (unsigned int l = 0; l < test.Triangles(); ++l) {
                         tgTriangle testTri = test.GetTriangle(l);
                         tgRectangle testBB = testTri.GetBoundingBox();
@@ -1027,10 +1026,7 @@ bool Airport::CheckZFightingTriangles(const std::string& prefix, const std::stri
                                 tgContour intContour = intersection.GetContour(m);
 
                                 if ((intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh)) {
-                                    TG_LOG(SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between runway poly " << i <<
-                                                                 " and pavement poly " << k <<
-                                                                 " contour has " << intContour.GetSize() << " nodes " <<
-                                                                 " area is " << intContour.GetArea());
+                                    TG_LOG(SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between runway poly " << i << " and pavement poly " << k << " contour has " << intContour.GetSize() << " nodes " << " area is " << intContour.GetArea());
 
                                     desc = "rwy_"s + std::to_string(i) + "_pvmt_"s + std::to_string(j);
                                     tgShapefile::FromContour(intContour, debug_root, layer, desc);
@@ -1068,10 +1064,7 @@ bool Airport::CheckZFightingTriangles(const std::string& prefix, const std::stri
                                 tgContour intContour = intersection.GetContour(m);
 
                                 if ((intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh)) {
-                                    TG_LOG(SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between pavement poly " << i <<
-                                                                 " and runway poly " << k <<
-                                                                 " contour has " << intContour.GetSize() << " nodes " <<
-                                                                 " area is " << intContour.GetArea());
+                                    TG_LOG(SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between pavement poly " << i << " and runway poly " << k << " contour has " << intContour.GetSize() << " nodes " << " area is " << intContour.GetArea());
 
                                     desc = "pvmt"s + std::to_string(i) + "_rwy_"s + std::to_string(j);
                                     tgShapefile::FromContour(intContour, debug_root, layer, desc);
@@ -1108,9 +1101,7 @@ bool Airport::CheckZFightingTriangles(const std::string& prefix, const std::stri
                         tgContour intContour = intersection.GetContour(m);
 
                         if ((intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh)) {
-                            TG_LOG(SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between base poly and runway poly " << j <<
-                                                         " contour has " << intContour.GetSize() << " nodes " <<
-                                                         " area is " << intContour.GetArea());
+                            TG_LOG(SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between base poly and runway poly " << j << " contour has " << intContour.GetSize() << " nodes " << " area is " << intContour.GetArea());
 
                             desc = "base_rwy_"s + std::to_string(j);
                             tgShapefile::FromContour(intContour, debug_root, layer, desc);
@@ -1141,9 +1132,7 @@ bool Airport::CheckZFightingTriangles(const std::string& prefix, const std::stri
                         tgContour intContour = intersection.GetContour(m);
 
                         if ((intContour.GetSize() > 2) && (intContour.GetArea() > min_area_thresh)) {
-                            TG_LOG(SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between base poly and pavement poly " << j <<
-                                                         " contour has " << intContour.GetSize() << " nodes " <<
-                                                         " area is " << intContour.GetArea());
+                            TG_LOG(SG_GENERAL, SG_ALERT, prefix << "Z-FIGHTING between base poly and pavement poly " << j << " contour has " << intContour.GetSize() << " nodes " << " area is " << intContour.GetArea());
 
                             desc = "base_pvmt_"s + std::to_string(j);
                             tgShapefile::FromContour(intContour, debug_root, layer, desc);

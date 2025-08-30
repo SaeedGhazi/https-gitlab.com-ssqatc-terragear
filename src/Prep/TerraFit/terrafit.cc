@@ -1,27 +1,5 @@
-/*
- * terrafit.cc - Use Terra as a faster ArrayFit
- * (see http://graphics.cs.uiuc.edu/~garland/software/terra.html)
- *
- * Written by Ralf Gerlich, started December 2007
- * Based on terrafit.py by Norman Vine
- *      and Terra by Michael Garland
- *
- * Copyright (C) 2007  Ralf Gerlich - http://www.custom-scenery.org/
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
- */
+// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-FileCopyrightText: 2007 Ralf Gerlich
 
 #include <chrono>
 #include <errno.h>
@@ -37,7 +15,7 @@
 #include <getopt.h>
 #endif
 #else
-#define S_ISDIR(a) ((a)&_S_IFDIR)
+#define S_ISDIR(a) ((a) & _S_IFDIR)
 #include <Prep/Terra/getopt.h>
 #include <windows.h>
 #define sleep(x) Sleep(x * 1000)
@@ -72,7 +50,8 @@ SGLockedQueue<SGPath> global_workQueue;
  *
  * terrafit.cc takes on 20% of the time that terrafit.py took!
  */
-class ArrayMap : public Terra::Map {
+class ArrayMap : public Terra::Map
+{
 public:
     explicit ArrayMap(TGArray& array)
         : array(array)
@@ -228,7 +207,8 @@ void queue_fit_file(const SGPath& path)
     global_workQueue.push(path);
 }
 
-class FitThread : public SGThread {
+class FitThread : public SGThread
+{
 public:
     virtual void run()
     {
@@ -298,15 +278,14 @@ void usage(char* progname, const std::string& msg)
 }
 
 struct option options[] = {
-    { "help", no_argument, NULL, 'h' },
-    { "minnodes", required_argument, NULL, 'm' },
-    { "maxnodes", required_argument, NULL, 'x' },
-    { "maxerror", required_argument, NULL, 'e' },
-    { "force", no_argument, NULL, 'f' },
-    { "version", no_argument, NULL, 'v' },
-    { "threads", required_argument, NULL, 'j' },
-    { NULL, 0, NULL, 0 }
-};
+    {"help", no_argument, NULL, 'h'},
+    {"minnodes", required_argument, NULL, 'm'},
+    {"maxnodes", required_argument, NULL, 'x'},
+    {"maxerror", required_argument, NULL, 'e'},
+    {"force", no_argument, NULL, 'f'},
+    {"version", no_argument, NULL, 'v'},
+    {"threads", required_argument, NULL, 'j'},
+    {NULL, 0, NULL, 0}};
 
 int main(int argc, char** argv)
 {
@@ -352,8 +331,8 @@ int main(int argc, char** argv)
 
     if (optind < argc) {
         while (optind < argc) {
-            SG_LOG(SG_GENERAL, SG_INFO, "walking " << SGPath(argv[optind]));
-            walk_path(SGPath(argv[optind++]));
+            SG_LOG(SG_GENERAL, SG_INFO, "walking " << SGPath(std::string{argv[optind]}));
+            walk_path(SGPath(std::string{argv[optind++]}));
         }
     } else {
         SG_LOG(SG_GENERAL, SG_INFO, "Use 'terrafit --help' for commands");
