@@ -1,14 +1,14 @@
- 
+
 --fg-scenery=/usr/local/share/FlightGear/data/Scenery-Airspace:/usr/local/share/FlightGear/data/Scenery
 --timeofday=noon
---disable-skyblend 
---fog-disable 
---disable-clouds 
---visibility-miles=50 
---disable-clouds3d 
---disable-random-objects 
---enable-fullscreen 
---fov=75.0 
+--disable-skyblend
+--fog-disable
+--disable-clouds
+--visibility-miles=50
+--disable-clouds3d
+--disable-random-objects
+--enable-fullscreen
+--fov=75.0
 
 --prop:/sim/airspace_signs/enabled=1.0
 --prop:/sim/airspace_signs_airport/enabled=1.0

@@ -133,7 +133,7 @@
     <dialog-name>hud</dialog-name>
    </binding>
   </item>
-  
+
   <item>
    <label>Instant Replay</label>
    <binding>
@@ -234,7 +234,7 @@
     <command>old-ap-add-waypoint-dialog</command>
    </binding>
   </item>
-  
+
   <item>
    <label>Pop Waypoint</label>
    <binding>
@@ -264,7 +264,7 @@
     <command>old-lat-lon-format-dialog</command>
    </binding>
   </item>
-  
+
  </menu>
 
  <menu>
@@ -367,7 +367,7 @@
     <command>ATC-freq-search</command>
    </binding>
   </item>
- 
+
   <item>
    <label>Options</label>
    <binding>
@@ -375,7 +375,7 @@
     <dialog-name>atc-ai</dialog-name>
    </binding>
   </item>
-  
+
  </menu>
 
  <menu>
@@ -429,7 +429,7 @@
   </item>
 
  </menu>
- 
+
  <menu>
   <label>Help</label>
 
