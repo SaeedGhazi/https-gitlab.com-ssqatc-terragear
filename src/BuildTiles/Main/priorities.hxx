@@ -1,33 +1,14 @@
-// priorities.hxx -- manage material priorities
-//
-// Written by Curtis Olson, started February 1999.
-//
-// Copyright (C) 1999  Curtis L. Olson  - http://www.flightgear.org/~curt
-//
-// This program is free software; you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation; either version 2 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
-// $Id: names.hxx,v 1.14 2005-09-28 16:43:18 curt Exp $
+// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-FileCopyrightText: 1999 Curtis L. Olson
+// SPDX-FileComment: manage material priorities
 
-
-#ifndef _PRIORITIES_HXX
-#define _PRIORITIES_HXX
+#pragma once
 
 #include <map>
 #include <string>
 
 #include <simgear/compiler.h>
+#include <simgear/props/props.hxx>
 
 #include <terragear/tg_polygon.hxx>
 
@@ -41,7 +22,7 @@ public:
         smooth_method = 0;
         layered = false;
         default_layer = 0;
-    };
+    }
 
     std::string const& GetName() const
     {
@@ -206,5 +187,3 @@ private:
     std::string sliver_area_name;
     unsigned int sliver_area_priority;
 };
-
-#endif // _PRIORITIES_HXX
