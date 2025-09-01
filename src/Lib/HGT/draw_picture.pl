@@ -53,7 +53,7 @@ for ( $i = 0; $i < $height; $i++ ) {
             } else {
             $level = 0;
         }
-        
+
         $im->setPixel( $j, $i, $color{$level} );
     }
 }

@@ -1,52 +1,25 @@
-// dem.hxx -- DEM management class
-//
-// Written by Curtis Olson, started March 1998.
-//
-// Copyright (C) 1998  Curtis L. Olson  - http://www.flightgear.org/~curt
-//
-// This program is free software; you can redistribute it and/or
-// modify it under the terms of the GNU General Public License as
-// published by the Free Software Foundation; either version 2 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful, but
-// WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-// General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
+// SPDX-FileComment: DEM management class
+// SPDX-FileCopyrightText: 1998 Curtis L. Olson
+// SPDX-License-Identifier: GPL-2.0-or-later
 
-#ifndef _DEM_HXX
-#define _DEM_HXX
+#pragma once
 
+#include <config.h>
 
-#ifndef __cplusplus
-# error This library requires C++
-#endif
-
-
-#ifdef HAVE_CONFIG_H
-#  include <config.h>
-#endif
-
-#include <simgear/compiler.h>
 #include <simgear/bucket/newbucket.hxx>
+#include <simgear/compiler.h>
 #include <simgear/io/iostreams/sgstream.hxx>
 
 #define DEM_SIZE 1200
 #define DEM_SIZE_1 1201
 
 
-class TGDem {
-
+class TGDem
+{
 private:
-
     // file pointer for input
     // gzFile fd;
-    sg_gzifstream *in;
+    sg_gzifstream* in;
 
     // coordinates (in arc seconds) of south west corner
     double originx, originy;
@@ -77,7 +50,7 @@ private:
     char option_name[32];
     int do_data;
     int cur_col, cur_row;
-    int z_units;                // 1 = feet, 2 = meters
+    int z_units; // 1 = feet, 2 = meters
 
     // return next token from input stream
     std::string next_token();
@@ -92,16 +65,15 @@ private:
     double next_exp();
 
 public:
-
     // Constructor
     TGDem();
-    explicit TGDem( const std::string& file );
+    explicit TGDem(const std::string& file);
 
     // Destructor
     ~TGDem();
 
     // open a DEM file (use "-" if input is coming from stdin)
-    bool open ( const std::string& file );
+    bool open(const std::string& file);
 
     // close a DEM file
     bool close();
@@ -118,7 +90,7 @@ public:
     // write out the area of data covered by the specified bucket.
     // Data is written out column by column starting at the lower left
     // hand corner.
-    bool write_area( const std::string& root, SGBucket& b );
+    bool write_area(const std::string& root, SGBucket& b);
 
     // Informational methods
     inline double get_originx() const { return originx; }
@@ -131,11 +103,6 @@ public:
     /**
      * Test whether an area contains any non-zero elevations.
      */
-    bool has_non_zero_elev (int start_x, int span_x,
-                            int start_y, int span_y) const;
+    bool has_non_zero_elev(int start_x, int span_x,
+                           int start_y, int span_y) const;
 };
-
-
-#endif // _DEM_HXX
-
-

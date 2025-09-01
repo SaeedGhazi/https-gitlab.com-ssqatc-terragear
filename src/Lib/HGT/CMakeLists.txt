@@ -1,5 +1,4 @@
-add_library(HGT STATIC
-    dted.cxx dted.hxx
-    hgt.cxx hgt.hxx
-    srtmbase.cxx srtmbase.hxx
-)
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+add_library(HGT STATIC dted.cxx dted.hxx hgt.cxx hgt.hxx srtmbase.cxx
+                       srtmbase.hxx)

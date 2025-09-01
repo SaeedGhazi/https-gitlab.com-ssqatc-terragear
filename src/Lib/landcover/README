@@ -56,7 +56,7 @@ The test program has the following usage:
 
 For example, to check the land cover for longitude 75W latitude 45N,
 you would use
- 
+
   test-landcover gusgs2_0ll.img -75.0 45.0
 
 

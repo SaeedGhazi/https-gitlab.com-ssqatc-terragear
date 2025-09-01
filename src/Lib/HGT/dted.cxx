@@ -1,60 +1,33 @@
-// dted.cxx -- SRTM "dted" data management class
-//
-// Written by James Hester based on hgt code of
-// Curtis Olson, started February 2003.
-//
-// Copyright (C) 2003  Curtis L. Olson  - http://www.flightgear.org/~curt
-// Copyright (C) 2018  James Hester 
-//
-// This program is free software; you can redistribute it and/or
-// modify it under the terms of the GNU General Public License as
-// published by the Free Software Foundation; either version 2 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful, but
-// WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-// General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
-// $Id: hgt.cxx,v 1.7 2005-12-19 16:06:45 curt Exp $
+// SPDX-FileComment: SRTM "dted" data management class
+// SPDX-FileCopyrightText: 2003 Curtis L. Olson
+// SPDX-License-Identifier: GPL-2.0-or-later
 
-
-#ifdef HAVE_CONFIG_H
-#  include <config.h>
-#endif
+#include <config.h>
 
 #include <simgear/compiler.h>
 
-#include <stdlib.h>   // atof()
 #include <iostream>
+#include <stdlib.h> // atof()
 
 #ifdef SG_HAVE_STD_INCLUDES
-#  include <cerrno>
+#include <cerrno>
 #else
-#  include <errno.h>
+#include <errno.h>
 #endif
 
 #ifdef _MSC_VER
-#  include <direct.h>
+#include <direct.h>
 #endif
 
 #include <simgear/constants.h>
+#include <simgear/debug/logstream.hxx>
 #include <simgear/io/lowlevel.hxx>
 #include <simgear/misc/sg_dir.hxx>
-#include <simgear/debug/logstream.hxx>
 
 #include "dted.hxx"
 
-using std::cout;
-using std::endl;
-using std::string;
 
-
-TGDted::TGDted( int _res ) 
+TGDted::TGDted(int _res)
 {
     dted_resolution = _res;
 
@@ -70,66 +43,65 @@ TGDted::TGDted( int _res )
 }
 
 
-TGDted::TGDted( int _res, const SGPath &file ) :
-    TGDted(_res)
+TGDted::TGDted(int _res, const SGPath& file) : TGDted(_res)
 {
-    TGDted::open( file );
+    TGDted::open(file);
 }
 
 
-TGDted::~TGDted() {
+TGDted::~TGDted()
+{
     // printf("class TGSrtmBase DEstructor called.\n");
-    delete [] data;
-    delete [] output_data;
+    delete[] data;
+    delete[] output_data;
 }
 
 
 // open an DTED file
-bool
-TGDted::open ( const SGPath &f ) {
+bool TGDted::open(const SGPath& f)
+{
     SGPath file_name = f;
 
     // open input file (or read from stdin)
-    if ( file_name.str() ==  "-" ) {
-        cout << "Loading DTED data file: stdin" << endl;
-        if ( (fd = gzdopen(0, "r")) == NULL ) { // 0 == STDIN_FILENO
-            cout << "ERROR: opening stdin" << endl;
+    if (file_name.str() == "-") {
+        std::cout << "Loading DTED data file: stdin" << std::endl;
+        if ((fd = gzdopen(0, "r")) == NULL) { // 0 == STDIN_FILENO
+            std::cout << "ERROR: opening stdin" << std::endl;
             return false;
         }
     } else {
-        if ( file_name.extension() == "zip" ) {
+        if (file_name.extension() == "zip") {
             // extract the .zip file to /tmp and point the file name
             // to the extracted file
             tmp_dir = simgear::Dir::tempDir("dted");
-            
-            cout << "Extracting " << file_name.str() << " to " << tmp_dir.path().str() << endl;
-            string command = "unzip -d \"" + tmp_dir.path().str() + "\" " + file_name.base();
-            if ( system( command.c_str() ) != -1 )
-            {
+
+            std::cout << "Extracting " << file_name.str() << " to " << tmp_dir.path().str() << std::endl;
+            std::string command = "unzip -d \"" + tmp_dir.path().str() + "\" " + file_name.base();
+            if (system(command.c_str()) != -1) {
                 simgear::PathList files = tmp_dir.children(simgear::Dir::TYPE_FILE | simgear::Dir::NO_DOT_OR_DOTDOT);
                 for (const SGPath& file : files) {
-                    string ext = file.lower_extension();
-                    if ( ext == "dted" ) {
+                    std::string ext = file.lower_extension();
+                    if (ext == "dted") {
                         file_name = file;
                         break;
                     }
                 }
-            
+
                 remove_tmp_file = true;
-                cout << "Proceeding with " << file_name.str() << endl;
+                std::cout << "Proceeding with " << file_name.str() << std::endl;
             } else {
-                SG_LOG(SG_GENERAL, SG_ALERT, "Failed to issue system call " << command );
+                SG_LOG(SG_GENERAL, SG_ALERT, "Failed to issue system call " << command);
                 return EXIT_FAILURE;
             }
         }
 
-        cout << "Loading DTED data file: " << file_name.str() << endl;
-        if ( (fd = gzopen( file_name.c_str(), "rb" )) == NULL ) {
+        std::cout << "Loading DTED data file: " << file_name.str() << std::endl;
+        if ((fd = gzopen(file_name.c_str(), "rb")) == NULL) {
             SGPath file_name_gz = file_name;
-            file_name_gz.append( ".gz" );
-            if ( (fd = gzopen( file_name_gz.c_str(), "rb" )) == NULL ) {
-                cout << "ERROR: opening " << file_name.str() << " or "
-                     << file_name_gz.str() << " for reading!" << endl;
+            file_name_gz.append(".gz");
+            if ((fd = gzopen(file_name_gz.c_str(), "rb")) == NULL) {
+                std::cout << "ERROR: opening " << file_name.str() << " or "
+                          << file_name_gz.str() << " for reading!" << std::endl;
                 return false;
             }
         }
@@ -139,98 +111,98 @@ TGDted::open ( const SGPath &f ) {
     // User Header Label
     char header[3];
     char location[7];
-    int degrees,minutes,seconds;
+    int degrees, minutes, seconds;
     char hemisphere;
     // Check header
-    gzread(fd,header,3);
-    if (strncmp(header,"UHL",3) != 0) {
-	    cout << "UHL User Header Label not found" << endl;
-	    return false;
+    gzread(fd, header, 3);
+    if (strncmp(header, "UHL", 3) != 0) {
+        std::cout << "UHL User Header Label not found" << std::endl;
+        return false;
     }
-    gzread(fd,header,1);  //dummy
-    gzread(fd,location,8);//longitude
-    sscanf(location,"%3d%2d%2d%c",&degrees,&minutes,&seconds,&hemisphere);
-    originx = degrees *3600 + minutes*60 + seconds;
-    if(hemisphere == 'W') {
-	   originx = - originx;
-    } 
-    gzread(fd,location,8);//latitude
-    sscanf(location,"%3d%2d%2d%c",&degrees,&minutes,&seconds,&hemisphere);
-    originy = degrees *3600 + minutes*60 + seconds;
-    if(hemisphere == 'S') {
-	   originy = - originy;
-    } 
-    cout << "  Origin = " << originx << ", " << originy << endl;
+    gzread(fd, header, 1);   //dummy
+    gzread(fd, location, 8); //longitude
+    sscanf(location, "%3d%2d%2d%c", &degrees, &minutes, &seconds, &hemisphere);
+    originx = degrees * 3600 + minutes * 60 + seconds;
+    if (hemisphere == 'W') {
+        originx = -originx;
+    }
+    gzread(fd, location, 8); //latitude
+    sscanf(location, "%3d%2d%2d%c", &degrees, &minutes, &seconds, &hemisphere);
+    originy = degrees * 3600 + minutes * 60 + seconds;
+    if (hemisphere == 'S') {
+        originy = -originy;
+    }
+    std::cout << "  Origin = " << originx << ", " << originy << std::endl;
 
     return true;
 }
 
 
 // close an DTED file
-bool
-TGDted::close () {
+bool TGDted::close()
+{
     gzclose(fd);
     return true;
 }
 
 
 // load an DTED file
-bool
-TGDted::load( ) {
+bool TGDted::load()
+{
     int size;
     bool little_endian = sgIsLittleEndian();
-    if ( dted_resolution == 1 ) {
+    if (dted_resolution == 1) {
         cols = rows = size = 3601;
         col_step = row_step = 1;
-    } else if ( dted_resolution == 3 ) {
+    } else if (dted_resolution == 3) {
         cols = rows = size = 1201;
         col_step = row_step = 3;
     } else {
-        cout << "Unknown DTED resolution, only 1 and 3 arcsec formats" << endl;
-        cout << " are supported!" << endl;
+        std::cout << "Unknown DTED resolution, only 1 and 3 arcsec formats" << std::endl;
+        std::cout << " are supported!" << std::endl;
         return false;
     }
     if (little_endian) {
-	    cout << "Little Endian: swapping input values" << endl;
+        std::cout << "Little Endian: swapping input values" << std::endl;
     }
 
-    //Skip headers 
-    gzseek(fd,3428,SEEK_SET); 
+    //Skip headers
+    gzseek(fd, 3428, SEEK_SET);
     unsigned short int latct, longct;
-    short int *var;
-    int dummy;  //to read column header
-    for ( int col = 0; col < size; ++col ) {
-	    dummy = 0;  // zero out all bytes
-	    longct = 0;
-	    latct = 0;
-	    gzread(fd,&dummy,1);   //sentinel
-	    if(dummy != 170) {
-		    cout << "Failed to find sentinel at col " << col << endl;
-		    return false;
-	    }
-	    gzread(fd,&dummy,3);   //block count
-	    gzread(fd,&longct,2);   //Longitude count
-	    gzread(fd,&latct,2);   //Latitude count
-            if ( little_endian ) {
-	        sgEndianSwap(&longct);
-	    }
-	    // cout << "Longitude count " << longct << endl;
-            for ( int row = 0; row < size; ++row ) {
-                var = &data[col][row];
-                if ( gzread ( fd, var, 2 ) != sizeof(short) ) {
+    short int* var;
+    int dummy; //to read column header
+    for (int col = 0; col < size; ++col) {
+        dummy = 0; // zero out all bytes
+        longct = 0;
+        latct = 0;
+        gzread(fd, &dummy, 1); //sentinel
+        if (dummy != 170) {
+            std::cout << "Failed to find sentinel at col " << col << std::endl;
+            return false;
+        }
+        gzread(fd, &dummy, 3);  //block count
+        gzread(fd, &longct, 2); //Longitude count
+        gzread(fd, &latct, 2);  //Latitude count
+        if (little_endian) {
+            sgEndianSwap(&longct);
+        }
+        // std::cout << "Longitude count " << longct << std::endl;
+        for (int row = 0; row < size; ++row) {
+            var = &data[col][row];
+            if (gzread(fd, var, 2) != sizeof(short)) {
                 return false;
-                }
-                if ( little_endian ) { 
-		    sgEndianSwap( (unsigned short int*)var); 
-	        }
             }
-	    gzread(fd,&dummy,4);   //Checksum
-	    // Check values are right
-	    if (col == 0) {
-		    cout << data[col][0] << endl;
-		    cout << data[col][1] << endl;
-		    cout << data[col][2] << endl;
-	    }
+            if (little_endian) {
+                sgEndianSwap((unsigned short int*)var);
+            }
+        }
+        gzread(fd, &dummy, 4); //Checksum
+        // Check values are right
+        if (col == 0) {
+            std::cout << data[col][0] << std::endl;
+            std::cout << data[col][1] << std::endl;
+            std::cout << data[col][2] << std::endl;
+        }
     }
 
     return true;

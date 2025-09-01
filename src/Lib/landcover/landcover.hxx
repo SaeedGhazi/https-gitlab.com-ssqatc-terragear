@@ -1,16 +1,13 @@
-// landcover.hxx - query the USGS worldwide 30 arcsec land-cover image file
-// Started 2000-10-25 by David Megginson, david@megginson.com
+// SPDX-FileComment: query the USGS worldwide 30 arcsec land-cover image file
+// SPDX-FileCopyrightText: 2000 David Megginson, david@megginson.com
+// SPDX-License-Identifier: GPL-2.0-or-later (public domain)
 
-// This program is in the Public Domain and comes with NO WARRANTY.
-// Use at your own risk.
-
-#ifndef __LANDCOVER_HXX
-#define __LANDCOVER_HXX 1
+#pragma once
 
 #include <simgear/compiler.h>
 
-#include <string>
 #include <fstream>
+#include <string>
 
 /**
  * Query class for the USGS worldwide 30 arcsec land-cover image.
@@ -57,23 +54,18 @@
  * @version 0.1
  */
 
-class LandCover {
-
+class LandCover
+{
 public:
+    explicit LandCover(const std::string& filename);
+    virtual ~LandCover();
 
-  explicit LandCover( const std::string &filename );
-  virtual ~LandCover ();
-
-  virtual int getValue (long x, long y) const;
-  virtual int getValue (double lon, double lat) const;
-  virtual const char *getDescUSGS (int value) const;
+    virtual int getValue(long x, long y) const;
+    virtual int getValue(double lon, double lat) const;
+    virtual const char* getDescUSGS(int value) const;
 
 private:
-  mutable std::ifstream * _input;
-  long WIDTH;
-  long HEIGHT;
+    mutable std::ifstream* _input;
+    long WIDTH;
+    long HEIGHT;
 };
-
-#endif // __LANDCOVER_HXX
-
-// end of landcover.hxx

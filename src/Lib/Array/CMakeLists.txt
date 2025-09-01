@@ -1,4 +1,6 @@
-# array library, and test_array app
+# SPDX-FileComment: array library, and test_array app SPDX-License-Identifier:
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 
 add_library(Array STATIC array.cxx array.hxx)
 

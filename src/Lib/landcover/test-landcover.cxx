@@ -1,7 +1,5 @@
-// test-landcover.cxx - simple test program for the LandCover class.
-
-// This program is in the Public Domain and comes with NO WARRANTY.
-// Use at your own risk.
+// SPDX-FileComment: simple test program for the LandCover class.
+// SPDX-License-Identifier: GPL-2.0-or-later (public domain)
 
 #include <simgear/compiler.h>
 
@@ -12,40 +10,32 @@
 
 #include "landcover.hxx"
 
-using std::cerr;
-using std::cout;
-using std::endl;
-using std::string;
 
-int
-main (int ac, const char * av[])
+int main(int ac, const char* av[])
 {
-  if (ac != 4) {
-    cerr << "Usage: " << av[0] << " <filename> <lon> <lat>" << endl;
-    return 1;
-  }
+    if (ac != 4) {
+        std::cerr << "Usage: " << av[0] << " <filename> <lon> <lat>" << std::endl;
+        return 1;
+    }
 
-  const char * filename = av[1];
-  double lon = atof(av[2]);
-  double lat = atof(av[3]);
+    const char* filename = av[1];
+    double lon = atof(av[2]);
+    double lat = atof(av[3]);
 
-  cout << "File: " << filename << endl;
-  cout << "Longitude: " << lon << endl;
-  cout << "Latitude: " << lat << endl;
+    std::cout << "File: " << filename << std::endl;
+    std::cout << "Longitude: " << lon << std::endl;
+    std::cout << "Latitude: " << lat << std::endl;
 
-  try {
+    try {
+        LandCover lu(filename);
 
-    LandCover lu(filename);
+        int value = lu.getValue(lon, lat);
+        std::cout << "Value is " << value
+                  << " \"" << lu.getDescUSGS(value) << '"' << std::endl;
+    } catch (const std::string& e) {
+        std::cerr << "Died with exception: " << e << std::endl;
+        return 1;
+    }
 
-    int value = lu.getValue(lon, lat);
-    cout << "Value is " << value 
-	 << " \"" << lu.getDescUSGS(value) << '"' << endl;
-  } catch (const string& e) {
-    cerr << "Died with exception: " << e << endl;
-    return 1;
-  }
-
-  return 0;
+    return 0;
 }
-
-// end of test-landcover.cxx
