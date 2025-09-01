@@ -39,6 +39,7 @@ OGRLayer* defaultLayer;
 OGRLayer* pointsLayer = NULL;
 LayerMap layerMap;
 
+
 bool endswith(const std::string& s, const std::string& suffix)
 {
     size_t slen, sufflen;
