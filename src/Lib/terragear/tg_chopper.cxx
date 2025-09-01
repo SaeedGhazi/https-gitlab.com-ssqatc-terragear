@@ -1,81 +1,83 @@
-#include <boost/interprocess/sync/scoped_lock.hpp>
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include <boost/interprocess/sync/named_mutex.hpp>
+#include <boost/interprocess/sync/scoped_lock.hpp>
 
 #include <simgear/debug/logstream.hxx>
-#include <simgear/structure/exception.hxx>
-#include <simgear/misc/sg_path.hxx>
 #include <simgear/io/lowlevel.hxx>
+#include <simgear/misc/sg_path.hxx>
+#include <simgear/structure/exception.hxx>
 
 #include "tg_chopper.hxx"
-#include "tg_shapefile.hxx"
 #include "tg_misc.hxx"
+#include "tg_shapefile.hxx"
 
-tgPolygon tgChopper::Clip( const tgPolygon& subject,
-                      const std::string& type, SGBucket& b )
+
+tgPolygon tgChopper::Clip(const tgPolygon& subject,
+                          const std::string& type, SGBucket& b)
 {
     tgPolygon base, result;
 
     // set up clipping tile : and remember to add the nodes!
-    base.AddNode( 0, b.get_corner( SG_BUCKET_SW ) );
-    base.AddNode( 0, b.get_corner( SG_BUCKET_SE ) );
-    base.AddNode( 0, b.get_corner( SG_BUCKET_NE ) );
-    base.AddNode( 0, b.get_corner( SG_BUCKET_NW ) );
+    base.AddNode(0, b.get_corner(SG_BUCKET_SW));
+    base.AddNode(0, b.get_corner(SG_BUCKET_SE));
+    base.AddNode(0, b.get_corner(SG_BUCKET_NE));
+    base.AddNode(0, b.get_corner(SG_BUCKET_NW));
 
-    result = tgPolygon::Intersect( subject, base );
-    if ( result.Contours() > 0 ) {
-
-        if ( subject.GetPreserve3D() ) {
-            result.InheritElevations( subject );
-            result.SetPreserve3D( true );
+    result = tgPolygon::Intersect(subject, base);
+    if (result.Contours() > 0) {
+        if (subject.GetPreserve3D()) {
+            result.InheritElevations(subject);
+            result.SetPreserve3D(true);
         }
-        result.SetTexParams( subject.GetTexParams() );
-        if ( subject.GetTexMethod() == TG_TEX_BY_GEODE ) {
+        result.SetTexParams(subject.GetTexParams());
+        if (subject.GetTexMethod() == TG_TEX_BY_GEODE) {
             // need to set center latitude for geodetic texturing
-            result.SetTexMethod( TG_TEX_BY_GEODE, b.get_center_lat() );
+            result.SetTexMethod(TG_TEX_BY_GEODE, b.get_center_lat());
         }
-        if ( subject.GetTexMethod() == TG_TEX_BY_HORIZ_REF ) {
+        if (subject.GetTexMethod() == TG_TEX_BY_HORIZ_REF) {
             // need to preserve reference point and coord
-            result.SetTexReference( subject.GetTexRefPt(), subject.GetRefTexCoord() );
+            result.SetTexReference(subject.GetTexRefPt(), subject.GetRefTexCoord());
         }
 
         result.SetFlag(type);
         if (!subject.IsClosed()) {
             result.SetOpen();
-          }
+        }
 
         lock.lock();
-        bp_map[b.gen_index()].push_back( result );
+        bp_map[b.gen_index()].push_back(result);
         lock.unlock();
     }
 
     return result;
 }
 
-// Pass in the center lat for clipping buckets from the row.  
-// We can't rely on sgBucketOffset, as rounding error sometimes causes it to look like there are 2 rows 
+// Pass in the center lat for clipping buckets from the row.
+// We can't rely on sgBucketOffset, as rounding error sometimes causes it to look like there are 2 rows
 // (the first being a sliver)
 // This leads to using that poly as the subject - which leads to having no usable polygon for this row.
-void tgChopper::ClipRow( const tgPolygon& subject, const double& center_lat, const std::string& type )
+void tgChopper::ClipRow(const tgPolygon& subject, const double& center_lat, const std::string& type)
 {
     tgRectangle bb = subject.GetBoundingBox();
-    SGBucket    b_min( bb.getMin() );
-    SGBucket    b_max( bb.getMax() );
-    int         dx, dy;
+    SGBucket b_min(bb.getMin());
+    SGBucket b_max(bb.getMax());
+    int dx, dy;
 
     sgBucketDiff(b_min, b_max, &dx, &dy);
-    SGBucket start = SGBucket(SGGeod::fromDeg( b_min.get_center_lon(), center_lat ));
+    SGBucket start = SGBucket(SGGeod::fromDeg(b_min.get_center_lon(), center_lat));
 
-    for ( int i = 0; i <= dx; ++i ) {
+    for (int i = 0; i <= dx; ++i) {
         SGBucket b_cur = start.sibling(i, 0);
-        Clip( subject, type, b_cur );
+        Clip(subject, type, b_cur);
     }
 }
 
 
-void tgChopper::Add( const tgPolygon& subject, const std::string& type )
+void tgChopper::Add(const tgPolygon& subject, const std::string& type)
 {
     // bail out immediately if polygon is empty
-    if ( subject.Contours() == 0 )
+    if (subject.Contours() == 0)
         return;
 
     tgRectangle bb = subject.GetBoundingBox();
@@ -83,69 +85,64 @@ void tgChopper::Add( const tgPolygon& subject, const std::string& type )
     // find buckets for min, and max points of convex hull.
     // note to self: self, you should think about checking for
     // polygons that span the date line
-    SGBucket b_min( bb.getMin() );
-    SGBucket b_max( bb.getMax() );
+    SGBucket b_min(bb.getMin());
+    SGBucket b_max(bb.getMax());
     SGBucket b_cur;
-    int      dx, dy;
+    int dx, dy;
 
     sgBucketDiff(b_min, b_max, &dx, &dy);
-    SG_LOG( SG_GENERAL, SG_DEBUG, "  y_min = " << bb.getMin().getLatitudeDeg() << " y_max = " << bb.getMax().getLatitudeDeg() << " dx = " <<  dx << "  dy = " << dy );
+    SG_LOG(SG_GENERAL, SG_DEBUG, "  y_min = " << bb.getMin().getLatitudeDeg() << " y_max = " << bb.getMax().getLatitudeDeg() << " dx = " << dx << "  dy = " << dy);
 
-    if ( (dx > 2880) || (dy > 1440) )
+    if ((dx > 2880) || (dy > 1440))
         throw sg_exception("something is really wrong in split_polygon()!!!!");
 
-    if ( dy == 0 )
-    {
+    if (dy == 0) {
         // We just have a single row - no need to intersect first
-        SG_LOG( SG_GENERAL, SG_DEBUG, "   UN_CLIPPED row -  center lat is " << b_min.get_center_lat() );
+        SG_LOG(SG_GENERAL, SG_DEBUG, "   UN_CLIPPED row -  center lat is " << b_min.get_center_lat());
 
-        ClipRow( subject, b_min.get_center_lat(), type );
-    }
-    else
-    {
+        ClipRow(subject, b_min.get_center_lat(), type);
+    } else {
         // Multiple rows - perform row intersection to reduce the number of bucket clips we need
         // since many shapes are narraw in some places, wide in others - bb will be at the widest part
-        SG_LOG( SG_GENERAL, SG_DEBUG, "subject spans tile rows: bb is from lat " << bb.getMin().getLatitudeDeg() << " to " << bb.getMax().getLatitudeDeg() << " dy is " << dy );
+        SG_LOG(SG_GENERAL, SG_DEBUG, "subject spans tile rows: bb is from lat " << bb.getMin().getLatitudeDeg() << " to " << bb.getMax().getLatitudeDeg() << " dy is " << dy);
 
-        for ( int row = 0; row <= dy; row++ )
-        {
+        for (int row = 0; row <= dy; row++) {
             // Generate a clip rectangle for the whole row
 
-            SGBucket  b_clip      = b_min.sibling(0, row);
-            
+            SGBucket b_clip = b_min.sibling(0, row);
+
             // add a small offset when generating the row.  clipper is having difficulty
             // with colinear horizontal lines...
-            double    clip_bottom = b_clip.get_center_lat() - 0.0630;
-            double    clip_top    = b_clip.get_center_lat() + 0.0630;
+            double clip_bottom = b_clip.get_center_lat() - 0.0630;
+            double clip_top = b_clip.get_center_lat() + 0.0630;
             tgPolygon clip_row, clipped;
 
-            SG_LOG( SG_GENERAL, SG_INFO, "   CLIPPED row " << row << " of " << dy << " - center lat is " << b_clip.get_center_lat() );
+            SG_LOG(SG_GENERAL, SG_INFO, "   CLIPPED row " << row << " of " << dy << " - center lat is " << b_clip.get_center_lat());
 
-            clip_row.AddNode( 0, SGGeod::fromDeg(-180.0, clip_bottom) );
-            clip_row.AddNode( 0, SGGeod::fromDeg( 180.0, clip_bottom) );
-            clip_row.AddNode( 0, SGGeod::fromDeg( 180.0, clip_top)    );
-            clip_row.AddNode( 0, SGGeod::fromDeg(-180.0, clip_top)    );
+            clip_row.AddNode(0, SGGeod::fromDeg(-180.0, clip_bottom));
+            clip_row.AddNode(0, SGGeod::fromDeg(180.0, clip_bottom));
+            clip_row.AddNode(0, SGGeod::fromDeg(180.0, clip_top));
+            clip_row.AddNode(0, SGGeod::fromDeg(-180.0, clip_top));
 
-            clipped = tgPolygon::Intersect( subject, clip_row );
-            if ( clipped.TotalNodes() > 0 ) {
-
-                if ( subject.GetPreserve3D() ) {
-                    clipped.InheritElevations( subject );
-                    clipped.SetPreserve3D( true );
+            clipped = tgPolygon::Intersect(subject, clip_row);
+            if (clipped.TotalNodes() > 0) {
+                if (subject.GetPreserve3D()) {
+                    clipped.InheritElevations(subject);
+                    clipped.SetPreserve3D(true);
                 }
-                clipped.SetTexParams( subject.GetTexParams() );
-                if ( subject.GetTexMethod() == TG_TEX_BY_GEODE ) {
+                clipped.SetTexParams(subject.GetTexParams());
+                if (subject.GetTexMethod() == TG_TEX_BY_GEODE) {
                     // need to set center latitude for geodetic texturing
-                    clipped.SetTexMethod( TG_TEX_BY_GEODE, b_clip.get_center_lat() );
+                    clipped.SetTexMethod(TG_TEX_BY_GEODE, b_clip.get_center_lat());
                 }
-                if ( subject.GetTexMethod() == TG_TEX_BY_HORIZ_REF ) {
+                if (subject.GetTexMethod() == TG_TEX_BY_HORIZ_REF) {
                     // need to preserve reference point and coord
-                  clipped.SetTexReference( subject.GetTexRefPt(), subject.GetRefTexCoord() );
+                    clipped.SetTexReference(subject.GetTexRefPt(), subject.GetRefTexCoord());
                 }
 
                 clipped.SetFlag(type);
 
-                ClipRow( clipped, b_clip.get_center_lat(), type );
+                ClipRow(clipped, b_clip.get_center_lat(), type);
             }
         }
     }

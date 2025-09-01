@@ -1,30 +1,30 @@
-#ifndef _TGACCUMULATOR_HXX
-#define _TGACCUMULATOR_HXX
+// SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "tg_polygon.hxx"
-#include "tg_contour.hxx"
+#pragma once
+
 #include "clipper.hpp"
+#include "tg_contour.hxx"
+#include "tg_polygon.hxx"
+
 
 class tgAccumulator
 {
 public:
-    explicit tgAccumulator( const std::string& d ) : debugstr(d) {}
-    
-    tgPolygon Diff( const tgContour& subject );
-    tgPolygon Diff( const tgPolygon& subject );
+    explicit tgAccumulator(const std::string& d) : debugstr(d) {}
 
-    void      Add( const tgContour& subject );
-    void      Add( const tgPolygon& subject );
+    tgPolygon Diff(const tgContour& subject);
+    tgPolygon Diff(const tgPolygon& subject);
 
-    void      ToShapefiles( const std::string& path, const std::string& layer, bool individual );
-    void      ToClipperfiles( const std::string& path, const std::string& layer_prefix, bool individual );
+    void Add(const tgContour& subject);
+    void Add(const tgPolygon& subject);
+
+    void ToShapefiles(const std::string& path, const std::string& layer, bool individual);
+    void ToClipperfiles(const std::string& path, const std::string& layer_prefix, bool individual);
 
 private:
-    typedef std::vector < ClipperLib::Paths > clipper_polygons_list;
+    typedef std::vector<ClipperLib::Paths> clipper_polygons_list;
 
-    clipper_polygons_list   accum;
-    UniqueSGGeodSet         nodes;
-    std::string             debugstr;
+    clipper_polygons_list accum;
+    UniqueSGGeodSet nodes;
+    std::string debugstr;
 };
-
-#endif // _TGACCUMULATOR_HXX

@@ -1,5 +1,6 @@
-#ifndef _TG_UNIQUE_SGGEOD_HXX
-#define _TG_UNIQUE_SGGEOD_HXX
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
 
 #include <boost/unordered_set.hpp>
 #include <simgear/math/SGMisc.hxx>
@@ -19,42 +20,43 @@
 
 #ifdef _MSC_VER
 #pragma warning(push)
-#pragma warning(disable: 4309)
+#pragma warning(disable : 4309)
 #endif
 
 #define PROXIMITY_MULTIPLIER (100000)
-#define PROXIMITY_EPSILON    ((double) 1 / (double)( PROXIMITY_MULTIPLIER * 10 ) )
+#define PROXIMITY_EPSILON ((double)1 / (double)(PROXIMITY_MULTIPLIER * 10))
 
-class SGGeodIndex {
+
+class SGGeodIndex
+{
 public:
-    explicit SGGeodIndex( SGGeod g ) :
-        geod(g)
+    explicit SGGeodIndex(SGGeod g) : geod(g)
     {
         std::size_t FNV_prime;
         std::size_t offset_basis;
 
-        switch( sizeof( std::size_t ) ) {
-            case 4: // 32 bit system
-            default:
-                FNV_prime =    16777619ULL;
-                offset_basis = 2166136261ULL;
-                break;
+        switch (sizeof(std::size_t)) {
+        case 4: // 32 bit system
+        default:
+            FNV_prime = 16777619ULL;
+            offset_basis = 2166136261ULL;
+            break;
 
-            case 8: // 64 bit system
-                FNV_prime =    1099511628211ULL;
-                offset_basis = 14695981039346656037ULL;
-                break;
+        case 8: // 64 bit system
+            FNV_prime = 1099511628211ULL;
+            offset_basis = 14695981039346656037ULL;
+            break;
         }
 
         hash = (std::size_t)offset_basis;
 
         /* only hash lon, lat - we want to detect dups in 2d only */
         unsigned long long raw_pt[2];
-        raw_pt[0] = (unsigned long long)( SGMisc<double>::round(geod.getLongitudeDeg() * PROXIMITY_MULTIPLIER) );
-        raw_pt[1] = (unsigned long long)( SGMisc<double>::round(geod.getLatitudeDeg() * PROXIMITY_MULTIPLIER) );
+        raw_pt[0] = (unsigned long long)(SGMisc<double>::round(geod.getLongitudeDeg() * PROXIMITY_MULTIPLIER));
+        raw_pt[1] = (unsigned long long)(SGMisc<double>::round(geod.getLatitudeDeg() * PROXIMITY_MULTIPLIER));
 
         unsigned char* it = (unsigned char*)raw_pt;
-        for ( unsigned i=0; i<sizeof( raw_pt ); i++ ) {
+        for (unsigned i = 0; i < sizeof(raw_pt); i++) {
             hash = hash ^ *it++;
             hash = hash * FNV_prime;
         }
@@ -62,16 +64,16 @@ public:
         // SG_LOG(SG_GENERAL, SG_ALERT, " GetHash x: " << raw_pt[0] << " y: " << raw_pt[1] << " = " << hash );
     }
 
-    inline void         SetOrderedIndex( unsigned int i ) { ordered_index = i; }
-    inline unsigned int GetOrderedIndex( void ) const     { return ordered_index; }
-    inline std::size_t  GetHash( void ) const             { return hash; }
+    inline void SetOrderedIndex(unsigned int i) { ordered_index = i; }
+    inline unsigned int GetOrderedIndex(void) const { return ordered_index; }
+    inline std::size_t GetHash(void) const { return hash; }
 
-    friend bool operator == (const SGGeodIndex& a, const SGGeodIndex& b);
-    friend std::ostream& operator<< ( std::ostream&, const SGGeodIndex& );
+    friend bool operator==(const SGGeodIndex& a, const SGGeodIndex& b);
+    friend std::ostream& operator<<(std::ostream&, const SGGeodIndex&);
 
 private:
-    SGGeod       geod;
-    std::size_t  hash;
+    SGGeod geod;
+    std::size_t hash;
     unsigned int ordered_index;
 };
 
@@ -79,14 +81,15 @@ private:
 #pragma warning(pop)
 #endif
 
-inline bool operator == (const SGGeodIndex& a, const SGGeodIndex& b) {
-    return (( fabs(a.geod.getLongitudeDeg() - b.geod.getLongitudeDeg()) < PROXIMITY_EPSILON ) &&
-            ( fabs(a.geod.getLatitudeDeg()  - b.geod.getLatitudeDeg()) < PROXIMITY_EPSILON ));
+inline bool operator==(const SGGeodIndex& a, const SGGeodIndex& b)
+{
+    return ((fabs(a.geod.getLongitudeDeg() - b.geod.getLongitudeDeg()) < PROXIMITY_EPSILON) &&
+            (fabs(a.geod.getLatitudeDeg() - b.geod.getLatitudeDeg()) < PROXIMITY_EPSILON));
 }
 
-struct SGGeodIndexHash
-{
-    std::size_t operator()(SGGeodIndex const& gi) const {
+struct SGGeodIndexHash {
+    std::size_t operator()(SGGeodIndex const& gi) const
+    {
         return gi.GetHash();
     }
 };
@@ -95,18 +98,20 @@ typedef boost::unordered_set<SGGeodIndex, SGGeodIndexHash> unique_geod_set;
 typedef unique_geod_set::iterator unique_geod_set_iterator;
 typedef unique_geod_set::const_iterator const_unique_geod_set_iterator;
 
-class UniqueSGGeodSet {
+class UniqueSGGeodSet
+{
 public:
     UniqueSGGeodSet() {}
 
-    unsigned int add( const SGGeod& g ) {
+    unsigned int add(const SGGeod& g)
+    {
         unique_geod_set_iterator it;
-        SGGeodIndex lookup( g );
+        SGGeodIndex lookup(g);
 
-        it = index_list.find( lookup );
-        if ( it == index_list.end() ) {
-            lookup.SetOrderedIndex( geod_list.size() );
-            index_list.insert( lookup );
+        it = index_list.find(lookup);
+        if (it == index_list.end()) {
+            lookup.SetOrderedIndex(geod_list.size());
+            index_list.insert(lookup);
 
             geod_list.push_back(g);
         } else {
@@ -116,37 +121,39 @@ public:
         return lookup.GetOrderedIndex();
     }
 
-    int find( const SGGeod& g ) const {
+    int find(const SGGeod& g) const
+    {
         unique_geod_set_iterator it;
-        SGGeodIndex lookup( g );
+        SGGeodIndex lookup(g);
         int index = -1;
 
-        it = index_list.find( lookup );
-        if ( it != index_list.end() ) {
+        it = index_list.find(lookup);
+        if (it != index_list.end()) {
             index = it->GetOrderedIndex();
         }
 
         return index;
     }
 
-    SGGeod const& operator[]( int index ) const {
+    SGGeod const& operator[](int index) const
+    {
         return geod_list[index];
     }
 
-    SGGeod& operator[]( int index ) {
+    SGGeod& operator[](int index)
+    {
         return geod_list[index];
     }
 
-    size_t size( void ) const {
+    size_t size(void) const
+    {
         return geod_list.size();
     }
 
-    std::vector<SGGeod>& get_list( void ) { return geod_list; }
+    std::vector<SGGeod>& get_list(void) { return geod_list; }
     void get_node_list();
 
 private:
-    unique_geod_set         index_list;
-    std::vector<SGGeod>     geod_list;
+    unique_geod_set index_list;
+    std::vector<SGGeod> geod_list;
 };
-
-#endif /* _TG_UNIQUE_SGGEOD_HXX */

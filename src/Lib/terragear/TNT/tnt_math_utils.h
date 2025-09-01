@@ -1,14 +1,12 @@
-#ifndef MATH_UTILS_H
-#define MATH_UTILS_H
+// SPDX-License-Identifier: GPL-2.0-or-later
 
+#pragma once
 
 /* needed for abs(), sqrt() below */
 #include <cmath>
 
 
-
-namespace TNT
-{
+namespace TNT {
 
 /**
 	@returns hypotenuse of real (non-complex) scalars a and b by 
@@ -17,20 +15,13 @@ namespace TNT
 	sqrt(a*a + b*b).
 */
 template <class Real>
-Real hypot(const Real &a, const Real &b)
+Real hypot(const Real& a, const Real& b)
 {
-	
-	if (a== 0)
-		return fabs(b);
-	else
-	{
-		Real c = b/a;
-		return fabs(a) * sqrt(1 + c*c);
-	}
+    if (a == 0)
+        return fabs(b);
+    else {
+        Real c = b / a;
+        return fabs(a) * sqrt(1 + c * c);
+    }
 }
-} /* TNT namespace */
-
-
-
-#endif
-/* MATH_UTILS_H */
+} // namespace TNT
