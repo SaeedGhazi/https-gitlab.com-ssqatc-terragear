@@ -1,11 +1,13 @@
-#ifndef VEC2_INCLUDED // -*- C++ -*-
-#define VEC2_INCLUDED
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
 
 #include <iostream>
 
 namespace Terra {
 
-class Vec2 {
+class Vec2
+{
 protected:
     real elt[2];
 
@@ -13,14 +15,22 @@ protected:
 
 public:
     // Standard constructors
-    Vec2(real x=0, real y=0) { elt[0]=x; elt[1]=y; }
+    Vec2(real x = 0, real y = 0)
+    {
+        elt[0] = x;
+        elt[1] = y;
+    }
     Vec2(const Vec2& v) { copy(v); }
-    Vec2(const real *v) { elt[0]=v[0]; elt[1]=v[1]; }
+    Vec2(const real* v)
+    {
+        elt[0] = v[0];
+        elt[1] = v[1];
+    }
 
     // Access methods
-    real& operator()(int i)             { return elt[i]; }
+    real& operator()(int i) { return elt[i]; }
     const real& operator()(int i) const { return elt[i]; }
-    real& operator[](int i)             { return elt[i]; }
+    real& operator[](int i) { return elt[i]; }
     const real& operator[](int i) const { return elt[i]; }
 
     // Assignment methods
@@ -52,14 +62,15 @@ public:
 
     inline int operator==(const Vec2& v) const
     {
-	return (*this - v).norm2() < EPS2;
+        return (*this - v).norm2() < EPS2;
     }
 };
 
 
 inline void Vec2::copy(const Vec2& v)
 {
-    elt[0]=v.elt[0]; elt[1]=v.elt[1];
+    elt[0] = v.elt[0];
+    elt[1] = v.elt[1];
 }
 
 inline Vec2& Vec2::operator=(const Vec2& v)
@@ -100,13 +111,13 @@ inline Vec2& Vec2::operator/=(real s)
 
 inline Vec2 Vec2::operator+(const Vec2& v) const
 {
-    Vec2 w(elt[0]+v[0], elt[1]+v[1]);
+    Vec2 w(elt[0] + v[0], elt[1] + v[1]);
     return w;
 }
 
 inline Vec2 Vec2::operator-(const Vec2& v) const
 {
-    Vec2 w(elt[0]-v[0], elt[1]-v[1]);
+    Vec2 w(elt[0] - v[0], elt[1] - v[1]);
     return w;
 }
 
@@ -117,19 +128,19 @@ inline Vec2 Vec2::operator-() const
 
 inline Vec2 Vec2::operator*(real s) const
 {
-    Vec2 w(elt[0]*s, elt[1]*s);
+    Vec2 w(elt[0] * s, elt[1] * s);
     return w;
 }
 
 inline Vec2 Vec2::operator/(real s) const
 {
-    Vec2 w(elt[0]/s, elt[1]/s);
+    Vec2 w(elt[0] / s, elt[1] / s);
     return w;
 }
 
 inline real Vec2::operator*(const Vec2& v) const
 {
-    return elt[0]*v[0] + elt[1]*v[1];
+    return elt[0] * v[0] + elt[1] * v[1];
 }
 
 inline real Vec2::length()
@@ -139,19 +150,19 @@ inline real Vec2::length()
 
 inline real Vec2::norm()
 {
-    return sqrt(elt[0]*elt[0] + elt[1]*elt[1]);
+    return sqrt(elt[0] * elt[0] + elt[1] * elt[1]);
 }
 
 inline real Vec2::norm2()
 {
-    return elt[0]*elt[0] + elt[1]*elt[1];
+    return elt[0] * elt[0] + elt[1] * elt[1];
 }
 
 inline real Vec2::unitize()
 {
-    real l=norm();
-    if( l!=1.0 )
-	(*this)/=l;
+    real l = norm();
+    if (l != 1.0)
+        (*this) /= l;
     return l;
 }
 
@@ -167,5 +178,3 @@ inline std::istream& operator>>(std::istream& in, Vec2& v)
 }
 
 }; // namespace Terra
-
-#endif

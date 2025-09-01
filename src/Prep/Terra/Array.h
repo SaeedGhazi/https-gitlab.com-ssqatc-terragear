@@ -1,5 +1,6 @@
-#ifndef ARRAY_INCLUDED // -*- C++ -*-
-#define ARRAY_INCLUDED
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
 
 #include <string.h>
 
@@ -9,19 +10,25 @@
 // Taken from gfxTools.h 1.2
 
 #ifndef MAX
-#define MAX(a,b) (((a)>(b))?(a):(b))
-#define MIN(a,b) (((a)>(b))?(b):(a))
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+#define MIN(a, b) (((a) > (b)) ? (b) : (a))
 #endif
 
 namespace Terra {
 
-template<class T>
-class array {
+template <class T>
+class array
+{
 protected:
-    T *data;
+    T* data;
     int len;
+
 public:
-    array() { data=NULL; len=0; }
+    array()
+    {
+        data = NULL;
+        len = 0;
+    }
     array(int l) { init(l); }
     ~array() { free(); }
 
@@ -37,92 +44,94 @@ public:
     inline int maxLength() { return len; }
 };
 
-template<class T>
+template <class T>
 inline void array<T>::init(int l)
 {
     data = new T[l];
     len = l;
 }
 
-template<class T>
+template <class T>
 inline void array<T>::free()
 {
-    if( data )
-    {
+    if (data) {
         delete[] data;
         data = NULL;
     }
 }
 
-template<class T>
+template <class T>
 inline T& array<T>::ref(int i)
 {
 #ifdef SAFETY
-    assert( data );
-    assert( i>=0 && i<len );
+    assert(data);
+    assert(i >= 0 && i < len);
 #endif
     return data[i];
 }
 
-template<class T>
+template <class T>
 inline void array<T>::resize(int l)
 {
-    T *old = data;
+    T* old = data;
     data = new T[l];
-    data = (T *)memcpy(data,old,MIN(len,l)*sizeof(T));
+    data = (T*)memcpy(data, old, MIN(len, l) * sizeof(T));
     len = l;
     delete[] old;
 }
 
 
-template<class T>
-class array2 {
+template <class T>
+class array2
+{
 protected:
-    T *data;
+    T* data;
     int w, h;
+
 public:
-    array2() { data=NULL; w=h=0; }
-    array2(int w, int h) { init(w,h); }
+    array2()
+    {
+        data = NULL;
+        w = h = 0;
+    }
+    array2(int w, int h) { init(w, h); }
     ~array2() { free(); }
 
     inline void init(int w, int h);
     inline void free();
 
     inline T& ref(int i, int j);
-    inline T& operator()(int i,int j) { return ref(i,j); }
+    inline T& operator()(int i, int j) { return ref(i, j); }
     inline int width() { return w; }
     inline int height() { return h; }
 };
 
-template<class T>
-inline void array2<T>::init(int width,int height)
+template <class T>
+inline void array2<T>::init(int width, int height)
 {
     w = width;
     h = height;
-    data = new T[w*h];
+    data = new T[w * h];
 }
 
-template<class T>
+template <class T>
 inline void array2<T>::free()
 {
-    if( data )
-    {
+    if (data) {
         delete[] data;
         data = NULL;
     }
 }
 
-template<class T>
+template <class T>
 inline T& array2<T>::ref(int i, int j)
 {
 #ifdef SAFETY
-    assert( data );
-    assert( i>=0 && i<w );
-    assert( j>=0 && j<h );
+    assert(data);
+    assert(i >= 0 && i < w);
+    assert(j >= 0 && j < h);
 #endif
-    return data[j*w + i];
+    return data[j * w + i];
 }
 
 }; // namespace Terra
-
-#endif

@@ -1,5 +1,6 @@
-#ifndef MASK_INCLUDED // -*- C++ -*-
-#define MASK_INCLUDED
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
 
 #include <simgear/compiler.h>
 
@@ -9,12 +10,14 @@ namespace Terra {
 
 class ImportMask
 {
-
 public:
     int width, height;
 
-    ImportMask() { width=0; height=0; }
-
+    ImportMask()
+    {
+        width = 0;
+        height = 0;
+    }
 
     virtual real apply(int /*x*/, int /*y*/, real val) { return val; }
 };
@@ -22,13 +25,13 @@ public:
 
 class RealMask : public ImportMask
 {
-    real *data;
+    real* data;
 
 public:
     RealMask(int width, int height);
 
     inline real& ref(int x, int y);
-    real apply(int x, int y, real val) { return ref(x,y) * val; }
+    real apply(int x, int y, real val) { return ref(x, y) * val; }
 };
 
 
@@ -36,20 +39,21 @@ inline RealMask::RealMask(int w, int h)
 {
     width = w;
     height = h;
-    data = (real *)calloc(w*h, sizeof(real));
+    data = (real*)calloc(w * h, sizeof(real));
 }
 
 inline real& RealMask::ref(int i, int j)
 {
 #ifdef SAFETY
-	assert(i>=0); assert(j>=0); assert(i<width); assert(j<height);
+    assert(i >= 0);
+    assert(j >= 0);
+    assert(i < width);
+    assert(j < height);
 #endif
 
-	return data[j*width + i];
+    return data[j * width + i];
 }
 
-extern RealMask *readMask(std::istream&);
+extern RealMask* readMask(std::istream&);
 
 }; // namespace Terra
-
-#endif

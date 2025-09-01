@@ -1,10 +1,12 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include <GL/glut.h>
 
-#include "terra.h"
 #include "gui.h"
+#include "terra.h"
 
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     glutInit(&argc, argv);
     Terra::process_cmdline(argc, argv);

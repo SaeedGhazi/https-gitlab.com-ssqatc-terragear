@@ -1,9 +1,10 @@
-#ifndef GREEDYINSERT_INCLUDED // -*- C++ -*-
-#define GREEDYINSERT_INCLUDED
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
 
 #include "Heap.h"
-#include "Subdivision.h"
 #include "Map.h"
+#include "Subdivision.h"
 
 namespace Terra {
 
@@ -15,23 +16,30 @@ class TrackedTriangle : public Triangle
 
 
 public:
-    TrackedTriangle(Edge *e, int t=NOT_IN_HEAP)
-	: Triangle(e, t)
+    TrackedTriangle(Edge* e, int t = NOT_IN_HEAP)
+        : Triangle(e, t)
     {
     }
 
     void update(Subdivision&);
 
 
-    void setCandidate(int x,int y, real) { sx=x; sy=y; }
-    void getCandidate(int *x, int *y) { *x=sx; *y=sy; }
+    void setCandidate(int x, int y, real)
+    {
+        sx = x;
+        sy = y;
+    }
+    void getCandidate(int* x, int* y)
+    {
+        *x = sx;
+        *y = sy;
+    }
 };
 
 
 class Candidate
 {
 public:
-
     int x, y;
     real import;
 
@@ -39,40 +47,38 @@ public:
 
     void consider(int sx, int sy, real i)
     {
-	if( i > import )
-	{
-	    x = sx;
-	    y = sy;
-	    import = i;
-	}
+        if (i > import) {
+            x = sx;
+            y = sy;
+            import = i;
+        }
     }
 };
 
 
 class GreedySubdivision : public Subdivision
 {
-    Heap *heap;
+    Heap* heap;
     unsigned int count;
 
 protected:
+    Map* H;
 
-    Map *H;
-
-    Triangle *allocFace(Edge *e);
+    Triangle* allocFace(Edge* e);
 
     void compute_plane(Plane&, Triangle&, Map&);
 
     void scan_triangle_line(Plane& plane,
-			    int y, real x1, real x2,
-			    Candidate& candidate);
+                            int y, real x1, real x2,
+                            Candidate& candidate);
 
 public:
-    GreedySubdivision(Map *map);
+    GreedySubdivision(Map* map);
     virtual ~GreedySubdivision();
 
     array2<char> is_used;
 
-    Edge *select(int sx, int sy, Triangle *t=NULL);
+    Edge* select(int sx, int sy, Triangle* t = NULL);
 
     Map& getData() { return *H; }
 
@@ -82,16 +88,14 @@ public:
     unsigned int pointCount() { return count; }
     real maxError();
     real rmsError();
-    real eval(int x,int y);
+    real eval(int x, int y);
 };
 
 //
 // These are the possible values of is_used(x,y):
-#define DATA_POINT_UNUSED  0
-#define DATA_POINT_USED    1
+#define DATA_POINT_UNUSED 0
+#define DATA_POINT_USED 1
 #define DATA_POINT_IGNORED 2
 #define DATA_VALUE_UNKNOWN 3
 
 }; // namespace Terra
-
-#endif

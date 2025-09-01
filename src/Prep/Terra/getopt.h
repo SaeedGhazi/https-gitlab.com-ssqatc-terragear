@@ -18,12 +18,10 @@
    This file was modified slightly by Ian Lance Taylor, November 1992,
    for Taylor UUCP, and again in June, 1995.  */
 
-#ifndef _GETOPT_H
-#define _GETOPT_H 1
+#pragma once
 
-#ifdef	__cplusplus
-extern "C"
-{
+#ifdef __cplusplus
+extern "C" {
 #endif
 
 /* Ian Lance Taylor <ian@airs.com> added the following defines for
@@ -40,7 +38,7 @@ extern "C"
    Also, when `ordering' is RETURN_IN_ORDER,
    each non-option ARGV-element is returned here.  */
 
-  extern char *optarg;
+extern char* optarg;
 
 /* Index in ARGV of the next element to be scanned.
    This is used for communication to and from the caller
@@ -54,13 +52,13 @@ extern "C"
    Otherwise, `optind' communicates from one call to the next
    how much of ARGV has been scanned so far.  */
 
-  extern int optind;
+extern int optind;
 
 /* Callers store zero here to inhibit the error message `getopt' prints
    for unrecognized options.  */
 
-  extern int opterr;
-  extern int optopt;
+extern int opterr;
+extern int optopt;
 
 /* Describe the long-named options requested by the application.
    The LONG_OPTIONS argument to getopt_long or getopt_long_only is a vector
@@ -83,40 +81,33 @@ extern "C"
    one).  For long options that have a zero `flag' field, `getopt'
    returns the contents of the `val' field.  */
 
-  struct option
-  {
-    const char *name;
+struct option {
+    const char* name;
     /* has_arg can't be an enum because some compilers complain about type
      * mismatches in all the code that assumes it is an int.  */
     int has_arg;
-    int *flag;
+    int* flag;
     int val;
-  };
+};
 
 /* Names for the values of the `has_arg' field of `struct option'.  */
 
-  enum _argtype
-  {
+enum _argtype {
     no_argument,
     required_argument,
     optional_argument
-  };
+};
 
-  extern int getopt (int argc, char *const *argv, const char *shortopts);
-  extern int getopt_long
-    (int argc, char *const *argv, const char *shortopts,
-       const struct option * longopts, int *longind);
-  extern int getopt_long_only
-    (int argc, char *const *argv, const char *shortopts,
-       const struct option * longopts, int *longind);
+extern int getopt(int argc, char* const* argv, const char* shortopts);
+extern int getopt_long(int argc, char* const* argv, const char* shortopts,
+                       const struct option* longopts, int* longind);
+extern int getopt_long_only(int argc, char* const* argv, const char* shortopts,
+                            const struct option* longopts, int* longind);
 
 /* Internal only.  Users should not call this directly.  */
-  extern int _getopt_internal
-    (int argc, char *const *argv, const char *shortopts,
-       const struct option * longopts, int *longind, int long_only);
+extern int _getopt_internal(int argc, char* const* argv, const char* shortopts,
+                            const struct option* longopts, int* longind, int long_only);
 
-#ifdef	__cplusplus
+#ifdef __cplusplus
 }
 #endif
-
-#endif                          /* _GETOPT_H */

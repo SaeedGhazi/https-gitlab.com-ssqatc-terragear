@@ -12,7 +12,7 @@ http://graphics.cs.uiuc.edu/~garland/dist/terra-0.7.tar.gz
 This should run *considerably* faster.
  < order(s) of magnitude + >
 
-This speedup is due a sosphisticated 'search space' cacheing scheme 
+This speedup is due a sophisticated 'search space' caching scheme 
 in Terra so that the entire point set does not have to be searched per 
 iteration
 

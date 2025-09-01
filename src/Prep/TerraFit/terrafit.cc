@@ -43,6 +43,7 @@ using std::istream;
 
 SGLockedQueue<SGPath> global_workQueue;
 
+
 /*
  * Benchmark: Processing 800 individual buckets:
  * terrafit.cc: 52s 48s 48s

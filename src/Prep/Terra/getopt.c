@@ -49,8 +49,8 @@
    they can distinguish the relative order of options and other arguments.  */
 
 #include "getopt.h"
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 /* For communication from `getopt' to the caller.
@@ -59,7 +59,7 @@
    Also, when `ordering' is RETURN_IN_ORDER,
    each non-option ARGV-element is returned here.  */
 
-char *optarg = 0;
+char* optarg = 0;
 
 /* Index in ARGV of the next element to be scanned.
    This is used for communication to and from the caller
@@ -82,7 +82,7 @@ int optind = 0;
    If this is zero, or a null string, it means resume the scan
    by advancing to the next ARGV-element.  */
 
-static char *nextchar;
+static char* nextchar;
 
 /* Callers store zero here to inhibit the error message
    for unrecognized options.  */
@@ -119,14 +119,14 @@ int optopt = '?';
    of the value of `ordering'.  In the case of RETURN_IN_ORDER, only
    `--' can cause `getopt' to return EOF with `optind' != ARGC.  */
 
-static enum
-{
-  REQUIRE_ORDER, PERMUTE, RETURN_IN_ORDER
-}
-ordering;
+static enum {
+    REQUIRE_ORDER,
+    PERMUTE,
+    RETURN_IN_ORDER
+} ordering;
 
-#define	my_index	strchr
-#define	my_bcopy(src, dst, n)	memcpy ((dst), (src), (n))
+#define my_index strchr
+#define my_bcopy(src, dst, n) memcpy((dst), (src), (n))
 
 /* Handle permutation of arguments.  */
 
@@ -146,29 +146,28 @@ static int last_nonopt;
    `first_nonopt' and `last_nonopt' are relocated so that they describe
    the new indices of the non-options in ARGV after they are moved.  */
 
-static void exchange(argv)
-     char **argv;
+static void exchange(argv) char** argv;
 {
-  size_t nonopts_size = (last_nonopt - first_nonopt) * sizeof(char *);
-  char **temp = (char **) malloc(nonopts_size);
+    size_t nonopts_size = (last_nonopt - first_nonopt) * sizeof(char*);
+    char** temp = (char**)malloc(nonopts_size);
 
-  if (temp == NULL)
-    abort();
+    if (temp == NULL)
+        abort();
 
-  /* Interchange the two blocks of data in ARGV.  */
+    /* Interchange the two blocks of data in ARGV.  */
 
-  my_bcopy((char *) &argv[first_nonopt], (char *) temp, nonopts_size);
-  my_bcopy((char *) &argv[last_nonopt], (char *) &argv[first_nonopt],
-           (optind - last_nonopt) * sizeof(char *));
-  my_bcopy((char *) temp, (char *) &argv[first_nonopt + optind - last_nonopt],
-           nonopts_size);
+    my_bcopy((char*)&argv[first_nonopt], (char*)temp, nonopts_size);
+    my_bcopy((char*)&argv[last_nonopt], (char*)&argv[first_nonopt],
+             (optind - last_nonopt) * sizeof(char*));
+    my_bcopy((char*)temp, (char*)&argv[first_nonopt + optind - last_nonopt],
+             nonopts_size);
 
-  free(temp);
+    free(temp);
 
-  /* Update records for the slots the non-options now occupy.  */
+    /* Update records for the slots the non-options now occupy.  */
 
-  first_nonopt += (optind - last_nonopt);
-  last_nonopt = optind;
+    first_nonopt += (optind - last_nonopt);
+    last_nonopt = optind;
 }
 
 /* Scan elements of ARGV (whose length is ARGC) for option characters
@@ -228,321 +227,278 @@ static void exchange(argv)
    long-named options.  */
 
 int _getopt_internal(argc, argv, optstring, longopts, longind, long_only)
-     int argc;
-     char *const *argv;
-     const char *optstring;
-     const struct option *longopts;
-     int *longind;
-     int long_only;
+int argc;
+char* const* argv;
+const char* optstring;
+const struct option* longopts;
+int* longind;
+int long_only;
 {
-  int option_index;
+    int option_index;
 
-  optarg = 0;
+    optarg = 0;
 
-  /* Initialize the internal data when the first call is made. Start
+    /* Initialize the internal data when the first call is made. Start
    * processing options with ARGV-element 1 (since ARGV-element 0 is the
    * program name); the sequence of previously skipped non-option
    * ARGV-elements is empty.  */
 
-  if (optind == 0)
-  {
-    first_nonopt = last_nonopt = optind = 1;
+    if (optind == 0) {
+        first_nonopt = last_nonopt = optind = 1;
 
-    nextchar = NULL;
+        nextchar = NULL;
 
-    /* Determine how to handle the ordering of options and nonoptions.  */
+        /* Determine how to handle the ordering of options and nonoptions.  */
 
-    if (optstring[0] == '-')
-    {
-      ordering = RETURN_IN_ORDER;
-      ++optstring;
+        if (optstring[0] == '-') {
+            ordering = RETURN_IN_ORDER;
+            ++optstring;
+        } else if (optstring[0] == '+') {
+            ordering = REQUIRE_ORDER;
+            ++optstring;
+        } else if (getenv("POSIXLY_CORRECT") != NULL)
+            ordering = REQUIRE_ORDER;
+        else
+            ordering = PERMUTE;
     }
-    else if (optstring[0] == '+')
-    {
-      ordering = REQUIRE_ORDER;
-      ++optstring;
-    }
-    else if (getenv("POSIXLY_CORRECT") != NULL)
-      ordering = REQUIRE_ORDER;
-    else
-      ordering = PERMUTE;
-  }
 
-  if (nextchar == NULL || *nextchar == '\0')
-  {
-    if (ordering == PERMUTE)
-    {
-      /* If we have just processed some options following some non-options,
+    if (nextchar == NULL || *nextchar == '\0') {
+        if (ordering == PERMUTE) {
+            /* If we have just processed some options following some non-options,
        * exchange them so that the options come first.  */
 
-      if (first_nonopt != last_nonopt && last_nonopt != optind)
-        exchange((char **) argv);
-      else if (last_nonopt != optind)
-        first_nonopt = optind;
+            if (first_nonopt != last_nonopt && last_nonopt != optind)
+                exchange((char**)argv);
+            else if (last_nonopt != optind)
+                first_nonopt = optind;
 
-      /* Now skip any additional non-options and extend the range of
+            /* Now skip any additional non-options and extend the range of
        * non-options previously skipped.  */
 
-      while (optind < argc
-             && (argv[optind][0] != '-' || argv[optind][1] == '\0')
+            while (optind < argc && (argv[optind][0] != '-' || argv[optind][1] == '\0')
 #ifdef GETOPT_COMPAT
-             && (longopts == NULL || argv[optind][0] != '+'
-                 || argv[optind][1] == '\0')
+                   && (longopts == NULL || argv[optind][0] != '+' || argv[optind][1] == '\0')
 #endif /* GETOPT_COMPAT */
-        )
-        optind++;
-      last_nonopt = optind;
-    }
+            )
+                optind++;
+            last_nonopt = optind;
+        }
 
-    /* Special ARGV-element `--' means premature end of options. Skip it like 
+        /* Special ARGV-element `--' means premature end of options. Skip it like 
      * a null option, then exchange with previous non-options as if it were
      * an option, then skip everything else like a non-option.  */
 
-    if (optind != argc && !strcmp(argv[optind], "--"))
-    {
-      optind++;
+        if (optind != argc && !strcmp(argv[optind], "--")) {
+            optind++;
 
-      if (first_nonopt != last_nonopt && last_nonopt != optind)
-        exchange((char **) argv);
-      else if (first_nonopt == last_nonopt)
-        first_nonopt = optind;
-      last_nonopt = argc;
+            if (first_nonopt != last_nonopt && last_nonopt != optind)
+                exchange((char**)argv);
+            else if (first_nonopt == last_nonopt)
+                first_nonopt = optind;
+            last_nonopt = argc;
 
-      optind = argc;
-    }
+            optind = argc;
+        }
 
-    /* If we have done all the ARGV-elements, stop the scan and back over any 
+        /* If we have done all the ARGV-elements, stop the scan and back over any 
      * non-options that we skipped and permuted.  */
 
-    if (optind == argc)
-    {
-      /* Set the next-arg-index to point at the non-options that we
+        if (optind == argc) {
+            /* Set the next-arg-index to point at the non-options that we
        * previously skipped, so the caller will digest them.  */
-      if (first_nonopt != last_nonopt)
-        optind = first_nonopt;
-      return EOF;
-    }
+            if (first_nonopt != last_nonopt)
+                optind = first_nonopt;
+            return EOF;
+        }
 
-    /* If we have come to a non-option and did not permute it, either stop
+        /* If we have come to a non-option and did not permute it, either stop
      * the scan or describe it to the caller and pass it by.  */
 
-    if ((argv[optind][0] != '-' || argv[optind][1] == '\0')
+        if ((argv[optind][0] != '-' || argv[optind][1] == '\0')
 #ifdef GETOPT_COMPAT
-        && (longopts == NULL || argv[optind][0] != '+'
-            || argv[optind][1] == '\0')
+            && (longopts == NULL || argv[optind][0] != '+' || argv[optind][1] == '\0')
 #endif /* GETOPT_COMPAT */
-      )
-    {
-      if (ordering == REQUIRE_ORDER)
-        return EOF;
-      optarg = argv[optind++];
-      return 1;
-    }
+        ) {
+            if (ordering == REQUIRE_ORDER)
+                return EOF;
+            optarg = argv[optind++];
+            return 1;
+        }
 
-    /* We have found another option-ARGV-element. Start decoding its
+        /* We have found another option-ARGV-element. Start decoding its
      * characters.  */
 
-    nextchar =
-      (argv[optind] + 1 + (longopts != NULL && argv[optind][1] == '-'));
-  }
+        nextchar =
+            (argv[optind] + 1 + (longopts != NULL && argv[optind][1] == '-'));
+    }
 
-  if (longopts != NULL
-      && ((argv[optind][0] == '-' && (argv[optind][1] == '-' || long_only))
+    if (longopts != NULL && ((argv[optind][0] == '-' && (argv[optind][1] == '-' || long_only))
 #ifdef GETOPT_COMPAT
-          || argv[optind][0] == '+'
+                             || argv[optind][0] == '+'
 #endif /* GETOPT_COMPAT */
-      ))
-  {
-    const struct option *p;
-    char *s = nextchar;
-    int exact = 0;
-    int ambig = 0;
-    const struct option *pfound = NULL;
-    int indfound = 0;
+                             )) {
+        const struct option* p;
+        char* s = nextchar;
+        int exact = 0;
+        int ambig = 0;
+        const struct option* pfound = NULL;
+        int indfound = 0;
 
-    while (*s && *s != '=')
-      s++;
+        while (*s && *s != '=')
+            s++;
 
-    /* Test all options for either exact match or abbreviated matches.  */
-    for (p = longopts, option_index = 0; p->name; p++, option_index++)
-      if (!strncmp(p->name, nextchar, (size_t) (s - nextchar)))
-      {
-        if (s - nextchar == strlen(p->name))
-        {
-          /* Exact match found.  */
-          pfound = p;
-          indfound = option_index;
-          exact = 1;
-          break;
+        /* Test all options for either exact match or abbreviated matches.  */
+        for (p = longopts, option_index = 0; p->name; p++, option_index++)
+            if (!strncmp(p->name, nextchar, (size_t)(s - nextchar))) {
+                if (s - nextchar == strlen(p->name)) {
+                    /* Exact match found.  */
+                    pfound = p;
+                    indfound = option_index;
+                    exact = 1;
+                    break;
+                } else if (pfound == NULL) {
+                    /* First nonexact match found.  */
+                    pfound = p;
+                    indfound = option_index;
+                } else
+                    /* Second nonexact match found.  */
+                    ambig = 1;
+            }
+
+        if (ambig && !exact) {
+            if (opterr)
+                fprintf(stderr, "%s: option `%s' is ambiguous\n", argv[0],
+                        argv[optind]);
+            nextchar += strlen(nextchar);
+            optind++;
+            return '?';
         }
-        else if (pfound == NULL)
-        {
-          /* First nonexact match found.  */
-          pfound = p;
-          indfound = option_index;
-        }
-        else
-          /* Second nonexact match found.  */
-          ambig = 1;
-      }
 
-    if (ambig && !exact)
-    {
-      if (opterr)
-        fprintf(stderr, "%s: option `%s' is ambiguous\n", argv[0],
-                argv[optind]);
-      nextchar += strlen(nextchar);
-      optind++;
-      return '?';
-    }
-
-    if (pfound != NULL)
-    {
-      option_index = indfound;
-      optind++;
-      if (*s)
-      {
-        /* Don't test has_arg with >, because some C compilers don't allow it 
+        if (pfound != NULL) {
+            option_index = indfound;
+            optind++;
+            if (*s) {
+                /* Don't test has_arg with >, because some C compilers don't allow it 
          * to be used on enums.  */
-        if (pfound->has_arg)
-          optarg = s + 1;
-        else
-        {
-          if (opterr)
-          {
-            if (argv[optind - 1][1] == '-')
-              /* --option */
-              fprintf(stderr, "%s: option `--%s' doesn't allow an argument\n",
-                      argv[0], pfound->name);
-            else
-              /* +option or -option */
-              fprintf(stderr, "%s: option `%c%s' doesn't allow an argument\n",
-                      argv[0], argv[optind - 1][0], pfound->name);
-          }
-          nextchar += strlen(nextchar);
-          return '?';
+                if (pfound->has_arg)
+                    optarg = s + 1;
+                else {
+                    if (opterr) {
+                        if (argv[optind - 1][1] == '-')
+                            /* --option */
+                            fprintf(stderr, "%s: option `--%s' doesn't allow an argument\n",
+                                    argv[0], pfound->name);
+                        else
+                            /* +option or -option */
+                            fprintf(stderr, "%s: option `%c%s' doesn't allow an argument\n",
+                                    argv[0], argv[optind - 1][0], pfound->name);
+                    }
+                    nextchar += strlen(nextchar);
+                    return '?';
+                }
+            } else if (pfound->has_arg == 1) {
+                if (optind < argc)
+                    optarg = argv[optind++];
+                else {
+                    if (opterr)
+                        fprintf(stderr, "%s: option `%s' requires an argument\n", argv[0],
+                                argv[optind - 1]);
+                    nextchar += strlen(nextchar);
+                    return '?';
+                }
+            }
+            nextchar += strlen(nextchar);
+            if (longind != NULL)
+                *longind = option_index;
+            if (pfound->flag) {
+                *(pfound->flag) = pfound->val;
+                return 0;
+            }
+            return pfound->val;
         }
-      }
-      else if (pfound->has_arg == 1)
-      {
-        if (optind < argc)
-          optarg = argv[optind++];
-        else
-        {
-          if (opterr)
-            fprintf(stderr, "%s: option `%s' requires an argument\n", argv[0],
-                    argv[optind - 1]);
-          nextchar += strlen(nextchar);
-          return '?';
-        }
-      }
-      nextchar += strlen(nextchar);
-      if (longind != NULL)
-        *longind = option_index;
-      if (pfound->flag)
-      {
-        *(pfound->flag) = pfound->val;
-        return 0;
-      }
-      return pfound->val;
-    }
-    /* Can't find it as a long option.  If this is not getopt_long_only, or
+        /* Can't find it as a long option.  If this is not getopt_long_only, or
      * the option starts with '--' or is not a valid short option, then it's
      * an error. Otherwise interpret it as a short option.  */
-    if (!long_only || argv[optind][1] == '-'
+        if (!long_only || argv[optind][1] == '-'
 #ifdef GETOPT_COMPAT
-        || argv[optind][0] == '+'
+            || argv[optind][0] == '+'
 #endif /* GETOPT_COMPAT */
-        || my_index(optstring, *nextchar) == NULL)
-    {
-      if (opterr)
-      {
-        if (argv[optind][1] == '-')
-          /* --option */
-          fprintf(stderr, "%s: unrecognized option `--%s'\n", argv[0],
-                  nextchar);
-        else
-          /* +option or -option */
-          fprintf(stderr, "%s: unrecognized option `%c%s'\n", argv[0],
-                  argv[optind][0], nextchar);
-      }
-      nextchar = (char *) "";
-      optind++;
-      return '?';
-    }
-  }
-
-  /* Look at and handle the next option-character.  */
-
-  {
-    char c = *nextchar++;
-    char *temp = my_index(optstring, c);
-
-    /* Increment `optind' when we start to process its last character.  */
-    if (*nextchar == '\0')
-      ++optind;
-
-    if (temp == NULL || c == ':')
-    {
-      if (opterr)
-      {
-        if (c < 040 || c >= 0177)
-          fprintf(stderr, "%s: unrecognized option, character code 0%o\n",
-                  argv[0], (unsigned char) (c));
-        else
-          fprintf(stderr, "%s: unrecognized option `-%c'\n", argv[0], c);
-      }
-      return '?';
-    }
-    if (temp[1] == ':')
-    {
-      if (temp[2] == ':')
-      {
-        /* This is an option that accepts an argument optionally.  */
-        if (*nextchar != '\0')
-        {
-          optarg = nextchar;
-          optind++;
+            || my_index(optstring, *nextchar) == NULL) {
+            if (opterr) {
+                if (argv[optind][1] == '-')
+                    /* --option */
+                    fprintf(stderr, "%s: unrecognized option `--%s'\n", argv[0],
+                            nextchar);
+                else
+                    /* +option or -option */
+                    fprintf(stderr, "%s: unrecognized option `%c%s'\n", argv[0],
+                            argv[optind][0], nextchar);
+            }
+            nextchar = (char*)"";
+            optind++;
+            return '?';
         }
-        else
-          optarg = 0;
-        nextchar = NULL;
-      }
-      else
-      {
-        /* This is an option that requires an argument.  */
-        if (*nextchar != '\0')
-        {
-          optarg = nextchar;
-          /* If we end this ARGV-element by taking the rest as an arg, we
+    }
+
+    /* Look at and handle the next option-character.  */
+
+    {
+        char c = *nextchar++;
+        char* temp = my_index(optstring, c);
+
+        /* Increment `optind' when we start to process its last character.  */
+        if (*nextchar == '\0')
+            ++optind;
+
+        if (temp == NULL || c == ':') {
+            if (opterr) {
+                if (c < 040 || c >= 0177)
+                    fprintf(stderr, "%s: unrecognized option, character code 0%o\n",
+                            argv[0], (unsigned char)(c));
+                else
+                    fprintf(stderr, "%s: unrecognized option `-%c'\n", argv[0], c);
+            }
+            return '?';
+        }
+        if (temp[1] == ':') {
+            if (temp[2] == ':') {
+                /* This is an option that accepts an argument optionally.  */
+                if (*nextchar != '\0') {
+                    optarg = nextchar;
+                    optind++;
+                } else
+                    optarg = 0;
+                nextchar = NULL;
+            } else {
+                /* This is an option that requires an argument.  */
+                if (*nextchar != '\0') {
+                    optarg = nextchar;
+                    /* If we end this ARGV-element by taking the rest as an arg, we
            * must advance to the next element now.  */
-          optind++;
-        }
-        else if (optind == argc)
-        {
-          if (opterr)
-            fprintf(stderr, "%s: option `-%c' requires an argument\n",
-                    argv[0], c);
-          c = '?';
-        }
-        else
-          /* We already incremented `optind' once; increment it again when
+                    optind++;
+                } else if (optind == argc) {
+                    if (opterr)
+                        fprintf(stderr, "%s: option `-%c' requires an argument\n",
+                                argv[0], c);
+                    c = '?';
+                } else
+                    /* We already incremented `optind' once; increment it again when
            * taking next ARGV-elt as argument.  */
-          optarg = argv[optind++];
-        nextchar = NULL;
-      }
+                    optarg = argv[optind++];
+                nextchar = NULL;
+            }
+        }
+        return c;
     }
-    return c;
-  }
 }
 
 int getopt(argc, argv, optstring)
-     int argc;
-     char *const *argv;
-     const char *optstring;
+int argc;
+char* const* argv;
+const char* optstring;
 {
-  return _getopt_internal(argc, argv, optstring, (const struct option *) 0,
-                          (int *) 0, 0);
+    return _getopt_internal(argc, argv, optstring, (const struct option*)0,
+                            (int*)0, 0);
 }
 
 #ifdef TEST
@@ -551,67 +507,64 @@ int getopt(argc, argv, optstring)
    the above definition of `getopt'.  */
 
 int main(argc, argv)
-     int argc;
-     char **argv;
+int argc;
+char** argv;
 {
-  int c;
-  int digit_optind = 0;
+    int c;
+    int digit_optind = 0;
 
-  while (1)
-  {
-    int this_option_optind = optind ? optind : 1;
+    while (1) {
+        int this_option_optind = optind ? optind : 1;
 
-    c = getopt(argc, argv, "abc:d:0123456789");
-    if (c == EOF)
-      break;
+        c = getopt(argc, argv, "abc:d:0123456789");
+        if (c == EOF)
+            break;
 
-    switch (c)
-    {
-    case '0':
-    case '1':
-    case '2':
-    case '3':
-    case '4':
-    case '5':
-    case '6':
-    case '7':
-    case '8':
-    case '9':
-      if (digit_optind != 0 && digit_optind != this_option_optind)
-        printf("digits occur in two different argv-elements.\n");
-      digit_optind = this_option_optind;
-      printf("option %c\n", c);
-      break;
+        switch (c) {
+        case '0':
+        case '1':
+        case '2':
+        case '3':
+        case '4':
+        case '5':
+        case '6':
+        case '7':
+        case '8':
+        case '9':
+            if (digit_optind != 0 && digit_optind != this_option_optind)
+                printf("digits occur in two different argv-elements.\n");
+            digit_optind = this_option_optind;
+            printf("option %c\n", c);
+            break;
 
-    case 'a':
-      printf("option a\n");
-      break;
+        case 'a':
+            printf("option a\n");
+            break;
 
-    case 'b':
-      printf("option b\n");
-      break;
+        case 'b':
+            printf("option b\n");
+            break;
 
-    case 'c':
-      printf("option c with value `%s'\n", optarg);
-      break;
+        case 'c':
+            printf("option c with value `%s'\n", optarg);
+            break;
 
-    case '?':
-      break;
+        case '?':
+            break;
 
-    default:
-      printf("?? getopt returned character code 0%o ??\n", c);
+        default:
+            printf("?? getopt returned character code 0%o ??\n", c);
+        }
     }
-  }
 
-  if (optind < argc)
-  {
-    printf("non-option ARGV-elements: ");
-    while (optind < argc)
-      printf("%s ", argv[optind++]);
-    printf("\n");
-  }
+    if (optind < argc) {
+        printf("non-option ARGV-elements: ");
+        while (optind < argc)
+            printf("%s ", argv[optind++]);
+        printf("\n");
+    }
 
-  exit(0);
+    exit(0);
 }
 
 #endif /* TEST */
@@ -635,7 +588,7 @@ int main(argc, argv)
    Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.  */
 
 #ifdef HAVE_CONFIG_H
-#if defined (emacs) || defined (CONFIG_BROKETS)
+#if defined(emacs) || defined(CONFIG_BROKETS)
 
 /* We use <config.h> instead of "config.h" so that a compilation
    using -I. -I$srcdir will use ./config.h rather than $srcdir/config.h
@@ -667,7 +620,7 @@ int main(argc, argv)
    program understand `configure --with-gnu-libc' and omit the object files,
    it is simpler to just do this in the source for each such file.  */
 
-#if defined (_LIBC) || !defined (__GNU_LIBRARY__)
+#if defined(_LIBC) || !defined(__GNU_LIBRARY__)
 
 /* This needs to come after some library #include
    to get __GNU_LIBRARY__ defined.  */
@@ -675,18 +628,18 @@ int main(argc, argv)
 #include <stdlib.h>
 #endif
 
-#ifndef	NULL
+#ifndef NULL
 #define NULL 0
 #endif
 
 int getopt_long(argc, argv, options, long_options, opt_index)
-     int argc;
-     char *const *argv;
-     const char *options;
-     const struct option *long_options;
-     int *opt_index;
+int argc;
+char* const* argv;
+const char* options;
+const struct option* long_options;
+int* opt_index;
 {
-  return _getopt_internal(argc, argv, options, long_options, opt_index, 0);
+    return _getopt_internal(argc, argv, options, long_options, opt_index, 0);
 }
 
 /* Like getopt_long, but '-' as well as '--' can indicate a long option.
@@ -695,13 +648,13 @@ int getopt_long(argc, argv, options, long_options, opt_index)
    instead.  */
 
 int getopt_long_only(argc, argv, options, long_options, opt_index)
-     int argc;
-     char *const *argv;
-     const char *options;
-     const struct option *long_options;
-     int *opt_index;
+int argc;
+char* const* argv;
+const char* options;
+const struct option* long_options;
+int* opt_index;
 {
-  return _getopt_internal(argc, argv, options, long_options, opt_index, 1);
+    return _getopt_internal(argc, argv, options, long_options, opt_index, 1);
 }
 
 #endif /* _LIBC or not __GNU_LIBRARY__.  */
@@ -711,90 +664,86 @@ int getopt_long_only(argc, argv, options, long_options, opt_index)
 #include <stdio.h>
 
 int main(argc, argv)
-     int argc;
-     char **argv;
+int argc;
+char** argv;
 {
-  int c;
-  int digit_optind = 0;
+    int c;
+    int digit_optind = 0;
 
-  while (1)
-  {
-    int this_option_optind = optind ? optind : 1;
-    int option_index = 0;
-    static struct option long_options[] = {
-      {"add", 1, 0, 0},
-      {"append", 0, 0, 0},
-      {"delete", 1, 0, 0},
-      {"verbose", 0, 0, 0},
-      {"create", 0, 0, 0},
-      {"file", 1, 0, 0},
-      {0, 0, 0, 0}
-    };
+    while (1) {
+        int this_option_optind = optind ? optind : 1;
+        int option_index = 0;
+        static struct option long_options[] = {
+            {"add", 1, 0, 0},
+            {"append", 0, 0, 0},
+            {"delete", 1, 0, 0},
+            {"verbose", 0, 0, 0},
+            {"create", 0, 0, 0},
+            {"file", 1, 0, 0},
+            {0, 0, 0, 0}};
 
-    c =
-      getopt_long(argc, argv, "abc:d:0123456789", long_options,
-                  &option_index);
-    if (c == EOF)
-      break;
+        c =
+            getopt_long(argc, argv, "abc:d:0123456789", long_options,
+                        &option_index);
+        if (c == EOF)
+            break;
 
-    switch (c)
-    {
-    case 0:
-      printf("option %s", long_options[option_index].name);
-      if (optarg)
-        printf(" with arg %s", optarg);
-      printf("\n");
-      break;
+        switch (c) {
+        case 0:
+            printf("option %s", long_options[option_index].name);
+            if (optarg)
+                printf(" with arg %s", optarg);
+            printf("\n");
+            break;
 
-    case '0':
-    case '1':
-    case '2':
-    case '3':
-    case '4':
-    case '5':
-    case '6':
-    case '7':
-    case '8':
-    case '9':
-      if (digit_optind != 0 && digit_optind != this_option_optind)
-        printf("digits occur in two different argv-elements.\n");
-      digit_optind = this_option_optind;
-      printf("option %c\n", c);
-      break;
+        case '0':
+        case '1':
+        case '2':
+        case '3':
+        case '4':
+        case '5':
+        case '6':
+        case '7':
+        case '8':
+        case '9':
+            if (digit_optind != 0 && digit_optind != this_option_optind)
+                printf("digits occur in two different argv-elements.\n");
+            digit_optind = this_option_optind;
+            printf("option %c\n", c);
+            break;
 
-    case 'a':
-      printf("option a\n");
-      break;
+        case 'a':
+            printf("option a\n");
+            break;
 
-    case 'b':
-      printf("option b\n");
-      break;
+        case 'b':
+            printf("option b\n");
+            break;
 
-    case 'c':
-      printf("option c with value `%s'\n", optarg);
-      break;
+        case 'c':
+            printf("option c with value `%s'\n", optarg);
+            break;
 
-    case 'd':
-      printf("option d with value `%s'\n", optarg);
-      break;
+        case 'd':
+            printf("option d with value `%s'\n", optarg);
+            break;
 
-    case '?':
-      break;
+        case '?':
+            break;
 
-    default:
-      printf("?? getopt returned character code 0%o ??\n", c);
+        default:
+            printf("?? getopt returned character code 0%o ??\n", c);
+        }
     }
-  }
 
-  if (optind < argc)
-  {
-    printf("non-option ARGV-elements: ");
-    while (optind < argc)
-      printf("%s ", argv[optind++]);
-    printf("\n");
-  }
+    if (optind < argc) {
+        printf("non-option ARGV-elements: ");
+        while (optind < argc)
+            printf("%s ", argv[optind++]);
+        printf("\n");
+    }
 
-  exit(0);
+    exit(0);
 }
 
 #endif /* TEST */

@@ -1,5 +1,6 @@
-#ifndef GUI_INCLUDED // -*- C++ -*-
-#define GUI_INCLUDED
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
 
 namespace Terra {
 
@@ -10,5 +11,3 @@ extern void gui_init();
 extern void gui_interact();
 
 }; // namespace Terra
-
-#endif

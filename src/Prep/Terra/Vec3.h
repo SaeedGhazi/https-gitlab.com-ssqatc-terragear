@@ -1,11 +1,13 @@
-#ifndef VEC3_INCLUDED // -*- C++ -*-
-#define VEC3_INCLUDED
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
 
 #include <iostream>
 
 namespace Terra {
 
-class Vec3 {
+class Vec3
+{
 protected:
     real elt[3];
 
@@ -13,15 +15,30 @@ protected:
 
 public:
     // Standard constructors
-    Vec3(real x=0, real y=0, real z=0) { elt[0]=x; elt[1]=y; elt[2]=z; }
-    Vec3(const Vec2& v, real z) { elt[0]=v[0]; elt[1]=v[1]; elt[2]=z; }
+    Vec3(real x = 0, real y = 0, real z = 0)
+    {
+        elt[0] = x;
+        elt[1] = y;
+        elt[2] = z;
+    }
+    Vec3(const Vec2& v, real z)
+    {
+        elt[0] = v[0];
+        elt[1] = v[1];
+        elt[2] = z;
+    }
     Vec3(const Vec3& v) { copy(v); }
-    Vec3(const real *v) { elt[0]=v[0]; elt[1]=v[1]; elt[2]=v[2]; }
+    Vec3(const real* v)
+    {
+        elt[0] = v[0];
+        elt[1] = v[1];
+        elt[2] = v[2];
+    }
 
     // Access methods
-    real& operator()(int i)             { return elt[i]; }
+    real& operator()(int i) { return elt[i]; }
     const real& operator()(int i) const { return elt[i]; }
-    real& operator[](int i)             { return elt[i]; }
+    real& operator[](int i) { return elt[i]; }
     const real& operator[](int i) const { return elt[i]; }
 
     // Assignment methods
@@ -57,7 +74,9 @@ public:
 
 inline void Vec3::copy(const Vec3& v)
 {
-    elt[0]=v.elt[0]; elt[1]=v.elt[1]; elt[2]=v.elt[2];
+    elt[0] = v.elt[0];
+    elt[1] = v.elt[1];
+    elt[2] = v.elt[2];
 }
 
 inline Vec3& Vec3::operator=(const Vec3& v)
@@ -102,13 +121,13 @@ inline Vec3& Vec3::operator/=(real s)
 
 inline Vec3 Vec3::operator+(const Vec3& v) const
 {
-    Vec3 w(elt[0]+v[0], elt[1]+v[1], elt[2]+v[2]);
+    Vec3 w(elt[0] + v[0], elt[1] + v[1], elt[2] + v[2]);
     return w;
 }
 
 inline Vec3 Vec3::operator-(const Vec3& v) const
 {
-    Vec3 w(elt[0]-v[0], elt[1]-v[1], elt[2]-v[2]);
+    Vec3 w(elt[0] - v[0], elt[1] - v[1], elt[2] - v[2]);
     return w;
 }
 
@@ -119,26 +138,26 @@ inline Vec3 Vec3::operator-() const
 
 inline Vec3 Vec3::operator*(real s) const
 {
-    Vec3 w(elt[0]*s, elt[1]*s, elt[2]*s);
+    Vec3 w(elt[0] * s, elt[1] * s, elt[2] * s);
     return w;
 }
 
 inline Vec3 Vec3::operator/(real s) const
 {
-    Vec3 w(elt[0]/s, elt[1]/s, elt[2]/s);
+    Vec3 w(elt[0] / s, elt[1] / s, elt[2] / s);
     return w;
 }
 
 inline real Vec3::operator*(const Vec3& v) const
 {
-    return elt[0]*v[0] + elt[1]*v[1] + elt[2]*v[2];
+    return elt[0] * v[0] + elt[1] * v[1] + elt[2] * v[2];
 }
 
 inline Vec3 Vec3::operator^(const Vec3& v) const
 {
-    Vec3 w( elt[1]*v[2] - v[1]*elt[2],
-	   -elt[0]*v[2] + v[0]*elt[2],
-	    elt[0]*v[1] - v[0]*elt[1] );
+    Vec3 w(elt[1] * v[2] - v[1] * elt[2],
+           -elt[0] * v[2] + v[0] * elt[2],
+           elt[0] * v[1] - v[0] * elt[1]);
     return w;
 }
 
@@ -149,19 +168,19 @@ inline real Vec3::length()
 
 inline real Vec3::norm()
 {
-    return sqrt(elt[0]*elt[0] + elt[1]*elt[1] + elt[2]*elt[2]);
+    return sqrt(elt[0] * elt[0] + elt[1] * elt[1] + elt[2] * elt[2]);
 }
 
 inline real Vec3::norm2()
 {
-    return elt[0]*elt[0] + elt[1]*elt[1] + elt[2]*elt[2];
+    return elt[0] * elt[0] + elt[1] * elt[1] + elt[2] * elt[2];
 }
 
 inline real Vec3::unitize()
 {
-    real l=norm();
-    if( l!=1.0 )
-	(*this)/=l;
+    real l = norm();
+    if (l != 1.0)
+        (*this) /= l;
     return l;
 }
 
@@ -177,5 +196,3 @@ inline std::istream& operator>>(std::istream& in, Vec3& v)
 }
 
 }; // namespace Terra
-
-#endif

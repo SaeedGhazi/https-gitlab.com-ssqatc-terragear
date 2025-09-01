@@ -1,6 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include "terra.h"
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     Terra::process_cmdline(argc, argv);
 
