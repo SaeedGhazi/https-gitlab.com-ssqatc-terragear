@@ -1,26 +1,6 @@
-// ogr-decode.cxx -- process OGR layers and extract polygon outlines,
-//                   lines and points, clipping against and sorting
-//                   them into the relevant tiles.
-//
-// Written by Ralf Gerlich, started February 2007.
-//
-// Copyright (C) 2007  Ralf Gerlich     - ralf.gerlich@custom-scenery.org
-// Loosely based on shape-decode.cxx by Curtis L. Olson
-//
-// This program is free software; you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation; either version 2 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
-//
+// SPDX-FileComment: process OGR layers and extract polygon outlines, lines and points, clipping against and sorting them into the relevant tiles.
+// SPDX-FileCopyrightText: 2007 Ralf Gerlich
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <chrono>
 #include <map>
@@ -46,23 +26,22 @@
 /* stretch endpoints to reduce slivers in linear data ~.1 meters */
 #define EP_STRETCH (0.1)
 
-using std::string;
 
 // scope?
 int line_width = 50;
-string line_width_col;
+std::string line_width_col;
 int point_width = 500;
-string point_width_col;
-string area_type = "Default";
-string area_type_col;
+std::string point_width_col;
+std::string area_type = "Default";
+std::string area_type_col;
 int continue_on_errors = 0;
 bool texture_lines = false;
 bool texture_cliffs = false;
-int seperate_segments = 0;
+int separate_segments = 0;
 int max_segment_length = 0; // ==0 => don't split
 int start_record = 0;
 bool use_attribute_query = false;
-string attribute_query;
+std::string attribute_query;
 bool use_spatial_query = false;
 double spat_min_x, spat_min_y, spat_max_x, spat_max_y;
 int num_threads = 1;
@@ -72,6 +51,7 @@ std::string ds_name = ".";
 const double gSnap = 0.00000001; // approx 1 mm
 
 SGLockedQueue<OGRFeature*> global_workQueue;
+
 
 /* very GDAL specific here... */
 inline static bool is_ocean_area(const std::string& area)
@@ -89,7 +69,8 @@ inline static bool is_null_area(const std::string& area)
     return area == "Null";
 }
 
-class Decoder : public SGThread {
+class Decoder : public SGThread
+{
 public:
     Decoder(OGRCoordinateTransformation* poct, int atf, int pwf, int lwf, tgChopper& c)
         : chopper(c)
@@ -103,9 +84,9 @@ public:
 private:
     virtual void run();
 
-    void processPoint(OGRPoint* poGeometry, const string& area_type, int width);
-    void processLineString(OGRLineString* poGeometry, const string& area_type, int width, int with_texture, bool texture_cliffs);
-    void processPolygon(OGRPolygon* poGeometry, const string& area_type);
+    void processPoint(OGRPoint* poGeometry, const std::string& area_type, int width);
+    void processLineString(OGRLineString* poGeometry, const std::string& area_type, int width, int with_texture, bool texture_cliffs);
+    void processPolygon(OGRPolygon* poGeometry, const std::string& area_type);
 
 private:
     // The transformation for each geometry object
@@ -119,7 +100,7 @@ private:
     int line_width_field;
 };
 
-void Decoder::processPoint(OGRPoint* poGeometry, const string& area_type, int width)
+void Decoder::processPoint(OGRPoint* poGeometry, const std::string& area_type, int width)
 {
     SGGeod point = SGGeod::fromDeg(poGeometry->getX(), poGeometry->getY());
     tgPolygon shape = tgPolygon::Expand(point, width);
@@ -133,7 +114,7 @@ void Decoder::processPoint(OGRPoint* poGeometry, const string& area_type, int wi
     chopper.Add(shape, area_type);
 }
 
-void Decoder::processLineString(OGRLineString* poGeometry, const string& area_type, int width, int with_texture, bool texture_cliffs)
+void Decoder::processLineString(OGRLineString* poGeometry, const std::string& area_type, int width, int with_texture, bool texture_cliffs)
 {
     tgpolygon_list segments;
     tgContour line;
@@ -151,7 +132,7 @@ void Decoder::processLineString(OGRLineString* poGeometry, const string& area_ty
 
     max_dist = (double)width * 10.0f;
 
-    // because vector data can generate adjacent polys, lets stretch the two enpoints by a little bit
+    // because vector data can generate adjacent polys, lets stretch the two endpoints by a little bit
     p0 = SGGeod::fromDeg(poGeometry->getX(0), poGeometry->getY(0));
     p1 = SGGeod::fromDeg(poGeometry->getX(1), poGeometry->getY(1));
 
@@ -202,7 +183,7 @@ void Decoder::processLineString(OGRLineString* poGeometry, const string& area_ty
     }
 }
 
-void Decoder::processPolygon(OGRPolygon* poGeometry, const string& area_type)
+void Decoder::processPolygon(OGRPolygon* poGeometry, const std::string& area_type)
 {
     // bool preserve3D = ((poGeometry->getGeometryType()&wkb25DBit)==wkb25DBit);
 
@@ -241,12 +222,12 @@ void Decoder::run()
 
             OGRwkbGeometryType geoType = wkbFlatten(poGeometry->getGeometryType());
             if (geoType != wkbPoint && geoType != wkbMultiPoint && geoType != wkbLineString &&
-                    geoType != wkbMultiLineString && geoType != wkbPolygon && geoType != wkbMultiPolygon) {
+                geoType != wkbMultiLineString && geoType != wkbPolygon && geoType != wkbMultiPolygon) {
                 SG_LOG(SG_GENERAL, SG_WARN, "Unknown feature");
                 continue;
             }
 
-            string area_type_name = area_type;
+            std::string area_type_name = area_type;
             if (area_type_field != -1) {
                 area_type_name = poFeature->GetFieldAsString(area_type_field);
             }
@@ -315,7 +296,7 @@ void Decoder::run()
                 }
 
                 processLineString((OGRLineString*)poGeometry, area_type_name, width, texture_lines,
-                    texture_cliffs);
+                                  texture_cliffs);
                 break;
             }
             case wkbMultiLineString: {
@@ -331,7 +312,7 @@ void Decoder::run()
                 OGRMultiLineString* multilines = (OGRMultiLineString*)poGeometry;
                 for (int i = 0; i < multilines->getNumGeometries(); ++i) {
                     processLineString((OGRLineString*)(multilines->getGeometryRef(i)), area_type_name, width,
-                        texture_lines, texture_cliffs);
+                                      texture_lines, texture_cliffs);
                 }
                 break;
             }
@@ -374,7 +355,7 @@ void processLayer(OGRLayer* poLayer, tgChopper& results)
 
     /* determine the indices of the required columns */
     OGRFeatureDefn* poFDefn = poLayer->GetLayerDefn();
-    string layername = poFDefn->GetName();
+    std::string layername = poFDefn->GetName();
     int point_width_field = -1, line_width_field = -1, area_type_field = -1;
 
     if (!point_width_col.empty()) {
@@ -454,7 +435,7 @@ void processLayer(OGRLayer* poLayer, tgChopper& results)
         poCTinverse->Transform(1, &trans_max_x, &trans_max_y);
 
         poLayer->SetSpatialFilterRect(trans_min_x, trans_min_y,
-            trans_max_x, trans_max_y);
+                                      trans_max_x, trans_max_y);
 
         OCTDestroyCoordinateTransformation(poCTinverse);
     }
@@ -551,7 +532,7 @@ void setLoggingPriority(const char* p)
     if (p == 0)
         return;
 
-    string priority = p;
+    std::string priority = p;
 
     if (priority == "bulk") {
         sglog().set_log_priority(SG_BULK);
@@ -571,7 +552,7 @@ void setLoggingPriority(const char* p)
 int main(int argc, char** argv)
 {
     char* progname = argv[0];
-    string datasource, work_dir;
+    std::string datasource, work_dir;
 
     auto start_time = std::chrono::high_resolution_clock::now();
 
@@ -635,8 +616,8 @@ int main(int argc, char** argv)
             texture_cliffs = true;
             argv++;
             argc--;
-        } else if (!strcmp(argv[1], "--seperate-segments")) {
-            seperate_segments = 1;
+        } else if (!strcmp(argv[1], "--separate-segments")) {
+            separate_segments = 1;
             argv++;
             argc--;
         } else if (!strcmp(argv[1], "--continue-on-errors")) {

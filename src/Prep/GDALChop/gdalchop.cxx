@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
 // SPDX-FileCopyrightText: 2007 Ralf Gerlich
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <algorithm>
 #include <chrono>
@@ -162,8 +162,10 @@ ImageInfo::ImageInfo(GDALDataset* dataset) : dataset(dataset),
     if (dataset->GetGeoTransform(geoXfrm) != CE_None) {
         SG_LOG(SG_GENERAL, SG_ALERT,
                "Could not determine transform matrix for dataset "
-               "'" << dataset->GetDescription() << "'"
-               ":" << CPLGetLastErrorMsg());
+               "'" << dataset->GetDescription()
+                   << "'"
+                      ":"
+                   << CPLGetLastErrorMsg());
         exit(1);
     }
 
@@ -190,8 +192,10 @@ ImageInfo::ImageInfo(GDALDataset* dataset) : dataset(dataset),
     if (!wgs84xform->Transform(4, geoX, geoY)) {
         SG_LOG(SG_GENERAL, SG_ALERT,
                "Could not transform edge points of dataset "
-               "'" << dataset->GetDescription() << "'"
-               ":" << CPLGetLastErrorMsg());
+               "'" << dataset->GetDescription()
+                   << "'"
+                      ":"
+                   << CPLGetLastErrorMsg());
         exit(1);
     }
 
@@ -207,8 +211,8 @@ ImageInfo::ImageInfo(GDALDataset* dataset) : dataset(dataset),
 
     SG_LOG(SG_GENERAL, SG_INFO,
            "INFO: Bounds for '" << dataset->GetDescription() << "' are"
-           " n=" << north << " s=" << south <<
-           " e=" << east << " w=" << west);
+                                                                " n="
+                                << north << " s=" << south << " e=" << east << " w=" << west);
 }
 
 void ImageInfo::GetDataChunk(int* buffer,
@@ -462,7 +466,8 @@ int main(int argc, const char** argv)
         if (dataset == NULL) {
             SG_LOG(SG_GENERAL, SG_ALERT,
                    "Could not open dataset '" << datasetnames[i] << "'"
-                   ":" << CPLGetLastErrorMsg());
+                                                                    ":"
+                                              << CPLGetLastErrorMsg());
             return EXIT_FAILURE;
         }
 

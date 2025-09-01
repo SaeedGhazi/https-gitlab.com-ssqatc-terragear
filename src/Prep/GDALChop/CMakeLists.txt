@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 include_directories(${GDAL_INCLUDE_DIR})
 add_executable(gdalchop gdalchop.cxx)
 
