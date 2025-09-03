@@ -8,6 +8,7 @@
 #include <map>
 #include <string>
 #include <vector>
+
 #include <zlib.h>
 
 #include <simgear/compiler.h>

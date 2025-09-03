@@ -1,5 +1,5 @@
 // SPDX-FileComment: for CSci 5502
-// SPDX-FileCopyrightText: Curtis Olson
+// SPDX-FileCopyrightText: Curtis L. Olson
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <config.h>

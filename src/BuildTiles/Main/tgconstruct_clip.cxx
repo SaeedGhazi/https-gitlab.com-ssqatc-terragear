@@ -1,5 +1,5 @@
 // SPDX-FileComment: handle polygon clipping
-// SPDX-FileCopyrightText: 1999 Curtis Olson
+// SPDX-FileCopyrightText: 1999 Curtis L. Olson
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <config.h>
@@ -207,7 +207,6 @@ bool TGConstruct::ClipLandclassPolys(void)
 
         tgShapefile::FromPolygon(remains, ds_name, layer, name);
     }
-
 
     remains = tgPolygon::RemoveDups(remains);
     remains = tgPolygon::RemoveCycles(remains);

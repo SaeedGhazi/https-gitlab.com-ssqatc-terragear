@@ -116,8 +116,7 @@ int TGDem::next_int()
 
 
 // return next double from input stream
-double
-TGDem::next_double()
+double TGDem::next_double()
 {
     double result;
 
@@ -128,8 +127,7 @@ TGDem::next_double()
 
 
 // return next exponential num from input stream
-double
-TGDem::next_exp()
+double TGDem::next_exp()
 {
     std::string token;
 

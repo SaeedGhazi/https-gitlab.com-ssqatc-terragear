@@ -38,7 +38,6 @@
 *                                                                              *
 *******************************************************************************/
 
-#include "clipper.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -47,6 +46,8 @@
 #include <ostream>
 #include <stdexcept>
 #include <vector>
+
+#include "clipper.hpp"
 
 namespace ClipperLib {
 

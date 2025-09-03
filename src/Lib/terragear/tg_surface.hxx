@@ -4,8 +4,9 @@
 
 #pragma once
 
-#include <simgear/debug/logstream.hxx>
 #include <string>
+
+#include <simgear/debug/logstream.hxx>
 
 #include "TNT/tnt_array2d.h"
 #include "tg_polygon.hxx"

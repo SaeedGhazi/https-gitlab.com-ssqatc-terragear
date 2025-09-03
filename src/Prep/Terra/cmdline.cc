@@ -5,10 +5,12 @@
 #else
 #include "getopt.h"
 #endif
-#include "terra.h"
+
 #include <fstream>
 #include <stdlib.h>
 #include <string>
+
+#include "terra.h"
 
 using std::cerr;
 using std::cin;

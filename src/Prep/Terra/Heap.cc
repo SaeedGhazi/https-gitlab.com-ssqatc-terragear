@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "Heap.h"
 #include <assert.h>
 #include <iostream>
+
+#include "Heap.h"
 
 using std::cerr;
 using std::endl;

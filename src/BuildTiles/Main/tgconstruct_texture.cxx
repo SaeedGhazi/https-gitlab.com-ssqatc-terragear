@@ -1,5 +1,5 @@
 // SPDX-FileComment: Handle texture coordinate generation in tgconstruct
-// SPDX-FileCopyrightText: 1999 Curtis Olson
+// SPDX-FileCopyrightText: 1999 Curtis L. Olson
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <config.h>

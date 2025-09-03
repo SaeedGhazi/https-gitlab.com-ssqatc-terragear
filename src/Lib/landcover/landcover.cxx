@@ -2,8 +2,9 @@
 // SPDX-FileCopyrightText: 2000 David Megginson, david@megginson.com
 // SPDX-License-Identifier: GPL-2.0-or-later (public domain)
 
-#include <simgear/compiler.h>
 #include <string>
+
+#include <simgear/compiler.h>
 
 #include "landcover.hxx"
 

@@ -2,15 +2,17 @@
 
 #include <config.h>
 
+#include <iostream>
+#include <stdlib.h>
+#include <sys/types.h>
+
 #include <simgear/bucket/newbucket.hxx>
 #include <simgear/compiler.h>
 #include <simgear/debug/logstream.hxx>
 #include <simgear/misc/sg_path.hxx>
 
 #include "array.hxx"
-#include <iostream>
-#include <stdlib.h>
-#include <sys/types.h>
+
 
 
 static void give_help(char* name)

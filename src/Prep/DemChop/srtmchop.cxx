@@ -4,14 +4,17 @@
 
 #include <config.h>
 
-#include <simgear/compiler.h>
-
 #include <chrono>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
 #include <string>
+
+#include <tiffio.h>
+#include <zlib.h>
+
+#include <simgear/compiler.h>
 
 #ifdef _MSC_VER
 #include <direct.h>
@@ -23,8 +26,6 @@
 #include <simgear/misc/sg_path.hxx>
 
 #include <Lib/HGT/srtmbase.hxx>
-#include <tiffio.h>
-#include <zlib.h>
 
 using std::cout;
 using std::endl;

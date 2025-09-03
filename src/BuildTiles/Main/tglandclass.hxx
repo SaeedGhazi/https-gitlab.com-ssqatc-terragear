@@ -1,5 +1,5 @@
 // SPDX-FileComment: simplify dealing with shape heirarchy
-// SPDX-FileCopyrightText: 1999 Curtis Olson
+// SPDX-FileCopyrightText: 1999 Curtis L. Olson
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // landclass contains each area (layer) of a tile

@@ -1,4 +1,4 @@
-# SPDX-FileComment: array library, and test_array app SPDX-License-Identifier:
+# SPDX-FileComment: array library, and test_array app
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 

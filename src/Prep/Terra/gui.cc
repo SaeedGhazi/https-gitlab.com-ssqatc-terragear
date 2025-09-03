@@ -3,9 +3,9 @@
 #include <fstream>
 #include <iostream>
 
-#include "glHacks.h"
 #include <GL/glut.h>
 
+#include "glHacks.h"
 #include "gui.h"
 #include "terra.h"
 

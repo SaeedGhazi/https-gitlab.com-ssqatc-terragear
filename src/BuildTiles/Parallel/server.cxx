@@ -1,5 +1,5 @@
 // SPDX-FileComment: for CSci 5502
-// SPDX-FileCopyrightText: Curtis Olson
+// SPDX-FileCopyrightText: Curtis L. Olson
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <config.h>
@@ -260,7 +260,7 @@ long int get_next_tile()
 }
 
 
-// log a pending tile (has been given out as a taks for some client)
+// log a pending tile (has been given out as a task for some client)
 void log_pending_tile(const string& path, long int tile)
 {
     SGBucket b(tile);
