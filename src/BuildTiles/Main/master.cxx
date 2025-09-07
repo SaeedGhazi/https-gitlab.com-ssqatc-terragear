@@ -1,5 +1,5 @@
 // SPDX-FileComment: top level construction routines
-// SPDX-FileCopyrightText: 1999 Curtis Olson
+// SPDX-FileCopyrightText: 1999 Curtis L. Olson
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <config.h>
@@ -23,11 +23,10 @@ static bool file_exists(const std::string& file)
 {
     struct stat buf;
 
-    if (stat(file.c_str(), &buf) == 0) {
+    if (stat(file.c_str(), &buf) == 0)
         return true;
-    } else {
-        return false;
-    }
+
+    return false;
 }
 
 
@@ -35,14 +34,12 @@ static bool file_exists(const std::string& file)
 static bool has_data(const std::string& path, const SGBucket& b)
 {
     std::string array_file = path + "DEM-3/" + b.gen_base_path() + "/" + b.gen_index_str() + ".arr";
-    if (file_exists(array_file)) {
+    if (file_exists(array_file))
         return true;
-    }
 
     array_file += ".gz";
-    if (file_exists(array_file)) {
+    if (file_exists(array_file))
         return true;
-    }
 
     return false;
 }
@@ -59,19 +56,22 @@ bool build_tile(const std::string& work_base, const std::string& output_base,
 
     system(command.c_str());
 
-    FILE* fp = fopen(result_file.c_str(), "r");
-    char line[256];
-    while (fgets(line, 256, fp) != NULL) {
-        std::string line_str = line;
-        line_str = line_str.substr(0, line_str.length() - 1);
-        std::cout << line_str << std::endl;
-        if (line_str == "[Finished successfully]") {
-            fclose(fp);
-            return true;
+    if (FILE* fp = fopen(result_file.c_str(), "r"); fp) {
+        char line[256];
+
+        while (fgets(line, 256, fp) != NULL) {
+            auto line_str = std::string{line};
+            line_str = line_str.substr(0, line_str.length() - 1);
+            std::cout << line_str << std::endl;
+            if (line_str == "[Finished successfully]") {
+                fclose(fp);
+                return true;
+            }
         }
+
+        fclose(fp);
     }
 
-    fclose(fp);
     return false;
 }
 
@@ -80,6 +80,7 @@ bool build_tile(const std::string& work_base, const std::string& output_base,
 void usage(const std::string name)
 {
     std::cout << "Usage: " << name << " <work_base> <output_base>" << std::endl;
+
     exit(-1);
 }
 
@@ -88,9 +89,8 @@ int main(int argc, char** argv)
 {
     double lon, lat;
 
-    if (argc < 3) {
+    if (argc < 3)
         usage(argv[0]);
-    }
 
     std::string work_base = argv[1];
     std::string output_base = argv[2];
@@ -107,11 +107,11 @@ int main(int argc, char** argv)
         SGBucket tmp2(0.0, lat);
         double dx = tmp2.get_width();
 
-        if (!start_lon) {
+        if (!start_lon)
             lon = -180 + dx * 0.5;
-        } else {
+        else
             start_lon = false;
-        }
+
         while (lon <= 180.0) {
             SGBucket b(lon, lat);
             std::cout << "Bucket = " << b << std::endl;
@@ -119,13 +119,13 @@ int main(int argc, char** argv)
             if (has_data(work_base, b)) {
                 if (!build_tile(work_base, output_base, b)) {
                     std::cout << "error building last tile" << std::endl;
+
                     exit(-1);
                 }
             }
 
             lon += dx;
         }
-
 
         lat += dy;
     }
