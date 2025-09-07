@@ -5,8 +5,9 @@
 
 #include <iomanip>
 
-#include "tgconstruct.hxx"
 #include <simgear/debug/logstream.hxx>
+
+#include "tgconstruct.hxx"
 
 const double TGConstruct::gSnap = 0.00000001; // approx 1 mm
 
@@ -58,7 +59,6 @@ void TGConstruct::set_options(bool ignore_lm, double n)
 
 void TGConstruct::run()
 {
-    // as long as we have geometry to parse, do so
     while (!workQueue.empty()) {
         bucket = workQueue.pop();
         unsigned int tiles_complete = total_tiles - workQueue.size();
@@ -75,9 +75,9 @@ void TGConstruct::run()
         // Init debug shapes and area for this bucket
         get_debug();
         if (debug_shapes.size() || debug_all) {
-            sprintf(ds_name, "%s/constructdbg_%s", debug_path.c_str(), bucket.gen_index_str().c_str());
+            snprintf(ds_name, 128, "%s/constructdbg_%s", debug_path.c_str(), bucket.gen_index_str().c_str());
         } else {
-            sprintf(ds_name, "%s/constructdbg_%s", debug_path.c_str(), bucket.gen_index_str().c_str());
+            snprintf(ds_name, 128, "%s/constructdbg_%s", debug_path.c_str(), bucket.gen_index_str().c_str());
         }
 
         if (stage == 1) {
