@@ -57,9 +57,10 @@ tgPolygon tgAccumulator::Diff(const tgContour& subject)
                 SG_LOG(SG_GENERAL, SG_ALERT, "Diff With Accumulator returned FALSE - reducing accumulator");
                 max_hits = num_hits - 1;
 
-                FILE* fp = fopen("./accumulator_fail.log", "a");
-                fprintf(fp, "%s : reduce from %u to %u\n", debugstr.c_str(), num_hits, max_hits);
-                fclose(fp);
+                if (FILE* fp = fopen("./accumulator_fail.log", "a"); fp) {
+                    fprintf(fp, "%s : reduce from %u to %u\n", debugstr.c_str(), num_hits, max_hits);
+                    fclose(fp);
+                }
             } else {
                 result = tgPolygon::FromClipper(clipper_result);
                 result = tgPolygon::AddColinearNodes(result, all_nodes);
