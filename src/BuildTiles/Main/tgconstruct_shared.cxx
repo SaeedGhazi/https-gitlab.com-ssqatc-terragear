@@ -1,5 +1,5 @@
 // SPDX-FileComment: Handle all intermediate and shared data files
-// SPDX-FileCopyrightText: 1999 Curtis Olson
+// SPDX-FileCopyrightText: 1999 Curtis L. Olson
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <config.h>
@@ -17,8 +17,8 @@
 void TGConstruct::CreateMatchedEdgeFiles(std::vector<SGBucket>& bucketList)
 {
     // todo - add to work queue
-    for (unsigned int i = 0; i < bucketList.size(); ++i) {
-        SGBucket b = bucketList[i];
+    for (auto& bucket : bucketList) {
+        SGBucket b = bucket;
         nodes.clear();
 
         // load the .btg from the match directory
@@ -30,11 +30,10 @@ void TGConstruct::CreateMatchedEdgeFiles(std::vector<SGBucket>& bucketList)
 
         std::string filepath;
         std::vector<SGGeod> north, south, east, west;
-        int nCount;
 
         // read in all of the .btg nodes
-        for (unsigned int j = 0; j < wgs84_nodes.size(); ++j) {
-            SGGeod pos = SGGeod::fromCart(wgs84_nodes[j] + obj.get_gbs_center());
+        for (auto& node : wgs84_nodes) {
+            SGGeod pos = SGGeod::fromCart(node + obj.get_gbs_center());
             nodes.unique_add(pos);
         }
 
@@ -51,13 +50,13 @@ void TGConstruct::CreateMatchedEdgeFiles(std::vector<SGBucket>& bucketList)
         file2.create_dir(0755);
 
         gzFile fp;
-        if ((fp = gzopen(filepath.c_str(), "wb9")) == NULL) {
+        if (fp = gzopen(filepath.c_str(), "wb9"); !fp) {
             SG_LOG(SG_GENERAL, SG_INFO, "ERROR: opening " << file.str() << " for writing!");
             return;
         }
 
         // north
-        nCount = north.size();
+        int nCount = north.size();
         SG_LOG(SG_GENERAL, SG_DEBUG, "write " << north.size() << " northern nodes to file " << filepath.c_str());
         sgWriteInt(fp, nCount);
         for (int j = 0; j < nCount; ++j) {
@@ -171,7 +170,7 @@ void TGConstruct::SaveSharedEdgeData(int stage)
         file.create_dir(0755);
 
         gzFile fp;
-        if ((fp = gzopen(filepath.c_str(), "wb9")) == NULL) {
+        if (fp = gzopen(filepath.c_str(), "wb9"); !fp) {
             SG_LOG(SG_GENERAL, SG_INFO, "ERROR: opening " << file.str() << " for writing!");
             return;
         }
@@ -213,11 +212,11 @@ void TGConstruct::SaveSharedEdgeData(int stage)
         // for stage 2, we need enough info on a node to average out elevation and
         // generate a correct normal
         // we will use a geod, as stage1 above, then a geod list per node
-        // to store the Neighbors.
+        // to store the neighbors.
         //
-        // NOTE: Some Neighbors (likely 2) are on the shared border.
+        // NOTE: Some neighbors (likely 2) are on the shared border.
         // Before calculating face normals for the node, all elevation data for
-        // Neighbors needs to be completed.  So after all border nodes' elevations
+        // neighbors needs to be completed.  So after all border nodes' elevations
         // are updated, we'll need to traverse all of these point lists, and update
         // any border nodes elevation as well
         std::string dir;
@@ -238,6 +237,7 @@ void TGConstruct::SaveSharedEdgeData(int stage)
         sgp.append("dummy");
 
         lock->lock();
+
         sgp.create_dir(0755);
 
         // north edge
@@ -392,12 +392,12 @@ void TGConstruct::LoadSharedEdgeData(int stage)
 // Neighbor faces
 void TGConstruct::WriteNeighborFaces(gzFile& fp, const SGGeod& pt) const
 {
-    // find all Neighbors of this point
+    // find all neighbors of this point
     int n = nodes.find(pt);
     TGNode const& node = nodes.get_node(n);
     TGFaceList const& faces = node.GetFaces();
 
-    // write the number of Neighbor faces
+    // write the number of neighbor faces
     sgWriteInt(fp, faces.size());
 
     // write out each face normal and size
@@ -504,7 +504,7 @@ void TGConstruct::SaveToIntermediateFiles(int stage)
     switch (stage) {
     case 1: // Save the clipped polys and node list
     {
-        /* Only create the file this isn't an ocean tile */
+        /* Only create the file when this isn't an ocean tile */
         if (!IsOceanTile()) {
             dir = share_base + "/stage1/" + bucket.gen_base_path();
             SGPath sgp(dir);

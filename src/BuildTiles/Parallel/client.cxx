@@ -270,8 +270,7 @@ bool construct_tile(const SGBucket& b,
     cout << command << endl;
 
     if (system(command.c_str()) != -1) {
-        FILE* fp = fopen(result_file.c_str(), "r");
-        if (fp == NULL) {
+        if (FILE* fp = fopen(result_file.c_str(), "r"); !fp) {
             cout << "Missing results file " << result_file << endl;
             return false;
         } else {
@@ -280,6 +279,7 @@ bool construct_tile(const SGBucket& b,
                 string line_str = line;
                 line_str = line_str.substr(0, line_str.length() - 1);
                 // cout << line_str << endl;
+
                 if (line_str == "[Finished successfully]") {
                     cout << "Tile " << b.gen_index_str() << " finished successfully" << endl;
                     fclose(fp);

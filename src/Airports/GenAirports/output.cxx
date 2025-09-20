@@ -26,14 +26,13 @@ void write_index_object(const std::string& base, const SGBucket& b, const std::s
     std::string file = dir + "/"s + b.gen_index_str() + ".ind"s;
     SG_LOG(SG_GENERAL, SG_DEBUG, "Writing object to " << file);
 
-    FILE* fp;
-    if ((fp = fopen(file.c_str(), "a")) == NULL) {
+    if (FILE* fp = fopen(file.c_str(), "a"); fp) {
+        fprintf(fp, "OBJECT %s\n", name.c_str());
+        fclose(fp);
+    } else {
         SG_LOG(SG_GENERAL, SG_ALERT, "ERROR: opening " << file << " for writing!");
         exit(-1);
     }
-
-    fprintf(fp, "OBJECT %s\n", name.c_str());
-    fclose(fp);
 }
 
 
@@ -52,15 +51,14 @@ void write_index_object_shared(const std::string& base, const SGBucket& b,
     std::string file = dir + "/"s + b.gen_index_str() + ".ind"s;
     SG_LOG(SG_GENERAL, SG_DEBUG, "Writing shared object to " << file);
 
-    FILE* fp;
-    if ((fp = fopen(file.c_str(), "a")) == NULL) {
+    if (FILE* fp = fopen(file.c_str(), "a"); fp) {
+        fprintf(fp, "OBJECT_SHARED %s %.6f %.6f %.1f %.2f\n", name.c_str(),
+                p.getLongitudeDeg(), p.getLatitudeDeg(), p.getElevationM(), heading);
+        fclose(fp);
+    } else {
         SG_LOG(SG_GENERAL, SG_ALERT, "ERROR: opening " << file << " for writing!");
         exit(-1);
     }
-
-    fprintf(fp, "OBJECT_SHARED %s %.6f %.6f %.1f %.2f\n", name.c_str(),
-            p.getLongitudeDeg(), p.getLatitudeDeg(), p.getElevationM(), heading);
-    fclose(fp);
 }
 
 
@@ -79,15 +77,14 @@ void write_index_object_sign(const std::string& base, const SGBucket& b,
     std::string file = dir + "/"s + b.gen_index_str() + ".ind"s;
     SG_LOG(SG_GENERAL, SG_DEBUG, "Writing sign to " << file);
 
-    FILE* fp;
-    if ((fp = fopen(file.c_str(), "a")) == NULL) {
+    if (FILE* fp = fopen(file.c_str(), "a"); fp) {
+        fprintf(fp, "OBJECT_SIGN %s %.6f %.6f %.1f %.2f %d\n", sign.c_str(),
+                p.getLongitudeDeg(), p.getLatitudeDeg(), p.getElevationM(), heading, size);
+        fclose(fp);
+    } else {
         SG_LOG(SG_GENERAL, SG_ALERT, "ERROR: opening " << file << " for writing!");
         exit(-1);
     }
-
-    fprintf(fp, "OBJECT_SIGN %s %.6f %.6f %.1f %.2f %d\n", sign.c_str(),
-            p.getLongitudeDeg(), p.getLatitudeDeg(), p.getElevationM(), heading, size);
-    fclose(fp);
 }
 
 

@@ -36,8 +36,8 @@ inline long64 Round(double val)
 int PrecisionFirstValue(const char* filename)
 {
     char line[80];
-    FILE* f = fopen(filename, "r");
-    if (!f) return 0;
+    if (FILE* f = fopen(filename, "r"); !f)
+        return 0;
 
     if (fgets(line, 80, f) == 0) {
         fclose(f);
@@ -81,8 +81,9 @@ bool LoadFromFile(Polygons& ppg, char* filename, double scale)
 {
     ppg.clear();
 
-    FILE* f = fopen(filename, "r");
-    if (!f) return false;
+    if (FILE* f = fopen(filename, "r"); !f)
+        return false;
+
     int polyCnt, vertCnt;
     double X, Y;
 
@@ -102,6 +103,7 @@ bool LoadFromFile(Polygons& ppg, char* filename, double scale)
         }
     }
     fclose(f);
+
     return true;
 }
 //------------------------------------------------------------------------------
@@ -109,8 +111,9 @@ bool LoadFromFile(Polygons& ppg, char* filename, double scale)
 bool LoadFromFile2(Polygons& ppg, char* filename, double scale)
 {
     ppg.clear();
-    FILE* f = fopen(filename, "r");
-    if (!f) return false;
+    if (FILE* f = fopen(filename, "r"); !f)
+        return false;
+
     char line[80];
     double X, Y;
     Polygon pg;
@@ -127,6 +130,7 @@ bool LoadFromFile2(Polygons& ppg, char* filename, double scale)
     }
     if (pg.size() > 0) ppg.push_back(pg);
     fclose(f);
+
     return true;
 }
 //------------------------------------------------------------------------------
@@ -134,9 +138,11 @@ bool LoadFromFile2(Polygons& ppg, char* filename, double scale)
 void SaveToFile(char* filename, Polygons& pp, int precision)
 {
     double scale = std::pow(double(10), precision);
-    FILE* f = fopen(filename, "w");
-    if (!f) return;
+    if (FILE* f = fopen(filename, "w"); !f)
+        return;
+
     fprintf(f, "%d\n", pp.size());
+
     for (unsigned i = 0; i < pp.size(); ++i) {
         fprintf(f, "%d\n", pp[i].size());
         if (precision != 0) {
@@ -156,13 +162,16 @@ void SaveToFile(char* filename, Polygons& pp, int precision)
 void SaveToFile(char* filename, ExPolygons& pp, int precision)
 {
     double scale = std::pow(double(10), precision);
-    FILE* f = fopen(filename, "w");
-    if (!f) return;
+    if (FILE* f = fopen(filename, "w"); !f)
+        return;
+
     int cnt = 0;
     for (unsigned i = 0; i < pp.size(); ++i)
         cnt += pp[i].holes.size() + 1;
+
     fseek(f, 0, SEEK_SET);
     fprintf(f, "%d\n", cnt);
+
     for (unsigned i = 0; i < pp.size(); ++i) {
         fprintf(f, "%d\n", pp[i].outer.size());
         if (precision != 0) {
@@ -174,6 +183,7 @@ void SaveToFile(char* filename, ExPolygons& pp, int precision)
             for (unsigned j = 0; j < pp[i].outer.size(); ++j)
                 fprintf(f, "%lld, %lld,\n", pp[i].outer[j].X, pp[i].outer[j].Y);
         }
+
         for (unsigned k = 0; k < pp[i].holes.size(); ++k) {
             fprintf(f, "%d\n", pp[i].holes[k].size());
             if (precision != 0) {

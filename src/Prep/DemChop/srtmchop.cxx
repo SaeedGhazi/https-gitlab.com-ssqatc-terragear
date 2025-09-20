@@ -155,8 +155,7 @@ bool TGSrtmTiff::open(const SGPath& f)
         cout << "Proceeding with " << file_name.str() << endl;
     }
 
-    tif = TIFFOpen(file_name.c_str(), "r");
-    if (!tif) {
+    if (tif = TIFFOpen(file_name.c_str(), "r"); !tif) {
         cout << "ERROR: opening " << file_name.str() << " for reading!" << endl;
         return false;
     }

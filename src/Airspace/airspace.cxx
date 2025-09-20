@@ -1170,8 +1170,6 @@ void add_tile(long int tn, pt* sp, pt* ep)
 
 
 FILE* ac_fp = NULL;
-
-
 int nkids;
 int ikid;
 
@@ -1179,27 +1177,35 @@ int ikid;
 void write_xml_file()
 {
     // airspace_filename_xml
-    FILE* x_fp;
     int ik;
     string command = "mkdir -p ";
     command += SGPath(airspace_filename_xml).dir();
     // cout << command << endl;
     system(command.c_str());
-    x_fp = fopen(airspace_filename_xml, "w+");
-    if (x_fp != NULL) {
-        fprintf(x_fp, "<?xml version=\"1.0\"?>\n<PropertyList>\n");
+
+    if (FILE* x_fp = fopen(airspace_filename_xml, "w+"); x_fp) {
+        fprintf(x_fp, "<?xml version=\"1.0\"?>\n"
+                      "<PropertyList>\n");
         fprintf(x_fp, "  <path>%s-%d.ac</path>\n", bdry_ident_safe, current_tile->tile_nbr);
-        fprintf(x_fp, "  <animation>\n    <type>select</type>\n");
+        fprintf(x_fp, "  <animation>\n"
+                      "    <type>select</type>\n");
         for (ik = 0; ik < nkids; ik++) {
             fprintf(x_fp, "    <object-name>airspace-%d</object-name>\n", ik + 1);
         }
-        fprintf(x_fp, "    <condition>\n      <property>/sim/airspace/enabled</property>\n");
-        fprintf(x_fp, "      <property>/sim/%s/enabled</property>\n    </condition>\n  </animation>\n</PropertyList>\n", airspace_enabled_flag[iclass].c_str());
+        fprintf(x_fp, "    <condition>\n"
+                      "      <property>/sim/airspace/enabled</property>\n");
+        fprintf(x_fp, "      <property>/sim/%s/enabled</property>\n"
+                      "    </condition>\n"
+                      "  </animation>\n"
+                      "</PropertyList>\n",
+                airspace_enabled_flag[iclass].c_str());
+
         fclose(x_fp);
     } else {
         fprintf(fp_rep, "WARNING! COULD WRITE TO FILE [%s]\n", airspace_filename_xml);
     }
 }
+
 // who's the leader of the pack that's ........  M  I  C  K  E  Y      M  O  U  S  E....but I'll clean them up later, but individual texture generators allow
 // for tweaking.  For example, Restricted airpsace is usually a tower as to an MOA's more fence like configuration, so the texturing can be tuned....
 void write_airspace_texture()
@@ -1564,27 +1570,27 @@ bool open_airspace_file()
     command += SGPath(airspace_filename).dir();
     // cout << command << endl;
     system(command.c_str());
-    ac_fp = fopen(airspace_filename, "w+");
-    if (ac_fp != NULL) {
+    if (ac_fp = fopen(airspace_filename, "w+"); ac_fp) {
         write_ac_header();
         write_xml_file(); //now that we know nkids...
+
         return true;
     } else {
         fprintf(fp_rep, "WARNING! COULD NOT OPEN FILE [%s]\n", airspace_filename);
+
         return false;
     }
 }
 
 void process_tile_file()
 {
-    FILE* t_fp;
     fprintf(fp_tiles, "(%4s) %85s <-> %s", picao, tile_filename, tile_addline);
     string command = "mkdir -p ";
     command += SGPath(tile_filename).dir();
     // cout << command << endl;
     system(command.c_str());
-    t_fp = fopen(tile_filename, "a");
-    if (t_fp != NULL) {
+
+    if (FILE* t_fp = fopen(tile_filename, "a"); t_fp) {
         fprintf(t_fp, "%s\n", tile_addline);
         fclose(t_fp);
     } else {
@@ -1907,7 +1913,10 @@ void add_pt(double x, double y)
                                 new_pt->last = current_pt;
                             }
                             //            else printf("point already exists. not added to list\n");
-                            delete new_pt;
+                            if (new_pt) {
+                                delete new_pt;
+                                new_pt = nullptr
+                            }
                         }
                     }
                 } else {                      // n/s running lines x is fixed...
@@ -1935,7 +1944,10 @@ void add_pt(double x, double y)
                         } else {
                             done = true;
                             //            printf("n/s point already exists. not added to list\n");
-                            delete new_pt;
+                            if (new_pt) {
+                                delete new_pt;
+                                new_pt = nullptr
+                            }
                         }
                     }
                 }
@@ -2628,10 +2640,11 @@ void do_tile_update()
         string command = "mkdir -p ";
         command += SGPath(tile_filename).dir();
         system(command.c_str());
-        FILE* ft = fopen(tile_filename, "a");
-        if (ft != NULL) {
+
+        if (FILE* ft = fopen(tile_filename, "a"); ft) {
             fprintf(ft, "%s\n", tile_addline);
             fclose(ft);
+
             fprintf(fp_rep, "added line: [%s]\nto file: [%s]\n", tile_addline, tile_filename);
         } else {
             fprintf(fp_rep, "WARNING! COULD NOT APPEND TO FILE [%s]\n", tile_filename);
@@ -2657,7 +2670,6 @@ void safe_line(char* tl)
 
 void write_sign_files()
 {
-    FILE* s_fp;
     char filename[1000];
     // do tile update
     dlong = strtod((const char*)&wgs_dlong, NULL);
@@ -2675,37 +2687,69 @@ void write_sign_files()
     command += SGPath(tile_filename).dir();
     // cout << command << endl;
     system(command.c_str());
-    FILE* ft = fopen(tile_filename, "a");
-    if (ft != NULL) {
+
+    if (FILE* ft = fopen(tile_filename, "a"); ft) {
         fprintf(ft, "%s\n", tile_addline);
         fclose(ft);
     } else {
         fprintf(fp_rep, "WARNING! COULD NOT APPEND TO FILE [%s]\n", tile_filename);
     }
+
     // write xml file
     snprintf(filename, 1000, "%s/Objects/%s%s.xml", output_base.c_str(), subpath, airport_icao);
     fprintf(fp_rep, "write xml file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>%s.ac</path>\n  <animation>\n   <type>billboard</type>\n  </animation>\n  <animation>\n   <type>select</type>\n   <object-name>%s</object-name>\n",
+                "<?xml version=\"1.0\"?>\n"
+                "<PropertyList>\n"
+                "  <path>%s.ac</path>\n"
+                "  <animation>\n"
+                "   <type>billboard</type>\n"
+                "  </animation>\n"
+                "  <animation>\n"
+                "   <type>select</type>\n"
+                "   <object-name>%s</object-name>\n",
                 airport_icao, airport_icao);
         fprintf(s_fp,
-                "   <condition>\n      <property>/sim/airspace_signs/enabled</property>\n      <property>/sim/airspace_signs_airport/enabled</property>\n   </condition>\n  </animation>\n</PropertyList>\n");
+                "   <condition>\n"
+                "      <property>/sim/airspace_signs/enabled</property>\n"
+                "      <property>/sim/airspace_signs_airport/enabled</property>\n"
+                "   </condition>\n"
+                "  </animation>\n"
+                "</PropertyList>\n");
         fclose(s_fp);
     }
+
     // write ac file
     snprintf(filename, 1000, "%s/Objects/%s%s.ac", output_base.c_str(), subpath, airport_icao);
     fprintf(fp_rep, "write ac file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
+
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
                 "AC3Db\nMATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\nOBJECT poly\nname \"%s\"\ntexture \"%s.rgb\"", airport_icao, airport_icao);
-        fprintf(s_fp, "\nnumvert 4\n-2048  400 0\n-2048 1424 0\n 2048 1424 0\n 2048  400 0\nnumsurf 2\nSURF 0x00\nmat 0\nrefs 3\n1 0 1\n0 0 0\n2 1 1\nSURF 0x00\nmat 0\nrefs 3\n2 1 1\n0 0 0\n3 1 0\nkids 0\n");
+        fprintf(s_fp, "\nnumvert 4\n"
+                      "-2048  400 0\n"
+                      "-2048 1424 0\n"
+                      " 2048 1424 0\n"
+                      " 2048  400 0\n"
+                      "numsurf 2\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "1 0 1\n"
+                      "0 0 0\n"
+                      "2 1 1\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "2 1 1\n"
+                      "0 0 0\n"
+                      "3 1 0\n"
+                      "kids 0\n");
         fclose(s_fp);
     }
-    //create rgb file
 
+    //create rgb file
 
     char command_str[1000];
 
@@ -2731,7 +2775,6 @@ void write_sign_files()
 
 void write_sign_files_special(double xlat, double xlong, double x_elev)
 {
-    FILE* s_fp;
     char filename[1000];
     // do tile update
     dlong = xlong;
@@ -2749,35 +2792,72 @@ void write_sign_files_special(double xlat, double xlong, double x_elev)
     command += SGPath(tile_filename).dir();
     // cout << command << endl;
     system(command.c_str());
-    FILE* ft = fopen(tile_filename, "a");
-    if (ft != NULL) {
+
+    if (FILE* ft = fopen(tile_filename, "a"); ft) {
         fprintf(ft, "%s\n", tile_addline);
         fclose(ft);
     } else {
         fprintf(fp_rep, "WARNING! COULD NOT APPEND TO FILE [%s]\n", tile_filename);
     }
+
     // write xml file
     snprintf(filename, 1000, "%s/Objects/%s%s.xml", output_base.c_str(), subpath, bdry_ident_safe);
     fprintf(fp_rep, "write xml file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>%s.ac</path>\n  <animation>\n   <type>billboard</type>\n  </animation>\n  <animation>\n   <type>select</type>\n   <object-name>%s</object-name>\n",
+                "<?xml version=\"1.0\"?>\n<PropertyList>\n"
+                "  <path>%s.ac</path>\n"
+                "  <animation>\n"
+                "   <type>billboard</type>\n"
+                "  </animation>\n"
+                "  <animation>\n"
+                "   <type>select</type>\n"
+                "   <object-name>%s</object-name>\n",
                 bdry_ident_safe, bdry_ident_safe);
         fprintf(s_fp,
-                "   <condition>\n      <property>/sim/airspace_signs/enabled</property>\n      <property>/sim/airspace_signs_suas/enabled</property>\n   </condition>\n  </animation>\n</PropertyList>\n");
+                "   <condition>\n"
+                "      <property>/sim/airspace_signs/enabled</property>\n"
+                "      <property>/sim/airspace_signs_suas/enabled</property>\n"
+                "   </condition>\n"
+                "  </animation>\n</PropertyList>\n");
         fclose(s_fp);
     }
+
     // write ac file
     snprintf(filename, 1000, "%s/Objects/%s%s.ac", output_base.c_str(), subpath, bdry_ident_safe);
     fprintf(fp_rep, "write ac file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
+
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "AC3Db\nMATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\nOBJECT poly\nname \"%s\"\ntexture \"%s.rgb\"", bdry_ident_safe, bdry_ident_safe);
-        fprintf(s_fp, "\nnumvert 4\n-2048  400 0\n-2048 1424 0\n 2048 1424 0\n 2048  400 0\nnumsurf 2\nSURF 0x00\nmat 0\nrefs 3\n1 0 1\n0 0 0\n2 1 1\nSURF 0x00\nmat 0\nrefs 3\n2 1 1\n0 0 0\n3 1 0\nkids 0\n");
+                "AC3Db\n"
+                "MATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\n"
+                "OBJECT poly\n"
+                "name \"%s\"\n"
+                "texture \"%s.rgb\"",
+                bdry_ident_safe, bdry_ident_safe);
+        fprintf(s_fp, "\n"
+                      "numvert 4\n"
+                      "-2048  400 0\n"
+                      "-2048 1424 0\n"
+                      " 2048 1424 0\n"
+                      " 2048  400 0\n"
+                      "numsurf 2\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "1 0 1\n"
+                      "0 0 0\n"
+                      "2 1 1\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "2 1 1\n"
+                      "0 0 0\n"
+                      "3 1 0\n"
+                      "kids 0\n");
         fclose(s_fp);
     }
+
     //create rgb file
     char command_str[1000];
     snprintf(command_str, 1000, "convert -size 512x128 xc:none -gravity center -encoding None -font Helvetica-Bold -fill black -pointsize 55 -gravity Center -draw \"text 0,-30 '%s'\" -pointsize 20 -draw \"text 0,40 '%s'\" -compress RLE SGI:",
@@ -2802,7 +2882,6 @@ char nav_line_2[39];
 
 void write_sign_files_navaid(double xlat, double xlong, double x_elev)
 {
-    FILE* s_fp;
     char filename[1000];
     // do tile update
     dlong = xlong;
@@ -2815,65 +2894,160 @@ void write_sign_files_navaid(double xlat, double xlong, double x_elev)
     tilenum = gen_index();
     snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg", output_base.c_str(), subpath, tilenum);
     // snprintf(tile_addline, 1000, "OBJECT_STATIC %s.xml %f %f %6.1f 0.0\n",nav_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER);
-    snprintf(tile_addline, 1000, "OBJECT_STATIC %s.xml %f %f %6.1f 0.0\nOBJECT_STATIC na-pillar.xml %f %f 0.0 0.0\n", nav_ident, dlong, dlat, (d_elev + SIGN_HEIGHT_ABOVE_NAVAID) * SG_FEET_TO_METER, dlong, dlat);
+    snprintf(tile_addline, 1000, "OBJECT_STATIC %s.xml %f %f %6.1f 0.0\n"
+                                 "OBJECT_STATIC na-pillar.xml %f %f 0.0 0.0\n",
+             nav_ident, dlong, dlat, (d_elev + SIGN_HEIGHT_ABOVE_NAVAID) * SG_FEET_TO_METER, dlong, dlat);
 
     fprintf(fp_rep, "update tile file [%s]\nwith line [%s]\n", tile_filename, tile_addline);
     string command = "mkdir -p ";
     command += SGPath(tile_filename).dir();
     // cout << command << endl;
     system(command.c_str());
-    FILE* ft = fopen(tile_filename, "a");
-    if (ft != NULL) {
+
+    if (FILE* ft = fopen(tile_filename, "a"); ft) {
         fprintf(ft, "%s\n", tile_addline);
         fclose(ft);
     } else {
         fprintf(fp_rep, "WARNING! COULD NOT APPEND TO FILE [%s]\n", tile_filename);
     }
+
     // write xml file
     snprintf(filename, 1000, "%s/Objects/%s%s.xml", output_base.c_str(), subpath, nav_ident);
     fprintf(fp_rep, "write xml file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>%s.ac</path>\n  <animation>\n   <type>billboard</type>\n  </animation>\n  <animation>\n   <type>select</type>\n   <object-name>%s</object-name>\n",
+                "<?xml version=\"1.0\"?>\n"
+                "<PropertyList>\n"
+                "  <path>%s.ac</path>\n"
+                "  <animation>\n"
+                "   <type>billboard</type>\n"
+                "  </animation>\n"
+                "  <animation>\n"
+                "   <type>select</type>\n"
+                "   <object-name>%s</object-name>\n",
                 nav_ident, nav_ident);
         fprintf(s_fp,
-                "   <condition>\n      <property>/sim/airspace_signs/enabled</property>\n      <property>/sim/airspace_signs_navaid/enabled</property>\n   </condition>\n  </animation>\n</PropertyList>\n");
+                "   <condition>\n"
+                "      <property>/sim/airspace_signs/enabled</property>\n"
+                "      <property>/sim/airspace_signs_navaid/enabled</property>\n"
+                "   </condition>\n"
+                "  </animation>\n"
+                "</PropertyList>\n");
         fclose(s_fp);
     }
+
     // write ac file
     snprintf(filename, 1000, "%s/Objects/%s%s.ac", output_base.c_str(), subpath, nav_ident);
     fprintf(fp_rep, "write ac file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "AC3Db\nMATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\nOBJECT poly\nname \"%s\"\ntexture \"%s.rgb\"", nav_ident, nav_ident);
-        fprintf(s_fp, "\nnumvert 4\n-2048  400 0\n-2048 1424 0\n 2048 1424 0\n 2048  400 0\nnumsurf 2\nSURF 0x00\nmat 0\nrefs 3\n1 0 1\n0 0 0\n2 1 1\nSURF 0x00\nmat 0\nrefs 3\n2 1 1\n0 0 0\n3 1 0\nkids 0\n");
+                "AC3Db\n"
+                "MATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\n"
+                "OBJECT poly\n"
+                "name \"%s\"\n"
+                "texture \"%s.rgb\"",
+                nav_ident, nav_ident);
+        fprintf(s_fp, "\n"
+                      "numvert 4\n"
+                      "-2048  400 0\n"
+                      "-2048 1424 0\n"
+                      " 2048 1424 0\n"
+                      " 2048  400 0\n"
+                      "numsurf 2\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "1 0 1\n"
+                      "0 0 0\n"
+                      "2 1 1\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "2 1 1\n"
+                      "0 0 0\n"
+                      "3 1 0\n"
+                      "kids 0\n");
         fclose(s_fp);
     }
 
     // write na-pillar.xml file redundant writes on n>1 per tile...thems the way it goes for now...
     snprintf(filename, 1000, "%s/Objects/%sna-pillar.xml", output_base.c_str(), subpath);
     fprintf(fp_rep, "write xml file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
-        fprintf(s_fp, "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>na-pillar.ac</path>\n  <animation>\n <type>select</type>\n   <object-name>na-pillar</object-name>\n   <condition>\n");
-        fprintf(s_fp, "      <property>/sim/airspace_signs/enabled</property>\n      <property>/sim/airspace_signs_navaid/enabled</property>\n   </condition>\n  </animation>\n</PropertyList>\n");
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
+        fprintf(s_fp, "<?xml version=\"1.0\"?>\n"
+                      "<PropertyList>\n"
+                      "  <path>na-pillar.ac</path>\n"
+                      "  <animation>\n"
+                      " <type>select</type>\n"
+                      "   <object-name>na-pillar</object-name>\n"
+                      "   <condition>\n");
+        fprintf(s_fp, "      <property>/sim/airspace_signs/enabled</property>\n"
+                      "      <property>/sim/airspace_signs_navaid/enabled</property>\n"
+                      "   </condition>\n"
+                      "  </animation>\n"
+                      "</PropertyList>\n");
         fclose(s_fp);
     }
+
     // write wp-pillar.ac file redundant writes on n>1 per tile...thems the way it goes for now...
     snprintf(filename, 1000, "%s/Objects/%sna-pillar.ac", output_base.c_str(), subpath);
 
     fprintf(fp_rep, "write na-pillar.ac file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
-        fprintf(s_fp, "AC3Db\nMATERIAL \"Material.003\" rgb 0 0 0 amb 1 1 1 emis 0 0 0 spec 1 1 1 shi 72 trans 0.7\nOBJECT poly\nname \"na-pillar\"\nnumvert 16\n");
-        fprintf(s_fp, " -25     0  -25\n -25  4000  -25\n  25  4000  -25\n  25     0  -25\n -25     0  -25\n -25  4000  -25\n -25  4000   25\n -25     0   25\n");
-        fprintf(s_fp, "  25     0  -25\n  25  4000  -25\n  25  4000   25\n  25     0   25\n -25     0   25\n -25  4000   25\n  25  4000   25\n  25     0   25\n");
-        fprintf(s_fp, "numsurf 4\nSURF 0x30\nmat 0\nrefs 4\n0 0 0\n1 0 0\n2 0 0\n3 0 0\nSURF 0x30\nmat 0\nrefs 4\n4 0 0\n5 0 0\n6 0 0\n7 0 0\nSURF 0x30\nmat 0\nrefs 4\n");
-        fprintf(s_fp, "8 0 0\n9 0 0\n10 0 0\n11 0 0\nSURF 0x30\nmat 0\nrefs 4\n12 0 0\n13 0 0\n14 0 0\n15 0 0\nkids 0\n");
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
+        fprintf(s_fp, "AC3Db\n"
+                      "MATERIAL \"Material.003\" rgb 0 0 0 amb 1 1 1 emis 0 0 0 spec 1 1 1 shi 72 trans 0.7\n"
+                      "OBJECT poly\n"
+                      "name \"na-pillar\"\n"
+                      "numvert 16\n");
+        fprintf(s_fp, " -25     0  -25\n"
+                      " -25  4000  -25\n"
+                      "  25  4000  -25\n"
+                      "  25     0  -25\n"
+                      " -25     0  -25\n"
+                      " -25  4000  -25\n"
+                      " -25  4000   25\n"
+                      " -25     0   25\n");
+        fprintf(s_fp, "  25     0  -25\n"
+                      "  25  4000  -25\n"
+                      "  25  4000   25\n"
+                      "  25     0   25\n"
+                      " -25     0   25\n"
+                      " -25  4000   25\n"
+                      "  25  4000   25\n"
+                      "  25     0   25\n");
+        fprintf(s_fp, "numsurf 4\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "0 0 0\n"
+                      "1 0 0\n"
+                      "2 0 0\n"
+                      "3 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "4 0 0\n"
+                      "5 0 0\n"
+                      "6 0 0\n"
+                      "7 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n");
+        fprintf(s_fp, "8 0 0\n"
+                      "9 0 0\n"
+                      "10 0 0\n"
+                      "11 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "12 0 0\n"
+                      "13 0 0\n"
+                      "14 0 0\n"
+                      "15 0 0\n"
+                      "kids 0\n");
         fclose(s_fp);
     }
+
     //create rgb file
     safe_line((char*)&nav_line_2);
     char command_str[1000];
@@ -2894,7 +3068,6 @@ void write_sign_files_navaid(double xlat, double xlong, double x_elev)
 
 void write_sign_files_waypoint(double xlat, double xlong, double x_elev)
 {
-    FILE* s_fp;
     char filename[1000];
     // do tile update
     dlong = xlong;
@@ -2907,66 +3080,159 @@ void write_sign_files_waypoint(double xlat, double xlong, double x_elev)
     tilenum = gen_index();
     snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg", output_base.c_str(), subpath, tilenum);
     //  sprintf(tile_addline,"OBJECT_STATIC %s-wp.xml %f %f %6.1f 0.0\n",wpt_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER);
-    sprintf(tile_addline, "OBJECT_STATIC %s-wp.xml %f %f %6.1f 0.0\nOBJECT_STATIC wp-pillar.xml %f %f 0.0 0.0\n", wpt_ident, dlong, dlat, (d_elev + SIGN_HEIGHT_ABOVE_WAYPOINT) * SG_FEET_TO_METER, dlong, dlat);
+    sprintf(tile_addline, "OBJECT_STATIC %s-wp.xml %f %f %6.1f 0.0\n"
+                          "OBJECT_STATIC wp-pillar.xml %f %f 0.0 0.0\n",
+            wpt_ident, dlong, dlat, (d_elev + SIGN_HEIGHT_ABOVE_WAYPOINT) * SG_FEET_TO_METER, dlong, dlat);
     fprintf(fp_rep, "update tile file [%s]\nwith line [%s]\n", tile_filename, tile_addline);
     string command = "mkdir -p ";
     command += SGPath(tile_filename).dir();
     // cout << command << endl;
     system(command.c_str());
-    FILE* ft = fopen(tile_filename, "a");
-    if (ft != NULL) {
+
+    if (FILE* ft = fopen(tile_filename, "a"); ft) {
         fprintf(ft, "%s\n", tile_addline);
         fclose(ft);
     } else {
         fprintf(fp_rep, "WARNING! COULD NOT APPEND TO FILE [%s]\n", tile_filename);
     }
+
     // write xml file
     snprintf(filename, 1000, "%s/Objects/%s%s-wp.xml", output_base.c_str(), subpath, wpt_ident);
     fprintf(fp_rep, "write xml file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
-        fprintf(s_fp,
-                "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>%s-wp.ac</path>\n  <animation>\n   <type>billboard</type>\n  </animation>\n  <animation>\n   <type>select</type>\n   <object-name>%s</object-name>\n",
-                wpt_ident, wpt_ident);
 
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "   <condition>\n      <property>/sim/airspace_signs/enabled</property>\n      <property>/sim/airspace_signs_wp/enabled</property>\n   </condition>\n  </animation>\n</PropertyList>\n");
+                "<?xml version=\"1.0\"?>\n<PropertyList>\n"
+                "  <path>%s-wp.ac</path>\n"
+                "  <animation>\n"
+                "   <type>billboard</type>\n"
+                "  </animation>\n"
+                "  <animation>\n"
+                "   <type>select</type>\n"
+                "   <object-name>%s</object-name>\n",
+                wpt_ident, wpt_ident);
+        fprintf(s_fp,
+                "   <condition>\n"
+                "      <property>/sim/airspace_signs/enabled</property>\n"
+                "      <property>/sim/airspace_signs_wp/enabled</property>\n"
+                "   </condition>\n"
+                "  </animation>\n"
+                "</PropertyList>\n");
         fclose(s_fp);
     }
+
     // write wp-pillar.xml file redundant writes on n>1 per tile...thems the way it goes for now...
     snprintf(filename, 1000, "%s/Objects/%swp-pillar.xml", output_base.c_str(), subpath);
 
     fprintf(fp_rep, "write xml file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
-        fprintf(s_fp, "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>wp-pillar.ac</path>\n  <animation>\n <type>select</type>\n   <object-name>wp-pillar</object-name>\n   <condition>\n");
-        fprintf(s_fp, "      <property>/sim/airspace_signs/enabled</property>\n      <property>/sim/airspace_signs_wp/enabled</property>\n   </condition>\n  </animation>\n</PropertyList>\n");
+
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
+        fprintf(s_fp, "<?xml version=\"1.0\"?>\n<PropertyList>\n"
+                      "  <path>wp-pillar.ac</path>\n"
+                      "  <animation>\n"
+                      " <type>select</type>\n"
+                      "   <object-name>wp-pillar</object-name>\n"
+                      "   <condition>\n");
+        fprintf(s_fp, "      <property>/sim/airspace_signs/enabled</property>\n"
+                      "      <property>/sim/airspace_signs_wp/enabled</property>\n"
+                      "   </condition>\n"
+                      "  </animation>\n"
+                      "</PropertyList>\n");
         fclose(s_fp);
     }
 
     // write ac file
     snprintf(filename, 1000, "%s/Objects/%s%s-wp.ac", output_base.c_str(), subpath, wpt_ident);
     fprintf(fp_rep, "write ac file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
+
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "AC3Db\nMATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\nOBJECT poly\nname \"%s\"\ntexture \"%s-wp.rgb\"", wpt_ident, wpt_ident);
-        fprintf(s_fp, "\nnumvert 4\n-512  400 0\n-512  912 0\n 512  912 0\n 512  400 0\nnumsurf 2\nSURF 0x00\nmat 0\nrefs 3\n1 0 1\n0 0 0\n2 1 1\nSURF 0x00\nmat 0\nrefs 3\n2 1 1\n0 0 0\n3 1 0\nkids 0\n");
-        fclose(s_fp);
-    }
-    // write wp-pillar.ac file redundant writes on n>1 per tile...thems the way it goes for now...
-    snprintf(filename, 1000, "%s/Objects/%swp-pillar.ac", output_base.c_str(), subpath);
-    fprintf(fp_rep, "write wp-pillar.ac file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
-        fprintf(s_fp, "AC3Db\nMATERIAL \"Material.003\" rgb 0 0 0 amb 1 1 1 emis 0 0 0 spec 1 1 1 shi 72 trans 0.7\nOBJECT poly\nname \"wp-pillar\"\nnumvert 16\n");
-        fprintf(s_fp, " -25     0  -25\n -25  4000  -25\n  25  4000  -25\n  25     0  -25\n -25     0  -25\n -25  4000  -25\n -25  4000   25\n -25     0   25\n");
-        fprintf(s_fp, "  25     0  -25\n  25  4000  -25\n  25  4000   25\n  25     0   25\n -25     0   25\n -25  4000   25\n  25  4000   25\n  25     0   25\n");
-        fprintf(s_fp, "numsurf 4\nSURF 0x30\nmat 0\nrefs 4\n0 0 0\n1 0 0\n2 0 0\n3 0 0\nSURF 0x30\nmat 0\nrefs 4\n4 0 0\n5 0 0\n6 0 0\n7 0 0\nSURF 0x30\nmat 0\nrefs 4\n");
-        fprintf(s_fp, "8 0 0\n9 0 0\n10 0 0\n11 0 0\nSURF 0x30\nmat 0\nrefs 4\n12 0 0\n13 0 0\n14 0 0\n15 0 0\nkids 0\n");
+                "AC3Db\n"
+                "MATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\n"
+                "OBJECT poly\n"
+                "name \"%s\"\n"
+                "texture \"%s-wp.rgb\"",
+                wpt_ident, wpt_ident);
+        fprintf(s_fp, "\nnumvert 4\n"
+                      "-512  400 0\n"
+                      "-512  912 0\n"
+                      " 512  912 0\n"
+                      " 512  400 0\n"
+                      "numsurf 2\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "1 0 1\n"
+                      "0 0 0\n"
+                      "2 1 1\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "2 1 1\n"
+                      "0 0 0\n"
+                      "3 1 0\n"
+                      "kids 0\n");
         fclose(s_fp);
     }
 
+    // write wp-pillar.ac file redundant writes on n>1 per tile...thems the way it goes for now...
+    snprintf(filename, 1000, "%s/Objects/%swp-pillar.ac", output_base.c_str(), subpath);
+    fprintf(fp_rep, "write wp-pillar.ac file [%s]\n", filename);
+
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
+        fprintf(s_fp, "AC3Db\n"
+                      "MATERIAL \"Material.003\" rgb 0 0 0 amb 1 1 1 emis 0 0 0 spec 1 1 1 shi 72 trans 0.7\n"
+                      "OBJECT poly\n"
+                      "name \"wp-pillar\"\n"
+                      "numvert 16\n");
+        fprintf(s_fp, " -25     0  -25\n"
+                      " -25  4000  -25\n"
+                      "  25  4000  -25\n"
+                      "  25     0  -25\n"
+                      " -25     0  -25\n"
+                      " -25  4000  -25\n"
+                      " -25  4000   25\n"
+                      " -25     0   25\n");
+        fprintf(s_fp, "  25     0  -25\n"
+                      "  25  4000  -25\n"
+                      "  25  4000   25\n"
+                      "  25     0   25\n"
+                      " -25     0   25\n"
+                      " -25  4000   25\n"
+                      "  25  4000   25\n"
+                      "  25     0   25\n");
+        fprintf(s_fp, "numsurf 4\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "0 0 0\n"
+                      "1 0 0\n"
+                      "2 0 0\n"
+                      "3 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "4 0 0\n"
+                      "5 0 0\n"
+                      "6 0 0\n"
+                      "7 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n");
+        fprintf(s_fp, "8 0 0\n"
+                      "9 0 0\n"
+                      "10 0 0\n"
+                      "11 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "12 0 0\n"
+                      "13 0 0\n"
+                      "14 0 0\n"
+                      "15 0 0\n"
+                      "kids 0\n");
+        fclose(s_fp);
+    }
 
     //create rgb file
     safe_line((char*)&desc);
@@ -2990,9 +3256,9 @@ void write_sign_files_waypoint(double xlat, double xlong, double x_elev)
 
     system(command.c_str());
 }
+
 void write_sign_files_t_waypoint(double xlat, double xlong, double x_elev)
 {
-    FILE* s_fp;
     char filename[1000];
     // do tile update
     dlong = xlong;
@@ -3005,65 +3271,163 @@ void write_sign_files_t_waypoint(double xlat, double xlong, double x_elev)
     tilenum = gen_index();
     snprintf(tile_filename, 1000, "%s/Objects/%s%d.stg", output_base.c_str(), subpath, tilenum);
     //  snprintf(tile_addline, 1000, "OBJECT_STATIC %s-wp.xml %f %f %6.1f 0.0\n",wpt_ident,dlong,dlat, (d_elev+SIGN_HEIGHT_ABOVE_NAVAID)*SG_FEET_TO_METER);
-    snprintf(tile_addline, 1000, "OBJECT_STATIC %s-twp.xml %f %f %6.1f 0.0\nOBJECT_STATIC twp-pillar.xml %f %f %6.1f 0.0\n", wpt_ident, dlong, dlat, (d_elev + SIGN_HEIGHT_ABOVE_T_WAYPOINT) * SG_FEET_TO_METER, dlong, dlat, ((d_elev + SIGN_HEIGHT_ABOVE_T_WAYPOINT) * SG_FEET_TO_METER - 3600.0));
-    fprintf(fp_rep, "update tile file [%s]\nwith line [%s]\n", tile_filename, tile_addline);
+    snprintf(tile_addline, 1000, "OBJECT_STATIC %s-twp.xml %f %f %6.1f 0.0\n"
+                                 "OBJECT_STATIC twp-pillar.xml %f %f %6.1f 0.0\n",
+             wpt_ident, dlong, dlat, (d_elev + SIGN_HEIGHT_ABOVE_T_WAYPOINT) * SG_FEET_TO_METER, dlong, dlat, ((d_elev + SIGN_HEIGHT_ABOVE_T_WAYPOINT) * SG_FEET_TO_METER - 3600.0));
+    fprintf(fp_rep, "update tile file [%s]\n"
+                    "with line [%s]\n",
+            tile_filename, tile_addline);
     string command = "mkdir -p ";
     command += SGPath(tile_filename).dir();
     // cout << command << endl;
     system(command.c_str());
-    FILE* ft = fopen(tile_filename, "a");
-    if (ft != NULL) {
+
+    if (FILE* ft = fopen(tile_filename, "a"); ft) {
         fprintf(ft, "%s\n", tile_addline);
         fclose(ft);
     } else {
         fprintf(fp_rep, "WARNING! COULD NOT APPEND TO FILE [%s]\n", tile_filename);
     }
+
     // write xml file
     snprintf(filename, 1000, "%s/Objects/%s%s-twp.xml", output_base.c_str(), subpath, wpt_ident);
     fprintf(fp_rep, "write xml file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
-        fprintf(s_fp,
-                "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>%s-twp.ac</path>\n  <animation>\n   <type>billboard</type>\n  </animation>\n  <animation>\n   <type>select</type>\n   <object-name>%s</object-name>\n",
-                wpt_ident, wpt_ident);
 
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "   <condition>\n      <property>/sim/airspace_signs/enabled</property>\n      <property>/sim/airspace_signs_term_wp/enabled</property>\n   </condition>\n  </animation>\n</PropertyList>\n");
+                "<?xml version=\"1.0\"?>\n"
+                "<PropertyList>\n"
+                "  <path>%s-twp.ac</path>\n"
+                "  <animation>\n"
+                "   <type>billboard</type>\n"
+                "  </animation>\n"
+                "  <animation>\n"
+                "   <type>select</type>\n"
+                "   <object-name>%s</object-name>\n",
+                wpt_ident, wpt_ident);
+        fprintf(s_fp,
+                "   <condition>\n"
+                "      <property>/sim/airspace_signs/enabled</property>\n"
+                "      <property>/sim/airspace_signs_term_wp/enabled</property>\n"
+                "   </condition>\n"
+                "  </animation>\n"
+                "</PropertyList>\n");
         fclose(s_fp);
     }
+
     // write wp-pillar.xml file redundant writes on n>1 per tile...thems the way it goes for now...
     snprintf(filename, 1000, "%s/Objects/%stwp-pillar.xml", output_base.c_str(), subpath);
     fprintf(fp_rep, "write xml file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
-        fprintf(s_fp, "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>twp-pillar.ac</path>\n  <animation>\n <type>select</type>\n   <object-name>twp-pillar</object-name>\n   <condition>\n");
-        fprintf(s_fp, "      <property>/sim/airspace_signs/enabled</property>\n      <property>/sim/airspace_signs_term_wp/enabled</property>\n   </condition>\n  </animation>\n</PropertyList>\n");
+
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
+        fprintf(s_fp, "<?xml version=\"1.0\"?>\n"
+                      "<PropertyList>\n"
+                      "  <path>twp-pillar.ac</path>\n"
+                      "  <animation>\n"
+                      " <type>select</type>\n"
+                      "   <object-name>twp-pillar</object-name>\n"
+                      "   <condition>\n");
+        fprintf(s_fp, "      <property>/sim/airspace_signs/enabled</property>\n"
+                      "      <property>/sim/airspace_signs_term_wp/enabled</property>\n"
+                      "   </condition>\n"
+                      "  </animation>\n"
+                      "</PropertyList>\n");
         fclose(s_fp);
     }
 
     // write ac file
     snprintf(filename, 1000, "%s/Objects/%s%s-twp.ac", output_base.c_str(), subpath, wpt_ident);
     fprintf(fp_rep, "write ac file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
+
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
         fprintf(s_fp,
-                "AC3Db\nMATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\nOBJECT poly\nname \"%s\"\ntexture \"%s-twp.rgb\"", wpt_ident, wpt_ident);
-        fprintf(s_fp, "\nnumvert 4\n-256  400 0\n-256 656 0\n 256 656 0\n 256  400 0\nnumsurf 2\nSURF 0x00\nmat 0\nrefs 3\n1 0 1\n0 0 0\n2 1 1\nSURF 0x00\nmat 0\nrefs 3\n2 1 1\n0 0 0\n3 1 0\nkids 0\n");
-        fclose(s_fp);
-    }
-    // write wp-pillar.ac file redundant writes on n>1 per tile...thems the way it goes for now...
-    snprintf(filename, 1000, "%s/Objects/%stwp-pillar.ac", output_base.c_str(), subpath);
-    fprintf(fp_rep, "write twp-pillar.ac file [%s]\n", filename);
-    s_fp = fopen(filename, "w+");
-    if (s_fp != NULL) {
-        fprintf(s_fp, "AC3Db\nMATERIAL \"Material.003\" rgb 0 0 0 amb 1 1 1 emis 0 0 0 spec 1 1 1 shi 72 trans 0.7\nOBJECT poly\nname \"twp-pillar\"\nnumvert 16\n");
-        fprintf(s_fp, " -25     0  -25\n -25  4000  -25\n  25  4000  -25\n  25     0  -25\n -25     0  -25\n -25  4000  -25\n -25  4000   25\n -25     0   25\n");
-        fprintf(s_fp, "  25     0  -25\n  25  4000  -25\n  25  4000   25\n  25     0   25\n -25     0   25\n -25  4000   25\n  25  4000   25\n  25     0   25\n");
-        fprintf(s_fp, "numsurf 4\nSURF 0x30\nmat 0\nrefs 4\n0 0 0\n1 0 0\n2 0 0\n3 0 0\nSURF 0x30\nmat 0\nrefs 4\n4 0 0\n5 0 0\n6 0 0\n7 0 0\nSURF 0x30\nmat 0\nrefs 4\n");
-        fprintf(s_fp, "8 0 0\n9 0 0\n10 0 0\n11 0 0\nSURF 0x30\nmat 0\nrefs 4\n12 0 0\n13 0 0\n14 0 0\n15 0 0\nkids 0\n");
+                "AC3Db\n"
+                "MATERIAL \"sign\" rgb 1 1 1 amb 1 1 1 emis 1 1 1 spec 0 0 0 shi 0 trans 0\n"
+                "OBJECT poly\n"
+                "name \"%s\"\n"
+                "texture \"%s-twp.rgb\"",
+                wpt_ident, wpt_ident);
+        fprintf(s_fp, "\n"
+                      "numvert 4\n"
+                      "-256  400 0\n"
+                      "-256 656 0\n"
+                      " 256 656 0\n"
+                      " 256  400 0\n"
+                      "numsurf 2\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "1 0 1\n"
+                      "0 0 0\n"
+                      "2 1 1\n"
+                      "SURF 0x00\n"
+                      "mat 0\n"
+                      "refs 3\n"
+                      "2 1 1\n"
+                      "0 0 0\n"
+                      "3 1 0\n"
+                      "kids 0\n");
         fclose(s_fp);
     }
 
+    // write wp-pillar.ac file redundant writes on n>1 per tile...thems the way it goes for now...
+    snprintf(filename, 1000, "%s/Objects/%stwp-pillar.ac", output_base.c_str(), subpath);
+    fprintf(fp_rep, "write twp-pillar.ac file [%s]\n", filename);
+
+    if (FILE* s_fp = fopen(filename, "w+"); s_fp) {
+        fprintf(s_fp, "AC3Db\n"
+                      "MATERIAL \"Material.003\" rgb 0 0 0 amb 1 1 1 emis 0 0 0 spec 1 1 1 shi 72 trans 0.7\n"
+                      "OBJECT poly\n"
+                      "name \"twp-pillar\"\n"
+                      "numvert 16\n");
+        fprintf(s_fp, " -25     0  -25\n"
+                      " -25  4000  -25\n"
+                      "  25  4000  -25\n"
+                      "  25     0  -25\n"
+                      " -25     0  -25\n"
+                      " -25  4000  -25\n"
+                      " -25  4000   25\n"
+                      " -25     0   25\n");
+        fprintf(s_fp, "  25     0  -25\n"
+                      "  25  4000  -25\n"
+                      "  25  4000   25\n"
+                      "  25     0   25\n"
+                      " -25     0   25\n"
+                      " -25  4000   25\n"
+                      "  25  4000   25\n"
+                      "  25     0   25\n");
+        fprintf(s_fp, "numsurf 4\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "0 0 0\n"
+                      "1 0 0\n"
+                      "2 0 0\n"
+                      "3 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "4 0 0\n"
+                      "5 0 0\n"
+                      "6 0 0\n"
+                      "7 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n");
+        fprintf(s_fp, "8 0 0\n"
+                      "9 0 0\n"
+                      "10 0 0\n"
+                      "11 0 0\n"
+                      "SURF 0x30\n"
+                      "mat 0\n"
+                      "refs 4\n"
+                      "12 0 0\n"
+                      "13 0 0\n"
+                      "14 0 0\n"
+                      "15 0 0\n"
+                      "kids 0\n");
+        fclose(s_fp);
+    }
 
     //create rgb file
     safe_line((char*)&desc);
@@ -4677,21 +5041,34 @@ void write_ils_glideslope()
     do_tile_update();
 
     // write xml file
-    FILE* ils_gs_fp;
-
     //  sprintf( filename, "%s/Objects/%s%s.xml",output_base.c_str(), subpath,airport_icao);
     //  fprintf(fp_rep,"write xml file [%s]\n",filename);
-    ils_gs_fp = fopen(ils_glideslope_filename_xml, "w+");
-    if (ils_gs_fp != NULL) {
+
+    if (FILE* ils_gs_fp = fopen(ils_glideslope_filename_xml, "w+"); ils_gs_fp) {
         fprintf(ils_gs_fp,
-                "<?xml version=\"1.0\"?>\n<PropertyList>\n  <path>%s</path>\n  <animation>\n    <type>select</type>\n    <object-name>ils-glideslope</object-name>\n    <condition>\n      <property>/sim/airspace_ils_glideslope/enabled</property>\n    </condition>\n  </animation>\n</PropertyList>\n", ils_glideslope_filename_ac);
+                "<?xml version=\"1.0\"?>\n"
+                "<PropertyList>\n"
+                "  <path>%s</path>\n"
+                "  <animation>\n"
+                "    <type>select</type>\n"
+                "    <object-name>ils-glideslope</object-name>\n"
+                "    <condition>\n"
+                "      <property>/sim/airspace_ils_glideslope/enabled</property>\n"
+                "    </condition>\n"
+                "  </animation>\n"
+                "</PropertyList>\n",
+                ils_glideslope_filename_ac);
         fclose(ils_gs_fp);
     }
+
     // write ac file
-    ils_gs_fp = fopen(ils_glideslope_filename_ac_long, "w+");
-    if (ils_gs_fp != NULL) {
+    if (FILE* ils_gs_fp = fopen(ils_glideslope_filename_ac_long, "w+"); ils_gs_fp) {
         fprintf(ils_gs_fp,
-                "AC3Db\nMATERIAL \"Material.003\" rgb 1 0 0 amb 0.5 0.5 0.5 emis 0 0 0 spec 1 1 1 shi 72 trans 0\nOBJECT world\nname \"ils-glideslope\"\nnumvert 6\n");
+                "AC3Db\n"
+                "MATERIAL \"Material.003\" rgb 1 0 0 amb 0.5 0.5 0.5 emis 0 0 0 spec 1 1 1 shi 72 trans 0\n"
+                "OBJECT world\n"
+                "name \"ils-glideslope\"\n"
+                "numvert 6\n");
 
         double gs_data[3][3];
         double ils_gs_length_nm = 5.0;
@@ -4710,7 +5087,6 @@ void write_ils_glideslope()
         gs_data[2][0] = ils_gs_length;
         gs_data[2][1] = sin((ils_gs_angle + ils_gs_angle_plus) * SGD_DEGREES_TO_RADIANS) * ils_gs_length;
         gs_data[2][2] = SG_FEET_TO_METER * ils_gs_width_ft / 2.0;
-        ;
 
         int gsi;
         for (gsi = 0; gsi < 3; gsi++) {
@@ -4720,10 +5096,24 @@ void write_ils_glideslope()
             fprintf(ils_gs_fp, "%f %f %f\n", gs_data[gsi][0], gs_data[gsi][1], gs_data[gsi][2]);
         }
         fprintf(ils_gs_fp,
-                "numsurf 2\nSURF 0x01\nmat 0\nrefs 3\n0 0 0\n1 0 0\n2 0 0\nSURF 0x01\nmat 0\nrefs 3\n3 0 0\n4 0 0\n5 0 0\nkids 0\n");
+                "numsurf 2\n"
+                "SURF 0x01\n"
+                "mat 0\n"
+                "refs 3\n"
+                "0 0 0\n"
+                "1 0 0\n"
+                "2 0 0\n"
+                "SURF 0x01\n"
+                "mat 0\n"
+                "refs 3\n"
+                "3 0 0\n"
+                "4 0 0\n"
+                "5 0 0\n"
+                "kids 0\n");
         fclose(ils_gs_fp);
     }
 }
+
 void generate_glideslope()
 {
     i_rwy = lookup_rwy_index((char*)&rwy_ident_ref); //_last);
@@ -4772,7 +5162,6 @@ int main(int argc, char** argv)
     int jarg;
     unsigned int i;
 
-
     bool no_special = false;
     bool no_class_bcd = false;
     bool no_airport = false;
@@ -4812,7 +5201,7 @@ int main(int argc, char** argv)
 
     open_files();
 
-    sprintf(country, "%s", argv[1]);
+    snprintf(country, 3, "%s", argv[1]);
 
     // no_class_bcd=true;
     fp_rep = fopen("summary-airspace.txt", "w+"); //airspace processing
@@ -4824,43 +5213,49 @@ int main(int argc, char** argv)
         SGPath d_segment(dafift_base);
         d_segment.append("./DAFIFT/BDRY/BDRY.TXT");
 
-        fp_country = fopen(d_country.c_str(), "r");
-        fp_parent = fopen(d_parent.c_str(), "r");
-        fp_segment = fopen(d_segment.c_str(), "r");
+        if (fp_country = fopen(d_country.c_str(), "r"); fp_country) {
+            if (fp_parent = fopen(d_parent.c_str(), "r"); fp_parent) {
+                if (fp_segment = fopen(d_segment.c_str(), "r"); fp_segment) {
+                    read_field(fp_country, (char*)&header, sizeof(header), '\n');
+                    read_field(fp_parent, (char*)&header, sizeof(header), '\n');
+                    read_field(fp_segment, (char*)&header, sizeof(header), '\n');
 
-        read_field(fp_country, (char*)&header, sizeof(header), '\n');
-        read_field(fp_parent, (char*)&header, sizeof(header), '\n');
-        read_field(fp_segment, (char*)&header, sizeof(header), '\n');
+                    bdry_ident_last[0] = 0;
 
-        bdry_ident_last[0] = 0;
+                    while (nextok(fp_country)) {
+                        read_boundary_country();
+                        if (strncmp(ctry_1, country, 2) == 0) {
+                            if (strncmp(bdry_ident, bdry_ident_last, sizeof(bdry_ident)) != 0) {
+                                ncountry++;
+                                fprintf(fp_rep, "\nAirspace Identifier: %s cycle date: %s\n", bdry_ident, cycle_date);
+                                find_parent((char*)&bdry_ident, sizeof(bdry_ident));
+                            }
+                            for (i = 0; i < sizeof(bdry_ident); i++) bdry_ident_last[i] = bdry_ident[i];
+                        }
+                    }
 
-        while (nextok(fp_country)) {
-            read_boundary_country();
-            if (strncmp(ctry_1, country, 2) == 0) {
-                if (strncmp(bdry_ident, bdry_ident_last, sizeof(bdry_ident)) != 0) {
-                    ncountry++;
-                    fprintf(fp_rep, "\nAirspace Identifier: %s cycle date: %s\n", bdry_ident, cycle_date);
-                    find_parent((char*)&bdry_ident, sizeof(bdry_ident));
+                    fprintf(fp_rep, "number of records for country %s with unique boundary identifiers is %d\n", country, ncountry);
+                    fprintf(fp_rep, "number of points %d\n", npoints);
+                    fprintf(fp_rep, "number of airspace elements by class number, number starting at surface\n");
+
+                    for (iclass = 0; iclass < MAX_CLASSES; iclass++) {
+                        fprintf(fp_rep, " %d %d, %d\n", iclass, cum_class[iclass], cum_class_surface[iclass]);
+                    }
+                    fprintf(fp_rep, "max_r_diff was %f\n", max_r_diff);
+
+                    fclose(fp_segment);
                 }
-                for (i = 0; i < sizeof(bdry_ident); i++) bdry_ident_last[i] = bdry_ident[i];
+
+                fclose(fp_parent);
             }
-        }
 
-        fprintf(fp_rep, "number of records for country %s with unique boundary identifiers is %d\n", country, ncountry);
-        fprintf(fp_rep, "number of points %d\n", npoints);
-        fprintf(fp_rep, "number of airspace elements by class number, number starting at surface\n");
-        for (iclass = 0; iclass < MAX_CLASSES; iclass++) {
-            fprintf(fp_rep, " %d %d, %d\n", iclass, cum_class[iclass], cum_class_surface[iclass]);
+            fclose(fp_country);
         }
-        fprintf(fp_rep, "max_r_diff was %f\n", max_r_diff);
-
-        fclose(fp_country);
-        fclose(fp_parent);
-        fclose(fp_segment);
     } else
         fprintf(fp_rep, "no Class B, C, D processing \n");
 
-    fclose(fp_rep); //close the summary report...
+    if (fp_rep)
+        fclose(fp_rep); //close the summary report...
 
     //  no_special=true;
     fp_rep = fopen("summary-suas.txt", "w+"); //special use airspace processing
@@ -4871,41 +5266,51 @@ int main(int argc, char** argv)
         d_parent.append("./DAFIFT/SUAS/SUAS_PAR.TXT");
         SGPath d_segment(dafift_base);
         d_segment.append("./DAFIFT/SUAS/SUAS.TXT");
-        fp_country = fopen(d_country.c_str(), "r");
-        fp_parent = fopen(d_parent.c_str(), "r");
-        fp_segment = fopen(d_segment.c_str(), "r");
-        read_field(fp_country, (char*)&header, sizeof(header), '\n');
-        read_field(fp_parent, (char*)&header, sizeof(header), '\n');
-        read_field(fp_segment, (char*)&header, sizeof(header), '\n');
-        bdry_ident_last[0] = 0;
-        putbackflag = false; //segment carry over
-        while (nextok(fp_country)) {
-            read_suas_boundary_country();
-            if (strncmp(ctry_1, country, 2) == 0) {
-                if (strncmp(bdry_ident, bdry_ident_last, sizeof(bdry_ident)) != 0) {
-                    ncountry++;
-                    fprintf(fp_rep, "\nAirspace Identifier: [%s] cycle date: %s\n", bdry_ident, cycle_date);
-                    find_suas_parent((char*)&bdry_ident, sizeof(bdry_ident));
-                }
-                for (i = 0; i < sizeof(bdry_ident); i++) bdry_ident_last[i] = bdry_ident[i];
-            }
-        }
-        fprintf(fp_rep, "number of records for country %s with unique boundary identifiers is %d\n", country, ncountry);
-        fprintf(fp_rep, "number of points %d\n", npoints);
-        fprintf(fp_rep, "number of airspace elements by class number, number starting at surface\n");
-        for (iclass = 0; iclass < MAX_CLASSES; iclass++) {
-            fprintf(fp_rep, " %d %d, %d\n", iclass, cum_class[iclass], cum_class_surface[iclass]);
-        }
-        fprintf(fp_rep, "max_r_diff was %f\n", max_r_diff);
 
-        fclose(fp_country);
-        fclose(fp_parent);
-        fclose(fp_segment);
+        if (fp_country = fopen(d_country.c_str(), "r"); fp_country) {
+            if (fp_parent = fopen(d_parent.c_str(), "r"); fp_parent) {
+                if (fp_segment = fopen(d_segment.c_str(), "r"); fp_segment) {
+                    read_field(fp_country, (char*)&header, sizeof(header), '\n');
+                    read_field(fp_parent, (char*)&header, sizeof(header), '\n');
+                    read_field(fp_segment, (char*)&header, sizeof(header), '\n');
+
+                    bdry_ident_last[0] = 0;
+                    putbackflag = false; //segment carry over
+                    while (nextok(fp_country)) {
+                        read_suas_boundary_country();
+                        if (strncmp(ctry_1, country, 2) == 0) {
+                            if (strncmp(bdry_ident, bdry_ident_last, sizeof(bdry_ident)) != 0) {
+                                ncountry++;
+                                fprintf(fp_rep, "\nAirspace Identifier: [%s] cycle date: %s\n", bdry_ident, cycle_date);
+                                find_suas_parent((char*)&bdry_ident, sizeof(bdry_ident));
+                            }
+                            for (i = 0; i < sizeof(bdry_ident); i++) bdry_ident_last[i] = bdry_ident[i];
+                        }
+                    }
+
+                    fprintf(fp_rep, "number of records for country %s with unique boundary identifiers is %d\n", country, ncountry);
+                    fprintf(fp_rep, "number of points %d\n", npoints);
+                    fprintf(fp_rep, "number of airspace elements by class number, number starting at surface\n");
+
+                    for (iclass = 0; iclass < MAX_CLASSES; iclass++) {
+                        fprintf(fp_rep, " %d %d, %d\n", iclass, cum_class[iclass], cum_class_surface[iclass]);
+                    }
+                    fprintf(fp_rep, "max_r_diff was %f\n", max_r_diff);
+
+                    fclose(fp_segment);
+                }
+
+                fclose(fp_parent);
+            }
+
+            fclose(fp_country);
+        }
 
     } else
         fprintf(fp_rep, "no Special Use Airspace processing \n");
 
-    fclose(fp_rep); //close the summary report...
+    if (fp_rep)
+        fclose(fp_rep); //close the summary report...
 
     init_icao_list(); // NOTE: If no-airport=true and no_waypoint=false, the waypoint routine will not be able to lookup airports for terminal waypoints
 
@@ -4916,49 +5321,54 @@ int main(int argc, char** argv)
         d_airport.append("./DAFIFT/ARPT/ARPT.TXT");
         SGPath d_runway(dafift_base);
         d_runway.append("./DAFIFT/ARPT/RWY.TXT");
-        fp_airport = fopen(d_airport.c_str(), "r");
-        fp_runway = fopen(d_runway.c_str(), "r");
-        read_field(fp_airport, (char*)&header, sizeof(header), '\n');
-        read_field(fp_runway, (char*)&header, sizeof(header), '\n');
-        bdry_ident_last[0] = 0;
-        putbackflag = false; //segment carry over
-        while (nextok(fp_airport)) {
-            read_airport();
-            if (strncmp(arpt_ident, country, 2) == 0) {
-                nairports++;
-                //        fprintf(fp_rep, "\nAirport Identifier: [" << arpt_ident <<  "] state [" << lookup_state((char *)&state_prov)  << "] name: " << name << " ICAO: "<< icao << " faa host id: " << faa_host_id
-                //              <<" type: " << type << "cycle date: " << acycle_date << "\n";
-                fprintf(fp_rep, "\nAirport Identifier: [%s] state [%s] name: [%s] ICAO: [%s] elev: %s faa host id [%s] type %s cycle date: %s\n",
-                        arpt_ident, lookup_state((char*)&state_prov), name, icao, elev, faa_host_id, type, acycle_date);
-                if ((strncmp(icao, "KZ", 2) != 0) || (strlen(icao) > 2)) {
-                    if (strncmp(icao, "PH", 2) != 0) {     ///hawai
-                        if (strncmp(icao, "PA", 2) != 0) { ///ALASKA
-                            strncpy((char*)&airport_icao, (char*)&icao, sizeof(airport_icao));
+
+        if (fp_airport = fopen(d_airport.c_str(), "r"); fp_airport) {
+            if (fp_runway = fopen(d_runway.c_str(), "r"); fp_runway) {
+                read_field(fp_airport, (char*)&header, sizeof(header), '\n');
+                read_field(fp_runway, (char*)&header, sizeof(header), '\n');
+                bdry_ident_last[0] = 0;
+                putbackflag = false; //segment carry over
+                while (nextok(fp_airport)) {
+                    read_airport();
+                    if (strncmp(arpt_ident, country, 2) == 0) {
+                        nairports++;
+                        //        fprintf(fp_rep, "\nAirport Identifier: [" << arpt_ident <<  "] state [" << lookup_state((char *)&state_prov)  << "] name: " << name << " ICAO: "<< icao << " faa host id: " << faa_host_id
+                        //              <<" type: " << type << "cycle date: " << acycle_date << "\n";
+                        fprintf(fp_rep, "\nAirport Identifier: [%s] state [%s] name: [%s] ICAO: [%s] elev: %s faa host id [%s] type %s cycle date: %s\n",
+                                arpt_ident, lookup_state((char*)&state_prov), name, icao, elev, faa_host_id, type, acycle_date);
+                        if ((strncmp(icao, "KZ", 2) != 0) || (strlen(icao) > 2)) {
+                            if (strncmp(icao, "PH", 2) != 0) {     ///hawai
+                                if (strncmp(icao, "PA", 2) != 0) { ///ALASKA
+                                    strncpy((char*)&airport_icao, (char*)&icao, sizeof(airport_icao));
+                                } else {
+                                    sprintf(airport_icao, "%s", faa_host_id);
+                                }
+                            } else {
+                                sprintf(airport_icao, "%s", faa_host_id);
+                            }
                         } else {
                             sprintf(airport_icao, "%s", faa_host_id);
+                            if (isdigit(airport_icao[1])) {
+                                int ai;
+                                for (ai = 0; ai < (strlen(airport_icao)); ai++) {
+                                    airport_icao[ai] = airport_icao[ai + 1];
+                                }
+                            }
                         }
-                    } else {
-                        sprintf(airport_icao, "%s", faa_host_id);
-                    }
-                } else {
-                    sprintf(airport_icao, "%s", faa_host_id);
-                    if (isdigit(airport_icao[1])) {
-                        int ai;
-                        for (ai = 0; ai < (strlen(airport_icao)); ai++) {
-                            airport_icao[ai] = airport_icao[ai + 1];
-                        }
+                        fprintf(fp_rep, "airport_icao [%s] icao [%s] faa_host_id [%s] name [%s]\n", airport_icao, icao, faa_host_id, name);
+                        if (get_icao((char*)&airport_icao) == NULL) add_icao((char*)&airport_icao, strtod((char*)&elev, NULL));
+
+                        write_sign_files();
+                        find_runways((char*)&arpt_ident, sizeof(arpt_ident));
                     }
                 }
-                fprintf(fp_rep, "airport_icao [%s] icao [%s] faa_host_id [%s] name [%s]\n", airport_icao, icao, faa_host_id, name);
-                if (get_icao((char*)&airport_icao) == NULL) add_icao((char*)&airport_icao, strtod((char*)&elev, NULL));
+                fprintf(fp_rep, "\nNumber of Airports %d\n", nairports);
 
-                write_sign_files();
-                find_runways((char*)&arpt_ident, sizeof(arpt_ident));
+                fclose(fp_runway);
             }
+
+            fclose(fp_airport);
         }
-        fprintf(fp_rep, "\nNumber of Airports %d\n", nairports);
-        fclose(fp_airport);
-        fclose(fp_runway);
     }
 
     current_icao = head_icao;
@@ -4969,49 +5379,55 @@ int main(int argc, char** argv)
         current_icao = current_icao->next;
     }
 
-
-    fclose(fp_rep); //close the summary report...
+    if (fp_rep)
+        fclose(fp_rep); //close the summary report...
 
 
     //**************************************************************************** Navaid signage ***********************************************************
     //  no_navaid=true;
-    fp_rep = fopen("summary-navaid.txt", "w+"); //navaid processing
-    if (!no_navaid) {
-        SGPath d_navaid(dafift_base);
-        d_navaid.append("./DAFIFT/NAV/NAV.TXT");
-        fp_navaid = fopen(d_navaid.c_str(), "r");
-        read_field(fp_navaid, (char*)&header, sizeof(header), '\n');
-        fprintf(fp_rep, " id     type               name                       freq   chan       lat              long       elev \n");
-        fprintf(fp_rep, "xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- [-------------] - [-------------] -----\n");
-        while (nextok(fp_navaid)) {
-            read_navaid();
-        }
-        fclose(fp_navaid);
-    }
-    fclose(fp_rep);                               //close the summary report...
-                                                  //**************************************************************************** Waypoint signage ***********************************************************
-                                                  //  no_waypoint=true;
-    fp_rep = fopen("summary-waypoint.txt", "w+"); //waypoint processing
-    if (!no_waypoint) {
-        SGPath d_waypoint(dafift_base);
-        d_waypoint.append("./DAFIFT/WPT/WPT.TXT");
-        fp_waypoint = fopen(d_waypoint.c_str(), "r");
-        if (fp_waypoint != NULL) {
-            read_field(fp_waypoint, (char*)&header, sizeof(header), '\n');
-            fprintf(fp_rep, " id     type               name                       freq   chan       lat              long       elev \n");
-            fprintf(fp_rep, "xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- [-------------] - [-------------] -----\n");
-            while (nextok(fp_waypoint)) {
-                read_waypoint();
+    if (fp_rep = fopen("summary-navaid.txt", "w+"); fp_rep) { //navaid processing
+        if (!no_navaid) {
+            SGPath d_navaid(dafift_base);
+            d_navaid.append("./DAFIFT/NAV/NAV.TXT");
+            if (fp_navaid = fopen(d_navaid.c_str(), "r"); fp_navaid) {
+                read_field(fp_navaid, (char*)&header, sizeof(header), '\n');
+                fprintf(fp_rep, " id     type               name                       freq   chan       lat              long       elev \n");
+                fprintf(fp_rep, "xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- [-------------] - [-------------] -----\n");
+                while (nextok(fp_navaid)) {
+                    read_navaid();
+                }
+                fclose(fp_navaid);
             }
         }
-        fclose(fp_waypoint);
-        fprintf(fp_rep, " Waypoints by type: unnamed [%d] ndb [%d] named [%d] off [%d] vfr [%d]\n", type_unnamed, type_ndb, type_named, type_off, type_vfr);
-        fprintf(fp_rep, " Usage:  high [%d] low [%d] both [%d] rnav [%d] term [%d]\n", high_usage, low_usage, both_usage, rnav_usage, term_usage);
-        fprintf(fp_rep, " processed %d total %d skips %d\n", nwp - nwpskip, nwp, nwpskip);
-    } else {
-        fprintf(fp_rep, "could not open waypoint file\n");
+        fclose(fp_rep); //close the summary report...
     }
-    fclose(fp_rep); //close the summary report...
+
+    //**************************************************************************** Waypoint signage ***********************************************************
+    //  no_waypoint=true;
+    if (fp_rep = fopen("summary-waypoint.txt", "w+"); fp_rep) { //waypoint processing
+        if (!no_waypoint) {
+            SGPath d_waypoint(dafift_base);
+            d_waypoint.append("./DAFIFT/WPT/WPT.TXT");
+            if (fp_waypoint = fopen(d_waypoint.c_str(), "r"); fp_waypoint) {
+                read_field(fp_waypoint, (char*)&header, sizeof(header), '\n');
+                fprintf(fp_rep, " id     type               name                       freq   chan       lat              long       elev \n");
+                fprintf(fp_rep, "xxxx --------yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -------- ---- [-------------] - [-------------] -----\n");
+                while (nextok(fp_waypoint)) {
+                    read_waypoint();
+                }
+
+                fclose(fp_waypoint);
+            }
+
+            fprintf(fp_rep, " Waypoints by type: unnamed [%d] ndb [%d] named [%d] off [%d] vfr [%d]\n", type_unnamed, type_ndb, type_named, type_off, type_vfr);
+            fprintf(fp_rep, " Usage:  high [%d] low [%d] both [%d] rnav [%d] term [%d]\n", high_usage, low_usage, both_usage, rnav_usage, term_usage);
+            fprintf(fp_rep, " processed %d total %d skips %d\n", nwp - nwpskip, nwp, nwpskip);
+        } else {
+            fprintf(fp_rep, "could not open waypoint file\n");
+        }
+
+        fclose(fp_rep); //close the summary report...
+    }
 
 
     //**************************************************************************** ILS ***********************************************************
@@ -5020,87 +5436,93 @@ int main(int argc, char** argv)
     //  no_ils=true;
     //                           ILS records
     int nils = 0;
-    fp_rep = fopen("summary-ils.txt", "w+"); //ils processing;
+    if (fp_rep = fopen("summary-ils.txt", "w+"); fp_rep) { //ils processing;
+        if (!no_ils) {
+            do_vfr_glideslope = false; //suppress double vfr glideslope generation...
+                                       // ILS.TXT leads the show with runways by airport code so you then look up the airport...
+            SGPath d_ils(dafift_base);
+            d_ils.append("./DAFIFT/ARPT/ILS.TXT");
+            SGPath d_airport(dafift_base);
+            d_airport.append("./DAFIFT/ARPT/ARPT.TXT");
+            if (fp_ils = fopen(d_ils.c_str(), "r"); fp_ils) {
+                if (fp_airport = fopen(d_airport.c_str(), "r"); fp_airport) {
+                    SGPath d_runway(dafift_base);
+                    d_runway.append("./DAFIFT/ARPT/RWY.TXT");
+                    if (fp_runway = fopen(d_runway.c_str(), "r"); fp_runway) {
+                        read_field(fp_runway, (char*)&header, sizeof(header), '\n');
 
-    if (!no_ils) {
-        do_vfr_glideslope = false; //suppress double vfr glideslope generation...
-                                   // ILS.TXT leads the show with runways by airport code so you then look up the airport...
-        SGPath d_ils(dafift_base);
-        d_ils.append("./DAFIFT/ARPT/ILS.TXT");
-        SGPath d_airport(dafift_base);
-        d_airport.append("./DAFIFT/ARPT/ARPT.TXT");
-        fp_ils = fopen(d_ils.c_str(), "r");
-        fp_airport = fopen(d_airport.c_str(), "r");
+                        read_field(fp_ils, (char*)&header, sizeof(header), '\n');
+                        read_field(fp_airport, (char*)&header, sizeof(header), '\n');
+                        bdry_ident_last[0] = 0;
+                        putbackflag = false; //segment carry over
+                        char ref_arpt_ident[8];
+                        read_field(fp_ils, (char*)&arpt_ident, sizeof(arpt_ident), tc);
+                        bool done = false;
+                        while (!done) { //nextok(fp_ils)) {
+                            if (strncmp(arpt_ident, country, 2) == 0) {
+                                strncpy((char*)&ref_arpt_ident, (char*)&arpt_ident, sizeof(arpt_ident));
+                                //        printf("find airport: [%s]\n",arpt_ident);
+                                find_airport((char*)&arpt_ident, sizeof(arpt_ident));
 
-        SGPath d_runway(dafift_base);
-        d_runway.append("./DAFIFT/ARPT/RWY.TXT");
-        fp_runway = fopen(d_runway.c_str(), "r");
-        read_field(fp_runway, (char*)&header, sizeof(header), '\n');
+                                //        fprintf(fp_rep, "\nAirport Identifier: [" << arpt_ident <<  "] name: [" << name << "] ICAO: ["<< icao << "] faa host id: [" << faa_host_id
+                                //             << "] type: [" << type << "] lat [" << wgs_dlat << "] long [" << wgs_dlong << "]\n";  //cycle date: [" << acycle_date << "]\n";
+                                fprintf(fp_rep, "\nAirport Identifier: [%s] name: [%s] ICAO: [%s] faa host id: [%s] type: [%s] lat [%s] long [%s]\n",
+                                        arpt_ident, name, icao, faa_host_id, type, wgs_dlat, wgs_dlong);
 
-        read_field(fp_ils, (char*)&header, sizeof(header), '\n');
-        read_field(fp_airport, (char*)&header, sizeof(header), '\n');
-        bdry_ident_last[0] = 0;
-        putbackflag = false; //segment carry over
-        char ref_arpt_ident[8];
-        read_field(fp_ils, (char*)&arpt_ident, sizeof(arpt_ident), tc);
-        bool done = false;
-        while (!done) { //nextok(fp_ils)) {
-            if (strncmp(arpt_ident, country, 2) == 0) {
-                strncpy((char*)&ref_arpt_ident, (char*)&arpt_ident, sizeof(arpt_ident));
-                //        printf("find airport: [%s]\n",arpt_ident);
-                find_airport((char*)&arpt_ident, sizeof(arpt_ident));
-
-                //        fprintf(fp_rep, "\nAirport Identifier: [" << arpt_ident <<  "] name: [" << name << "] ICAO: ["<< icao << "] faa host id: [" << faa_host_id
-                //             << "] type: [" << type << "] lat [" << wgs_dlat << "] long [" << wgs_dlong << "]\n";  //cycle date: [" << acycle_date << "]\n";
-                fprintf(fp_rep, "\nAirport Identifier: [%s] name: [%s] ICAO: [%s] faa host id: [%s] type: [%s] lat [%s] long [%s]\n",
-                        arpt_ident, name, icao, faa_host_id, type, wgs_dlat, wgs_dlong);
-
-                find_runways((char*)&arpt_ident, sizeof(arpt_ident));
+                                find_runways((char*)&arpt_ident, sizeof(arpt_ident));
 
 
-                rwy_ident_ref[0] = '\0';
-                rwy_ident_changed = false;
+                                rwy_ident_ref[0] = '\0';
+                                rwy_ident_changed = false;
 
-                ils_elev = BAD_ELEVATION;
-                ils_thd_crossing_hgt = BAD_ELEVATION;
-                ils_gs_angle = BAD_GS_ANGLE;
-                ils_inner_long = BAD_LAT_LONG;
-                ils_middle_long = BAD_LAT_LONG;
-                ils_outer_long = BAD_LAT_LONG;
-                ils_inner_lat = BAD_LAT_LONG;
-                ils_middle_lat = BAD_LAT_LONG;
-                ils_outer_lat = BAD_LAT_LONG;
+                                ils_elev = BAD_ELEVATION;
+                                ils_thd_crossing_hgt = BAD_ELEVATION;
+                                ils_gs_angle = BAD_GS_ANGLE;
+                                ils_inner_long = BAD_LAT_LONG;
+                                ils_middle_long = BAD_LAT_LONG;
+                                ils_outer_long = BAD_LAT_LONG;
+                                ils_inner_lat = BAD_LAT_LONG;
+                                ils_middle_lat = BAD_LAT_LONG;
+                                ils_outer_lat = BAD_LAT_LONG;
 
-                while (strncmp(ref_arpt_ident, arpt_ident, sizeof(arpt_ident)) == 0) {
-                    read_ils();
-                    nils++;
-                    read_field(fp_ils, (char*)&arpt_ident, sizeof(arpt_ident), tc);
+                                while (strncmp(ref_arpt_ident, arpt_ident, sizeof(arpt_ident)) == 0) {
+                                    read_ils();
+                                    nils++;
+                                    read_field(fp_ils, (char*)&arpt_ident, sizeof(arpt_ident), tc);
+                                }
+                                generate_glideslope();
+
+                                if (ils_elev <= BAD_ELEVATION) fprintf(fp_rep, "WARNING no elevation referenced for ILS Glideslope!\n");
+                                //      fprintf(fp_rep,"\nGlide slope located at lat [%f] long [%f] at elevation [%f]\n",ils_lat, ils_long, ils_elev);
+
+                            } else {
+                                //   printf("[%s] not country [%s] so skip_record\n",arpt_ident,country);
+                                skip_record(fp_ils);
+                                if ((nextok(fp_ils)))
+                                    read_field(fp_ils, (char*)&arpt_ident, sizeof(arpt_ident), tc);
+                                else {
+                                    done = true;
+                                    //   printf("end of file!\n");
+                                }
+                            }
+                        }
+                    }
+
+                    //  printf("number of records for country %s with unique boundary identifiers is %d\n",country,ncountry);
+                    fprintf(fp_rep, "\nNumber of ILS runways %d\n", nils);
+
+                    fclose(fp_airport);
                 }
-                generate_glideslope();
 
-                if (ils_elev <= BAD_ELEVATION) fprintf(fp_rep, "WARNING no elevation referenced for ILS Glideslope!\n");
-                //      fprintf(fp_rep,"\nGlide slope located at lat [%f] long [%f] at elevation [%f]\n",ils_lat, ils_long, ils_elev);
-
-            } else {
-                //   printf("[%s] not country [%s] so skip_record\n",arpt_ident,country);
-                skip_record(fp_ils);
-                if ((nextok(fp_ils)))
-                    read_field(fp_ils, (char*)&arpt_ident, sizeof(arpt_ident), tc);
-                else {
-                    done = true;
-                    //   printf("end of file!\n");
-                }
+                fclose(fp_ils);
             }
         }
 
-        //  printf("number of records for country %s with unique boundary identifiers is %d\n",country,ncountry);
-        fprintf(fp_rep, "\nNumber of ILS runways %d\n", nils);
-        fclose(fp_airport);
-        fclose(fp_ils);
+        fclose(fp_rep); //close the summary report...
     }
-    fclose(fp_rep); //close the summary report...
 
     close_files();
+
     //  printf("maxtilespan was %d\n",maxtilespan);
     //  printf("good lists were  %d, bad lists were %d\n",good_lists, bad_lists);
     return 0;
