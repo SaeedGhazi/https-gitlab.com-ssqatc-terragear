@@ -4,8 +4,9 @@
 
 #include <config.h>
 
-#include "tgconstruct.hxx"
 #include <simgear/debug/logstream.hxx>
+
+#include "tgconstruct.hxx"
 
 
 void TGConstruct::CalcTextureCoordinates(void)

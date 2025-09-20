@@ -5,8 +5,8 @@
 #include <boost/concept_check.hpp>
 #include <zlib.h>
 
-#include <simgear/math/sg_types.hxx>
 #include <simgear/compiler.h>
+#include <simgear/math/sg_types.hxx>
 #include <simgear/math/SGVec3.hxx>
 #include <simgear/math/SGGeodesy.hxx>
 #include <simgear/math/SGLineSegment.hxx>

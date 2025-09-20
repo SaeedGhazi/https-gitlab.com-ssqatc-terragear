@@ -11,8 +11,9 @@
 
 #include <config.h>
 
-#include "tglandclass.hxx"
 #include <simgear/io/lowlevel.hxx>
+
+#include "tglandclass.hxx"
 
 
 void TGLandclass::clear(void)

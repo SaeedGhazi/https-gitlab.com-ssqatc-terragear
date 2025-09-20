@@ -6,16 +6,16 @@
 
 #include <config.h>
 
-#include <simgear/compiler.h>
-
-#include "srtmbase.hxx"
+#include <string>
 
 #include <zlib.h>
 
-#include <string>
-
+#include <simgear/compiler.h>
 #include <simgear/bucket/newbucket.hxx>
 #include <simgear/misc/sg_path.hxx>
+
+#include "srtmbase.hxx"
+
 
 #define MAX_DTED_SIZE 3601
 

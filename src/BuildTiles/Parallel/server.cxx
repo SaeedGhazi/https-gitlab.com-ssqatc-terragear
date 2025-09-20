@@ -4,8 +4,6 @@
 
 #include <config.h>
 
-#include <simgear/compiler.h>
-
 #include <iostream>
 #include <string>
 
@@ -23,10 +21,9 @@ typedef int socklen_t;
 #endif
 #include <sys/stat.h> // for stat()
 #include <time.h>     // for time();
-
-
 #include <sys/types.h>
 
+#include <simgear/compiler.h>
 #include <simgear/bucket/newbucket.hxx>
 #include <simgear/misc/sg_path.hxx>
 

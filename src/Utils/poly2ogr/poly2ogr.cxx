@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // SPDX-FileCopyrightText: 2007 Ralf Gerlich
 
-#include <simgear/compiler.h>
-
 #include <map>
 #include <string>
 
@@ -18,6 +16,7 @@
 
 #include <ogrsf_frmts.h>
 
+#include <simgear/compiler.h>
 #include <simgear/debug/logstream.hxx>
 #include <simgear/io/iostreams/sgstream.hxx>
 #include <simgear/io/sg_binobj.hxx>
@@ -26,6 +25,7 @@
 #include <simgear/misc/sg_path.hxx>
 
 #include <terragear/tg_polygon.hxx>
+
 
 using std::string;
 

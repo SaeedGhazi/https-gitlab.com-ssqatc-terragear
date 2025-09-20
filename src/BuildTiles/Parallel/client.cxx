@@ -28,15 +28,13 @@
 #include <sys/types.h>
 
 
+#include <iostream>
+#include <string>
+#include <vector>
 #include <stdio.h>
 #include <stdlib.h> // atoi()
 
 #include <simgear/compiler.h>
-
-#include <iostream>
-#include <string>
-#include <vector>
-
 #include <simgear/bucket/newbucket.hxx>
 #include <simgear/misc/sg_dir.hxx>
 #include <simgear/misc/sg_path.hxx>

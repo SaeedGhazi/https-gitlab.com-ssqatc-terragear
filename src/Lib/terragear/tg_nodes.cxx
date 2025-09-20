@@ -2,14 +2,17 @@
 
 #include <config.h>
 
-#include "tg_nodes.hxx"
 #include <simgear/debug/logstream.hxx>
+
+#include "tg_nodes.hxx"
+
 
 const double fgPoint3_Epsilon = 0.000001;
 
 #define USE_SPACIAL_QUERY
 
 #ifndef USE_SPACIAL_QUERY
+
 
 void TGNodes::init_spacial_query(void)
 {

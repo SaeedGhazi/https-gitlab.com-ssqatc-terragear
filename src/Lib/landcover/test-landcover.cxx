@@ -1,12 +1,12 @@
 // SPDX-FileComment: simple test program for the LandCover class.
 // SPDX-License-Identifier: GPL-2.0-or-later (public domain)
 
-#include <simgear/compiler.h>
+#include <iostream>
+#include <string>
 
 #include <stdlib.h>
 
-#include <iostream>
-#include <string>
+#include <simgear/compiler.h>
 
 #include "landcover.hxx"
 

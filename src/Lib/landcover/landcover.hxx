@@ -4,10 +4,11 @@
 
 #pragma once
 
-#include <simgear/compiler.h>
-
 #include <fstream>
 #include <string>
+
+#include <simgear/compiler.h>
+
 
 /**
  * Query class for the USGS worldwide 30 arcsec land-cover image.

@@ -4,8 +4,6 @@
 
 #include <config.h>
 
-#include <simgear/compiler.h>
-
 #include <iostream>
 #include <stdlib.h> // atof()
 
@@ -19,6 +17,7 @@
 #include <direct.h>
 #endif
 
+#include <simgear/compiler.h>
 #include <simgear/constants.h>
 #include <simgear/debug/logstream.hxx>
 #include <simgear/io/lowlevel.hxx>

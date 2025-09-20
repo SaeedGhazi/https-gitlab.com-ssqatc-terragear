@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include <simgear/compiler.h>
-
 #include <fstream>
 #include <streambuf>
+
+#include <simgear/compiler.h>
 
 #include "terra.h"
 

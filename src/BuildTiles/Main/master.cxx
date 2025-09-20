@@ -4,7 +4,8 @@
 
 #include <config.h>
 
-#include <simgear/compiler.h>
+#include <iostream>
+#include <string>
 
 #include <stdlib.h>   // for system()
 #include <sys/stat.h> // for stat()
@@ -12,9 +13,7 @@
 #include <unistd.h> // for stat()
 #endif
 
-#include <iostream>
-#include <string>
-
+#include <simgear/compiler.h>
 #include <simgear/bucket/newbucket.hxx>
 
 

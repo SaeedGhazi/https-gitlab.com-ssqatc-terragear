@@ -2,9 +2,10 @@
 
 #pragma once
 
+#include <iostream>
+
 #include <simgear/compiler.h>
 
-#include <iostream>
 
 namespace Terra {
 

@@ -14,12 +14,11 @@
 #include <tiffio.h>
 #include <zlib.h>
 
-#include <simgear/compiler.h>
-
 #ifdef _MSC_VER
 #include <direct.h>
 #endif
 
+#include <simgear/compiler.h>
 #include <simgear/bucket/newbucket.hxx>
 #include <simgear/debug/logstream.hxx>
 #include <simgear/misc/sg_dir.hxx>

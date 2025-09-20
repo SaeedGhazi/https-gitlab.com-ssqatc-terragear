@@ -7,14 +7,14 @@
 #include <iostream>
 #include <string>
 
+#include <stdlib.h>
+
 #include <simgear/compiler.h>
 #include <simgear/bucket/newbucket.hxx>
 #include <simgear/debug/logstream.hxx>
 #include <simgear/misc/sg_path.hxx>
 
 #include <Array/array.hxx>
-
-#include <stdlib.h>
 
 
 int main(int argc, char** argv)

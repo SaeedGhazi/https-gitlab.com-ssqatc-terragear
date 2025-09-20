@@ -4,12 +4,11 @@
 
 #include <config.h>
 
-#include <simgear/compiler.h>
-
 #include <cstdlib>
 #include <iostream>
 #include <string>
 
+#include <simgear/compiler.h>
 #include <simgear/bucket/newbucket.hxx>
 #include <simgear/debug/logstream.hxx>
 #include <simgear/misc/sg_dir.hxx>
