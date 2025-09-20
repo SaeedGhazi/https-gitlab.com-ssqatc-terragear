@@ -3,6 +3,7 @@
 #pragma once
 
 #include <boost/unordered_set.hpp>
+
 #include <simgear/math/SGMisc.hxx>
 
 // Implement Unique SGVec2f list

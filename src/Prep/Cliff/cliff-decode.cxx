@@ -18,7 +18,6 @@
 #include <simgear/threads/SGThread.hxx>
 
 #include <Include/version.h>
-
 #include <terragear/tg_chopper.hxx>
 #include <terragear/tg_shapefile.hxx>
 

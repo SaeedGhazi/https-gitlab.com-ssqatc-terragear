@@ -8,6 +8,7 @@
 #include "tg_misc.hxx"
 #include "tg_polygon.hxx"
 
+
 static bool clipper_dump = false;
 void tgPolygon::SetClipperDump(bool dmp)
 {

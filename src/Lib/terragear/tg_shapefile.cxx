@@ -7,6 +7,7 @@
 #include "tg_misc.hxx"
 #include "tg_shapefile.hxx"
 
+
 bool tgShapefile::initialized = false;
 
 

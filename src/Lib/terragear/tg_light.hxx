@@ -6,6 +6,7 @@
 
 #include <simgear/math/SGMath.hxx>
 
+
 class tgLight
 {
 public:

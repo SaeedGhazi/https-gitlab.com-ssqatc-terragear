@@ -7,6 +7,7 @@
 #include "clipper.hpp"
 #include "tg_rectangle.hxx"
 
+
 // SGBucket corners
 #define SG_BUCKET_SW (0)
 #define SG_BUCKET_SE (1)

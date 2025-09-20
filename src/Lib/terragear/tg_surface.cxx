@@ -10,9 +10,9 @@
 #include <simgear/math/SGMath.hxx>
 
 #include <Array/array.hxx>
-
 #include "TNT/jama_qr.h"
 #include "tg_surface.hxx"
+
 
 // Final grid size for surface (in meters)
 const double coarse_grid = 300.0;

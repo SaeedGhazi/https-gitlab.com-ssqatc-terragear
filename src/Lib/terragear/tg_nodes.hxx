@@ -20,6 +20,7 @@
 
 #include "tg_unique_tgnode.hxx"
 
+
 #define FG_PROXIMITY_EPSILON 0.000001
 #define FG_COURSE_EPSILON 0.0001
 

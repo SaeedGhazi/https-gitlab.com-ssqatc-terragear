@@ -10,6 +10,7 @@
 #include "tg_misc.hxx"
 #include "tg_polygon.hxx"
 
+
 const double isEqual2D_Epsilon = 0.000000001;
 
 #define CLIPPER_FIXEDPT (1000000000000)

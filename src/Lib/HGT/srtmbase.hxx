@@ -5,7 +5,6 @@
 #pragma once
 
 #include <simgear/compiler.h>
-
 #include <simgear/bucket/newbucket.hxx>
 #include <simgear/misc/sg_dir.hxx>
 
